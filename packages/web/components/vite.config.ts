@@ -1,6 +1,10 @@
-
 import { defineConfig } from 'vite'
 import dts from 'vite-plugin-dts'
+import vue from '@vitejs/plugin-vue'
+import UnoCSS from 'unocss/vite'
+import AutoImport from 'unplugin-auto-import/vite';
+import Components from 'unplugin-vue-components/vite';
+import { TDesignResolver } from 'unplugin-vue-components/resolvers';
 
 export default defineConfig({
   build: {
@@ -9,12 +13,39 @@ export default defineConfig({
       formats: ['es'],
       fileName: (format) => `index.${format}.js`,
     },
-    sourcemap: true,
+    sourcemap: false,
     outDir: 'dist',
+    rollupOptions: {
+      external: ['vue'],
+      output: {
+        globals: {
+          vue: 'Vue'
+        }
+      }
+    }
   },
   plugins: [
+    vue(),
+    UnoCSS(),
     dts({
       insertTypesEntry: true,
+      include: ['src/**/*'],
+      exclude: ['src/**/*.spec.ts', 'src/**/*.test.ts', 'vite.config.*', 'vitest.config.*', '*.config.*'],
+      staticImport: true,
+      rollupTypes: true,
+      tsconfigPath: './tsconfig.app.json',
+      copyDtsFiles: false,
+      logLevel: 'info'
+    }),
+    AutoImport({
+      resolvers: [TDesignResolver({
+        library: 'vue-next'
+      })],
+    }),
+    Components({
+      resolvers: [TDesignResolver({
+        library: 'vue-next'
+      })],
     }),
   ],
 })
