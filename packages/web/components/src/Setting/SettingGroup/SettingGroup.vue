@@ -31,13 +31,12 @@ defineProps<{
     }
   }
   .header, .title {
-    margin-bottom: 10px;
+    --at-apply: mb-2;
   }
   .title {
-    --at-apply: text-xl;
+    --at-apply: text-xl pl-2;
     font-weight: 600;
-    border: 2px solid rgb(var(--u-blue-7));
-    //padding-left: 8px;
+    border-left: 2px solid rgb(var(--u-blue-7));
   }
 }
 </style>
