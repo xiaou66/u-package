@@ -3,9 +3,15 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@9.0.0",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=8.0.0"
+  },
   "scripts": {
+    "preinstall": "npx only-allow pnpm",
     "dev": "vite",
-    "build:web": "cd packages/web/components && npm run build",
+    "build:web": "cd packages/web/components && pnpm run build",
     "build": "run-p type-check \"build-only {@}\" --",
     "preview": "vite preview",
     "test:unit": "vitest",
@@ -44,6 +50,7 @@
     "jsdom": "^26.1.0",
     "less": "^4.4.0",
     "npm-run-all2": "^8.0.4",
+    "only-allow": "^1.2.1",
     "oxlint": "~1.1.0",
     "prettier": "3.5.3",
     "tdesign-vue-next": "^1.15.1",
