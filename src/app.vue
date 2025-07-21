@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { LeftMenu } from "@xiaou66/u-web-ui";
+import { WebLayout } from '@xiaou66/u-web-ui'
 </script>
 
 <template>
-  <LeftMenu></LeftMenu>
-  <router-view />
+  <WebLayout>
+
+  </WebLayout>
 </template>
 
 <style scoped>
