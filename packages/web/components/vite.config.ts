@@ -13,7 +13,7 @@ export default defineConfig({
       formats: ['es'],
       fileName: (format) => `index.${format}.js`,
     },
-    sourcemap: true,
+    sourcemap: false,
     outDir: 'dist',
     rollupOptions: {
       external: ['vue', 'vue-router', 'tdesign-vue-next'],
