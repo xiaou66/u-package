@@ -16,7 +16,7 @@ export default defineConfig({
     sourcemap: false,
     outDir: 'dist',
     rollupOptions: {
-      external: ['vue'],
+      external: ['vue', 'vue-router', 'tdesign-vue-next'],
       output: {
         globals: {
           vue: 'Vue'

@@ -1,12 +1,52 @@
 <script setup lang="ts">
-export interface LeftMenuProps {
-  title: string
+import { onMounted, ref } from 'vue'
+import { type RouteRecord, useRoute, useRouter } from 'vue-router'
+import type { MenuItem } from "../Menu";
+import type {LeftMenuInstance} from "./LeftMenu";
+
+const collapsed = ref(document.documentElement.clientWidth <= 800)
+
+function changeCollapsed() {
+  collapsed.value = !collapsed.value
 }
-withDefaults(defineProps<LeftMenuProps>(), {})
+
+const router = useRouter()
+const route = useRoute();
+type MenuRouterItem = (RouteRecord & { meta?: MenuItem });
+const menuRouterList = ref<MenuRouterItem[]>([])
+onMounted(() => {
+  menuRouterList.value = router.getRoutes().filter(item => item.meta)
+    .filter((item) => item.meta.menu) as MenuRouterItem[];
+})
+
+function go(item: RouteRecord) {
+  router.push(item.path)
+}
+
+defineExpose<LeftMenuInstance>({
+  changeCollapsed
+});
 </script>
 
 <template>
-  <div>{{ title }}</div>
+  <t-menu :value="route.name"
+          :collapsed="collapsed"
+          :width="['180px', '60px']">
+    <template #operations>
+      <t-button variant="text" shape="square"
+                @click="changeCollapsed">
+        <template #icon><t-icon name="view-list" /></template>
+      </t-button>
+    </template>
+    <t-menu-item v-for="(menuItem) in menuRouterList"
+                 :key="menuItem.name"
+                 :value="menuItem.name" @click=go(menuItem)>
+      <template #icon>
+        <t-icon :class="menuItem.meta.icon"></t-icon>
+      </template>
+      {{menuItem.meta.title}}
+    </t-menu-item>
+  </t-menu>
 </template>
 
 <style scoped></style>
