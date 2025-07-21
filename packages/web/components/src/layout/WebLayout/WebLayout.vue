@@ -1,18 +1,10 @@
 <script setup lang="ts">
 import WebBaseLayout from './WebBaseLayout.vue'
 import { LeftMenu } from '../../Menu'
+import type { WebLayoutSlot } from "./WebLayout";
 
 // 定义插槽类型，提供智能提示
-defineSlots<{
-  /** Logo 插槽 - 用于显示网站 logo */
-  logo?(): any
-  /** 操作区插槽 - 用于显示头部操作按钮 */
-  operations?(): any
-  /** 左侧菜单插槽 - 用于自定义左侧菜单内容 */
-  left?(): any
-  /** 默认插槽 - 主要内容区域 */
-  default?(): any
-}>()
+defineSlots<WebLayoutSlot>()
 
 </script>
 

@@ -4,7 +4,7 @@ import { WebLayout } from '@xiaou66/u-web-ui'
 
 <template>
   <WebLayout>
-
+    <template ></template>
   </WebLayout>
 </template>
 
