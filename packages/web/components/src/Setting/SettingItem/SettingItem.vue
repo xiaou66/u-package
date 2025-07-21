@@ -2,7 +2,7 @@
 import { computed, useAttrs } from 'vue'
 
 withDefaults(defineProps<{
-  name?: string;
+  title?: string;
   desc?: string;
   click?: boolean;
   vip?: boolean;
@@ -26,9 +26,9 @@ const hasClick = computed(() => {
         }">
     <div class="flex justify-between items-center">
       <div>
-        <div class="name u-fx u-gap5 u-fac">
-          <slot name="name">
-            {{ name }}
+        <div class="title u-fx u-gap5 u-fac">
+          <slot name="title">
+            {{ title }}
           </slot>
         </div>
         <slot name="desc">
@@ -54,7 +54,7 @@ const hasClick = computed(() => {
   &:hover {
     background: var(--u-hover-bg-color);
   }
-  .name {
+  .title {
     --at-apply: text-4 font-bold mb-1;
   }
   .tips {
