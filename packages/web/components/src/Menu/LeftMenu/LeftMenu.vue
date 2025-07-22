@@ -48,5 +48,3 @@ defineExpose<LeftMenuInstance>({
     </t-menu-item>
   </t-menu>
 </template>
-
-<style scoped></style>

@@ -2,6 +2,7 @@
 import WebBaseLayout from './WebBaseLayout.vue'
 import { LeftMenu } from '../../Menu'
 import type { WebLayoutSlot } from "./WebLayout";
+import { getClassPrefix } from "@utils";
 
 // 定义插槽类型，提供智能提示
 defineSlots<WebLayoutSlot>()
@@ -26,7 +27,7 @@ defineSlots<WebLayoutSlot>()
       </slot>
     </template>
     <slot name="default">
-      <div class="u-main-content-inner">
+      <div :class="[getClassPrefix('main-content-inner')]">
         <router-view />
       </div>
     </slot>
@@ -34,11 +35,5 @@ defineSlots<WebLayoutSlot>()
 </template>
 
 <style scoped lang="less">
-.u-main-content-inner {
-  --at-apply: h-full rounded-lg;
-  background-color: var(--u-bg-color);
-  overflow-y: auto;
-  overflow-x: hidden;
-  padding: 4px;
-}
+
 </style>

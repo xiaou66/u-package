@@ -1,6 +1,7 @@
 <script setup lang="ts">
-
+import {getClassPrefix} from "@utils";
 // 定义插槽类型，提供智能提示
+
 defineSlots<{
   /** 头部插槽 - 用于显示页面头部内容 */
   header?(): any
@@ -21,7 +22,8 @@ defineSlots<{
       <t-aside width="auto">
         <slot name="left"></slot>
       </t-aside>
-      <t-layout class="min-h-0 u-main-content">
+      <t-layout class="min-h-0"
+                :class="[getClassPrefix('main-content')]">
         <t-content class="xl:p-4 ut:p-2 p-1 h-full overflow-hidden">
           <slot name="default"></slot>
         </t-content>
@@ -29,9 +31,3 @@ defineSlots<{
     </t-layout>
   </t-layout>
 </template>
-
-<style scoped lang="less">
-.u-main-content {
-  background: var(--u-bg-color);
-}
-</style>

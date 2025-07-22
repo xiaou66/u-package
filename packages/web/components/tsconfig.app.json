@@ -13,7 +13,9 @@
     "baseUrl": ".",
     "paths": {
       "@xiaou66/u-web-ui": ["./dist/index.d.ts"],
-      "@xiaou66/u-web-ui/*": ["./dist/*"]
+      "@xiaou66/u-web-ui/*": ["./dist/*"],
+      "@utils": ["./src/utils"],
+      "@": ["./src"]
     },
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.components.tsbuildinfo"
   }

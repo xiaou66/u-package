@@ -1,13 +1,7 @@
 <script setup lang="ts">
-
+import {getClassPrefix} from "@utils";
 </script>
 
 <template>
-  <div class="division"></div>
+  <div :class="getClassPrefix('setting-division')"></div>
 </template>
-
-<style scoped lang="less">
-.division {
-  border-bottom: 1px dashed var(--u-color-neutral-2);
-}
-</style>

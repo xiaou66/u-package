@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, useAttrs } from 'vue'
+import { getClassPrefix } from "@utils";
 
 withDefaults(defineProps<{
   title?: string;
@@ -17,10 +18,18 @@ const attrs = useAttrs();
 const hasClick = computed(() => {
   return 'onClick' in attrs || 'onClickCapture' in attrs
 });
+
+const settingItemClassList = computed(() => {
+  const classList: string[] = [];
+  classList.push(getClassPrefix('setting-item'))
+  if (hasClick) {
+    classList.push('cursor-pointer');
+  }
+  return classList;
+})
 </script>
 <template>
-  <div class="u-web-setting-item"
-       :class="{ 'cursor-pointer': hasClick }"
+  <div :class="settingItemClassList"
        v-on="{
           ...(hasClick && { click: $attrs.onClick || $attrs.onClickCapture })
         }">
