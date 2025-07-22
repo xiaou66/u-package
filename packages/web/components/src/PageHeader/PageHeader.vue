@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, useAttrs } from 'vue'
 import { getBuildCurrentClassPrefix } from '@utils'
-import type { PageHeaderProps, PageHeaderSlots } from './PageHeader'
+import type { PageHeaderEmits, PageHeaderProps, PageHeaderSlots } from './PageHeader'
 
 const props = withDefaults(defineProps<PageHeaderProps>(), {
   title: '',
@@ -20,13 +20,30 @@ const pageHeaderClassList = computed(() => {
 });
 
 defineSlots<PageHeaderSlots>();
+
+defineEmits<PageHeaderEmits>();
+
+
+const attrs = useAttrs();
+const hasBack = computed(() => {
+  console.log(attrs, 'attrs')
+  return 'back' in attrs;
+});
+
 </script>
 
 <template>
   <div :class="pageHeaderClassList">
-    <div :class="buildClassPrefix('header')"
-         class="flex items-center">
-      <div class="i-u-left"></div>
+    <div  class="flex items-center"
+          :class="buildClassPrefix('header')">
+      <slot v-if="hasBack || $slots.prefix"
+            name="prefix">
+        <t-button :class="buildClassPrefix('header', 'back')" shape="square" variant="text">
+          <template #icon>
+            <t-icon  class="i-u-left"></t-icon>
+          </template>
+        </t-button>
+      </slot>
       <div :class="buildClassPrefix('title')">
         <slot name="title">{{ title }}</slot>
       </div>

@@ -21,9 +21,13 @@ export interface PageHeaderSlots {
    * 额外
    */
   extra?: () => JSX.Element;
+  /**
+   * 标题前面
+   */
+  prefix?: () => JSX.Element;
 }
 
 
 export interface PageHeaderEmits {
-  (e: 'size-change', size: PageHeaderSize): void;
+  (e: 'back'): void;
 }

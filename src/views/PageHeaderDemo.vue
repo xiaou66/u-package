@@ -43,6 +43,19 @@ import { PageHeader } from '@xiaou66/u-web-ui'
         </template>
       </PageHeader>
     </div>
+    <div class="demo-section">
+    <h3>Custom Title</h3>
+    <PageHeader
+      title="设置页面"
+      subtitle="subtitle"
+      size="large"
+      @back="() => {}"
+    >
+      <template #extra>
+        <t-button>帮助</t-button>
+      </template>
+    </PageHeader>
+    </div>
   </div>
 </template>
 
