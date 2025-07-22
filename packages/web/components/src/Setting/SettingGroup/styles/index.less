@@ -1,6 +1,8 @@
 @import "../../../assets/less/variables.less";
 
-.@{u-prefix}-setting-group {
+@setting-group: @{u-prefix}-setting-group;
+
+.@{setting-group} {
   > div:last-child {
     border-radius: 6px;
     overflow: hidden;
@@ -9,12 +11,14 @@
       box-shadow: rgba(0, 0, 0, 0.04) 0px 3px 5px;
     }
   }
-  .header, .title {
-    --at-apply: mb-2;
-  }
-  .title {
-    --at-apply: text-xl pl-2;
-    font-weight: 600;
-    border-left: 2px solid rgb(var(--u-blue-7));
-  }
+}
+
+.@{setting-group}-header, .@{setting-group}-title {
+  --at-apply: mb-2;
+}
+
+.@{setting-group}-title {
+  --at-apply: text-xl pl-2;
+  font-weight: 600;
+  border-left: 2px solid rgb(var(--u-blue-7));
 }

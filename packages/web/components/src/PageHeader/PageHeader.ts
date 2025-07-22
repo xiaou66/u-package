@@ -1,3 +1,29 @@
+import type { JSX } from "vue/jsx-runtime";
+
+export type PageHeaderSize =  'small' | 'default' | 'large';
+
 export interface PageHeaderProps {
   title?: string;
+  subtitle?: string;
+  size?: PageHeaderSize;
+}
+
+export interface PageHeaderSlots {
+  /**
+   * 标题
+   */
+  title?: () => JSX.Element;
+  /**
+   * 子标题
+   */
+  subtitle?: () => JSX.Element;
+  /**
+   * 额外
+   */
+  extra?: () => JSX.Element;
+}
+
+
+export interface PageHeaderEmits {
+  (e: 'size-change', size: PageHeaderSize): void;
 }

@@ -1,6 +1,8 @@
 @import "../../../assets/less/variables.less";
 
-.@{u-prefix}-setting-item {
+@setting-item: @{u-prefix}-setting-item;
+
+.@{setting-item} {
   background: var(--u-bg-color-3);
   padding: 15px 10px;
   transition: all 280ms linear;
@@ -8,11 +10,12 @@
   &:hover {
     background: var(--u-hover-bg-color);
   }
-  .title {
-    --at-apply: text-4 font-bold mb-1;
-  }
-  .tips {
-    font-size: 12px;
-    color: var(--u-text-tips-color);
-  }
+}
+
+.@{setting-item}-title {
+  --at-apply: text-4 font-bold mb-1;
+}
+.@{setting-item}-tips {
+  font-size: 12px;
+  color: var(--u-text-tips-color);
 }

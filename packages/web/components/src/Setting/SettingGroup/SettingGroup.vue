@@ -9,8 +9,8 @@ defineProps<{
 
 <template>
   <div :class="[getClassPrefix('setting-group')]">
-    <div class="header">
-      <div class="title">
+    <div :class="getClassPrefix('setting-group-header')">
+      <div :class="getClassPrefix('setting-group-title')">
         {{ title }}
       </div>
       <div v-if="$slots.desc">

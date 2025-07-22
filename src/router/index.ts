@@ -12,6 +12,16 @@ export const routes: Readonly<RouteRecordRaw[]> = [
       icon: 'setting',
       menu: true
     }
+  },
+  {
+    name: 'PageHeader 组件',
+    path: '/page-header',
+    component: () => import('@/views/PageHeaderDemo.vue'),
+    meta: {
+      title: 'PageHeader 组件',
+      icon: 'view-list',
+      menu: true
+    }
   }
 ];
 

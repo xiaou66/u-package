@@ -22,7 +22,7 @@ const hasClick = computed(() => {
 const settingItemClassList = computed(() => {
   const classList: string[] = [];
   classList.push(getClassPrefix('setting-item'))
-  if (hasClick) {
+  if (hasClick.value) {
     classList.push('cursor-pointer');
   }
   return classList;
@@ -35,13 +35,13 @@ const settingItemClassList = computed(() => {
         }">
     <div class="flex justify-between items-center">
       <div>
-        <div class="title u-fx u-gap5 u-fac">
+        <div class="u-fx u-gap5 u-fac" :class="getClassPrefix('setting-item-title')">
           <slot name="title">
             {{ title }}
           </slot>
         </div>
         <slot name="desc">
-          <div class="tips">{{ desc }}</div>
+          <div :class="getClassPrefix('setting-item-desc')">{{ desc }}</div>
         </slot>
       </div>
       <div>
