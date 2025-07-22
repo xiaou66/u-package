@@ -1,2 +1,2 @@
 export * from './PageHeader.vue';
-export * from './PageHeader.ts';
+export * from  './PageHeader';
