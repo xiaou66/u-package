@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import WebBaseLayout from './WebBaseLayout.vue'
-import { LeftMenu } from '../../Menu/src'
+import { LeftMenu } from '../../Menu'
 import type { WebLayoutSlot } from "./WebLayout";
 
 // 定义插槽类型，提供智能提示
