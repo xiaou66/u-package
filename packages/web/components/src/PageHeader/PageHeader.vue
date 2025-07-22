@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed, useAttrs } from 'vue'
-import { getBuildCurrentClassPrefix } from '@utils'
+import { computed } from 'vue'
+import { getBuildCurrentClassPrefix, isEventExist } from '@utils'
 import type { PageHeaderEmits, PageHeaderProps, PageHeaderSlots } from './PageHeader'
 
 const props = withDefaults(defineProps<PageHeaderProps>(), {
@@ -23,11 +23,8 @@ defineSlots<PageHeaderSlots>();
 
 defineEmits<PageHeaderEmits>();
 
-
-const attrs = useAttrs();
 const hasBack = computed(() => {
-  console.log(attrs, 'attrs')
-  return 'back' in attrs;
+  return isEventExist('onBack')
 });
 
 </script>
@@ -38,7 +35,10 @@ const hasBack = computed(() => {
           :class="buildClassPrefix('header')">
       <slot v-if="hasBack || $slots.prefix"
             name="prefix">
-        <t-button :class="buildClassPrefix('header', 'back')" shape="square" variant="text">
+        <t-button :class="buildClassPrefix('header', 'back')"
+                  shape="square"
+                  variant="text"
+                  @click="$emit('back')">
           <template #icon>
             <t-icon  class="i-u-left"></t-icon>
           </template>
