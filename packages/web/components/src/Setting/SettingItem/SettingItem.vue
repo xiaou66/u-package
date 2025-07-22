@@ -19,7 +19,7 @@ const hasClick = computed(() => {
 });
 </script>
 <template>
-  <div class="setting-item"
+  <div class="u-web-setting-item"
        :class="{ 'cursor-pointer': hasClick }"
        v-on="{
           ...(hasClick && { click: $attrs.onClick || $attrs.onClickCapture })
@@ -44,22 +44,3 @@ const hasClick = computed(() => {
     </div>
   </div>
 </template>
-
-<style scoped lang="less">
-.setting-item {
-  background: v-bind(background);
-  padding: 15px 10px;
-  transition: all 280ms linear;
-  user-select: none;
-  &:hover {
-    background: var(--u-hover-bg-color);
-  }
-  .title {
-    --at-apply: text-4 font-bold mb-1;
-  }
-  .tips {
-    font-size: 12px;
-    color: var(--u-text-tips-color);
-  }
-}
-</style>
