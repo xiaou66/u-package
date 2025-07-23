@@ -1,0 +1,37 @@
+{
+  "name": "@xiaou66/u-utools-ui",
+  "version": "0.0.1",
+  "description": "utools-ui",
+  "main": "./dist/index.cjs.js",
+  "module": "./dist/index.es.js",
+  "types": "./dist/index.d.ts",
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite",
+    "prepare": "npm run build",
+    "publish": "npm publish"
+  },
+  "author": "xiaou",
+  "license": "ISC",
+  "dependencies": {
+    "@xiaou66/u-web-ui": "workspace:*"
+  },
+  "devDependencies": {
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.es.js",
+      "require": "./dist/index.cjs.js",
+      "default": "./dist/index.es.js"
+    },
+    "./dist/u-utools-ui.css": "./dist/u-utools-ui.css",
+    "./package.json": "./package.json"
+  }
+}
