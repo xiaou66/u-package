@@ -1,6 +1,10 @@
 import { getCurrentInstance } from 'vue'
 import { upperFirst } from 'es-toolkit'
 
+
+const VUE_EVENT_PREFIX = "on";
+const EVENT_MODIFIER_REGEXP = new RegExp(`(?!(?:.*Capture){2}|(?:.*Passive){2}|(?:.*Once){2})(?:Capture|Passive|Once){0,3}$`);
+
 /**
  *
  * 用户是否绑定了指定事件, 如果传多个事件名称, 只要有一个事件被绑定就会返回 true <br/>
@@ -12,7 +16,7 @@ import { upperFirst } from 'es-toolkit'
  */
 export function isEventExist(...eventNameList: string[]): boolean {
   for (const eventName of eventNameList) {
-    const vueEventName = eventName.startsWith("on") ?  eventName : `on${upperFirst(eventName)}`;
+    const vueEventName = eventName.startsWith(VUE_EVENT_PREFIX) ?  eventName : `${VUE_EVENT_PREFIX}${upperFirst(eventName)}`;
     const currentInstance = getCurrentInstance()
 
     if (!currentInstance) {
@@ -20,15 +24,35 @@ export function isEventExist(...eventNameList: string[]): boolean {
     }
     console.log('aaa', currentInstance.attrs || [], currentInstance.vnode?.props || {});
     const attrs = currentInstance.attrs || {};
-    for (const event of Object.keys(attrs).filter(item => item.startsWith("on"))) {
-      // ^onBack(?!(?:.*Capture){2}|(?:.*Passive){2}|(?:.*Once){2})(?:Capture|Passive|Once){0,3}$
-      if (event.match(new RegExp(`^${vueEventName}(Capture|Passive|Once){0,3}$`))) {
 
+    if (eventName in attrs) {
+      return true;
+    }
+
+    const props = (currentInstance.vnode?.props || {});
+
+    if (vueEventName in props) {
+      return true;
+    }
+
+    const eventAttrs = Object.keys(attrs)
+      .filter(item => item.startsWith(eventName));
+
+    for (const event of eventAttrs) {
+      // ^onBack(?!(?:.*Capture){2}|(?:.*Passive){2}|(?:.*Once){2})(?:Capture|Passive|Once){0,3}$
+      if (EVENT_MODIFIER_REGEXP.test(event)) {
+        return true;
       }
     }
 
-    if (vueEventName in (currentInstance.vnode?.props || {})) {
-      return true;
+    const eventProps = Object.keys(props)
+      .filter(item => item.startsWith(eventName));
+
+    for (const event of eventProps) {
+      // ^onBack(?!(?:.*Capture){2}|(?:.*Passive){2}|(?:.*Once){2})(?:Capture|Passive|Once){0,3}$
+      if (EVENT_MODIFIER_REGEXP.test(event)) {
+        return true;
+      }
     }
   }
 
