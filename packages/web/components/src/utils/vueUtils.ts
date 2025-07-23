@@ -1,9 +1,10 @@
 import { getCurrentInstance } from 'vue'
 import { upperFirst } from 'es-toolkit'
 
-
-const VUE_EVENT_PREFIX = "on";
-const EVENT_MODIFIER_REGEXP = new RegExp(`(?!(?:.*Capture){2}|(?:.*Passive){2}|(?:.*Once){2})(?:Capture|Passive|Once){0,3}$`);
+const VUE_EVENT_PREFIX = 'on'
+// 简化的事件修饰符正则，匹配 Vue 3 支持的修饰符组合
+const EVENT_MODIFIERS = ['Capture', 'Passive', 'Once']
+const EVENT_MODIFIER_REGEXP = new RegExp(`^(${EVENT_MODIFIERS.join('|')})*$`)
 
 /**
  *
@@ -15,46 +16,49 @@ const EVENT_MODIFIER_REGEXP = new RegExp(`(?!(?:.*Capture){2}|(?:.*Passive){2}|(
  * @see https://stackoverflow.com/questions/46706737/check-if-a-component-has-an-event-listener-attached-to-it/76208995#76208995
  */
 export function isEventExist(...eventNameList: string[]): boolean {
+  // 输入验证
+  if (!eventNameList.length) {
+    return false
+  }
+
+  const currentInstance = getCurrentInstance()
+  if (!currentInstance) {
+    return false
+  }
+
+  const { attrs = {}, vnode } = currentInstance
+  // 增加 vnode 空值检查
+  if (!vnode) {
+    return false
+  }
+
+  const props = vnode.props || {}
+
+  const allEventKeys: string[] = [
+    ...Object.keys(attrs).filter(key => key.startsWith(VUE_EVENT_PREFIX)),
+    ...Object.keys(props).filter(key => key.startsWith(VUE_EVENT_PREFIX)),
+  ];
+
+  // 遍历查找事件
   for (const eventName of eventNameList) {
-    const vueEventName = eventName.startsWith(VUE_EVENT_PREFIX) ?  eventName : `${VUE_EVENT_PREFIX}${upperFirst(eventName)}`;
-    const currentInstance = getCurrentInstance()
+    const vueEventName = eventName.startsWith(VUE_EVENT_PREFIX)
+      ? eventName
+      : `${VUE_EVENT_PREFIX}${upperFirst(eventName)}`
 
-    if (!currentInstance) {
-      return false;
-    }
-    console.log('aaa', currentInstance.attrs || [], currentInstance.vnode?.props || {});
-    const attrs = currentInstance.attrs || {};
-
-    if (eventName in attrs) {
-      return true;
+    if (allEventKeys.includes(vueEventName)) {
+      return true
     }
 
-    const props = (currentInstance.vnode?.props || {});
-
-    if (vueEventName in props) {
-      return true;
-    }
-
-    const eventAttrs = Object.keys(attrs)
-      .filter(item => item.startsWith(eventName));
-
-    for (const event of eventAttrs) {
-      // ^onBack(?!(?:.*Capture){2}|(?:.*Passive){2}|(?:.*Once){2})(?:Capture|Passive|Once){0,3}$
-      if (EVENT_MODIFIER_REGEXP.test(event)) {
-        return true;
-      }
-    }
-
-    const eventProps = Object.keys(props)
-      .filter(item => item.startsWith(eventName));
-
-    for (const event of eventProps) {
-      // ^onBack(?!(?:.*Capture){2}|(?:.*Passive){2}|(?:.*Once){2})(?:Capture|Passive|Once){0,3}$
-      if (EVENT_MODIFIER_REGEXP.test(event)) {
-        return true;
+    // 检查带修饰符的事件
+    for (const key of allEventKeys) {
+      if (key.startsWith(vueEventName)) {
+        const modifierPart = key.slice(vueEventName.length)
+        if (modifierPart && EVENT_MODIFIER_REGEXP.test(modifierPart)) {
+          return true
+        }
       }
     }
   }
 
-  return false;
+  return false
 }
