@@ -8,7 +8,7 @@ const EVENT_MODIFIER_REGEXP = new RegExp(`^(${EVENT_MODIFIERS.join('|')})*$`)
 
 /**
  *
- * 用户是否绑定了指定事件, 如果传多个事件名称, 只要有一个事件被绑定就会返回 true <br/>
+ * 用户是否绑定了指定事件, 如果传多个事件名称, 只要有一个事件绑定后会返回 true <br/>
  * vue3 会将事件自动加 on 前缀 <br/>
  * 如果使用 defineEmits 定义后原生事件会放到 attrs 中而自定义的事件并不会放到 attrs 中, 他会当作 props 放到当前 vNode 中 。 <br/>
  * @param eventNameList 待检测的绑定事件名称 (支持多个)
