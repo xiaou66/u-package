@@ -32,7 +32,7 @@ export default defineConfig({
     UnoCSS(),
     dts({
       insertTypesEntry: true,
-      include: ['src/**/*'],
+      include: ['src/**/*', 'env.d.ts'],
       exclude: ['src/**/*.spec.ts', 'src/**/*.test.ts', 'vite.config.*', 'vitest.config.*', '*.config.*'],
       staticImport: true,
       rollupTypes: true,

@@ -26,6 +26,7 @@ const leftMenuRef = useTemplateRef<LeftMenuInstance>('leftMenuRef');
         <LeftMenu ref="leftMenuRef" hideOperations>
           <template #logo>
             <t-avatar :image="avatar"></t-avatar>
+            <div class="title">{{ title }}</div>
           </template>
         </LeftMenu>
       </div>
@@ -53,6 +54,9 @@ const leftMenuRef = useTemplateRef<LeftMenuInstance>('leftMenuRef');
 <style lang="less">
 /* 覆盖 TDesign 菜单折叠状态下的 logo 左边距 */
 .t-is-collapsed {
+  .t-menu__logo .title {
+    display: none;
+  }
   .t-menu__logo > * {
     margin-left: 0 !important;
   }
@@ -61,6 +65,10 @@ const leftMenuRef = useTemplateRef<LeftMenuInstance>('leftMenuRef');
     border-bottom: none;
   }
 }
+.t-menu__logo {
+  padding: 0px 8px;
+}
+
 .t-default-menu__inner .t-menu {
   padding: 12px 6px;
 }
@@ -100,6 +108,7 @@ const leftMenuRef = useTemplateRef<LeftMenuInstance>('leftMenuRef');
       --at-apply: h-full overflow-y-auto;
       border-radius: var(--u-radius-medium);
       background-color: var(--u-bg-color-2);
+      box-shadow: rgba(0, 0, 0, 0.1) 0px 1px 2px 0px;
     }
   }
 }

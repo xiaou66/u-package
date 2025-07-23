@@ -30,10 +30,10 @@ export default defineConfig({
     UnoCSS(),
     dts({
       insertTypesEntry: true,
-      include: ['src/**/*'],
+      include: ['src/**/*', 'env.d.ts'],
       exclude: ['src/**/*.spec.ts', 'src/**/*.test.ts', 'vite.config.*', 'vitest.config.*', '*.config.*'],
       staticImport: true,
-      rollupTypes: true,
+      rollupTypes: false, // 禁用 rollupTypes 以避免 nextTick 符号跟踪问题
       tsconfigPath: './tsconfig.app.json',
       copyDtsFiles: false,
       logLevel: 'info'
