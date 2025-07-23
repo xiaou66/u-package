@@ -14,7 +14,7 @@
     "allowImportingTsExtensions": false,
     "strict": true,
     "noEmit": false,
-    "baseUrl": "./components",
+    "baseUrl": ".",
     "paths": {
       "@xiaou66/u-utools-ui": ["./dist/index.d.ts"],
       "@xiaou66/u-utools-ui/*": ["./dist/*"],
