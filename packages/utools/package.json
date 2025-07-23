@@ -12,7 +12,7 @@
     "dist"
   ],
   "scripts": {
-    "build": "vite build",
+    "build": "cd ../web && pnpm run build &&  cd ../utools && vite build",
     "dev": "vite",
     "prepare": "npm run build",
     "publish": "npm publish"

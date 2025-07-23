@@ -9,7 +9,7 @@ export const routes: Readonly<RouteRecordRaw[]> = [
     component: () => import('@/views/SettingDemo.vue'),
     meta: {
       title: 'setting 组件',
-      icon: 'setting',
+      icon: 'i-u-left',
       menu: true
     }
   },
@@ -19,7 +19,7 @@ export const routes: Readonly<RouteRecordRaw[]> = [
     component: () => import('@/views/PageHeaderDemo.vue'),
     meta: {
       title: 'PageHeader 组件',
-      icon: 'view-list',
+      icon: 'i-u-left',
       menu: true
     }
   }

@@ -8,7 +8,7 @@
     "playwright.config.*",
     "eslint.config.*",
     "packages/**/vite.config.*",
-    "uno.config.ts"
+    "uno.config.ts",
   ],
   "compilerOptions": {
     "noEmit": true,

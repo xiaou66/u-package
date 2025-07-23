@@ -1,4 +1,4 @@
-const cssPrefix = 'u-web';
+const cssPrefix = import.meta.env.VITE_U_PREFIX;
 
 
 export function getClassPrefix(...values: string[]) {

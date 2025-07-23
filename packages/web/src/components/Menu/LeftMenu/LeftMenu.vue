@@ -4,6 +4,11 @@ import { type RouteRecord, useRoute, useRouter } from 'vue-router'
 import type { MenuItem } from "../Menu";
 import type {LeftMenuInstance} from "./LeftMenu";
 
+withDefaults(defineProps<{
+  hideOperations?: boolean;
+}>(), {
+  hideOperations: false
+})
 const collapsed = ref(document.documentElement.clientWidth <= 800)
 
 function changeCollapsed() {
@@ -31,12 +36,16 @@ defineExpose<LeftMenuInstance>({
 <template>
   <t-menu :value="route.name"
           :collapsed="collapsed"
-          :width="['180px', '60px']">
-    <template #operations>
+          :width="['180px', '52px']">
+    <template v-if="!hideOperations"
+              #operations>
       <t-button variant="text" shape="square"
                 @click="changeCollapsed">
         <template #icon><t-icon name="view-list" /></template>
       </t-button>
+    </template>
+    <template v-if="$slots.logo" #logo>
+      <slot name="logo"></slot>
     </template>
     <t-menu-item v-for="(menuItem) in menuRouterList"
                  :key="menuItem.name"

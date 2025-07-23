@@ -41,6 +41,7 @@
     "@vue/test-utils": "^2.4.6",
     "@vue/tsconfig": "^0.7.0",
     "@xiaou66/u-web-ui": "workspace:*",
+    "@xiaou66/u-utools-ui": "workspace:*",
     "es-toolkit": "^1.39.7",
     "eslint": "^9.29.0",
     "eslint-plugin-oxlint": "~1.1.0",

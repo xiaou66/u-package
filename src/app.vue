@@ -1,11 +1,10 @@
 <script setup lang="ts">
-import {SettingItem, WebLayout} from '@xiaou66/u-web-ui'
+import { UtoolsLayout } from '@xiaou66/u-utools-ui'
 </script>
 
 <template>
-  <WebLayout>
-    <template v-slot:></template>
-  </WebLayout>
+  <UtoolsLayout>
+  </UtoolsLayout>
 </template>
 
 <style scoped>
