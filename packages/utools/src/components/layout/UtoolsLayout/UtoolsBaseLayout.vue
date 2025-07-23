@@ -9,7 +9,7 @@ import { getClassPrefix } from '@xiaou66/u-web-ui'
     </t-aside>
     <t-layout class="min-h-0"
               :class="[getClassPrefix('main-content')]">
-      <t-content class="xl:p-4 ut:p-2 p-1 h-full overflow-hidden">
+      <t-content class="h-full">
         <slot name="default"></slot>
       </t-content>
     </t-layout>

@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import UtoolsBaseLayout from './UtoolsBaseLayout.vue'
-import { getClassPrefix, LeftMenu } from '@xiaou66/u-web-ui'
+import { LeftMenu } from '@xiaou66/u-web-ui'
+import type { LeftMenuInstance } from '@xiaou66/u-web-ui'
+import { getUtoolsClassPrefix } from '@utils'
+import { useTemplateRef } from 'vue'
 withDefaults(
   defineProps<{
     title?: string
@@ -11,26 +14,37 @@ withDefaults(
     avatar: 'https://www.u-tools.cn/assets/favicon.png',
   },
 )
+const leftMenuRef = useTemplateRef<LeftMenuInstance>('leftMenuRef');
 </script>
 
 <template>
   <UtoolsBaseLayout>
     <template #left>
-      <LeftMenu hideOperations>
-        <template #logo>
-          <t-avatar :image="avatar"></t-avatar>
-        </template>
-      </LeftMenu>
+      <div :class="getUtoolsClassPrefix('left-menu')">
+        <div :class="getUtoolsClassPrefix('left-menu', 'collapse')"
+             @click="leftMenuRef?.changeCollapsed()" />
+        <LeftMenu ref="leftMenuRef" hideOperations>
+          <template #logo>
+            <t-avatar :image="avatar"></t-avatar>
+          </template>
+        </LeftMenu>
+      </div>
     </template>
     <template #default>
-      <div :class="getClassPrefix('content-wrapper')">
-        <div>
-          <div></div>
+      <div :class="getUtoolsClassPrefix('content-wrapper')">
+        <div class="flex justify-end align-center pr-2">
+          <div class="flex justify-end align-center"
+               style="font-size: 12px; line-height: 24px">进入操作引导</div>
         </div>
-        <div id="content">
-          <router-view />
+        <div class="content">
+          <div class="content-inner">
+            <router-view />
+          </div>
         </div>
-        <div>© {{ new Date().getFullYear() }} [xiaou]。保留所有权利</div>
+        <slot name="footer">
+          <div class="flex items-center justify-center"
+               style="font-size: 10px">© {{ new Date().getFullYear() }} [xiaou]。保留所有权利</div>
+        </slot>
       </div>
     </template>
   </UtoolsBaseLayout>
@@ -59,13 +73,35 @@ withDefaults(
     background: var(--u-bg-color-2);
   }
 }
-.u-utools-content-wrapper {
+.u-utools-left-menu {
+  position: relative;
   width: 100%;
-  min-height: 100vh;
-  overflow-y: auto;
-  padding: 10px 4px;
-  display: grid;
-  grid-template-rows: 15px 1fr 8px;
+  height: 100%;
+  .u-utools-left-menu-collapse {
+    z-index: 888;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--u-radius-circle);
+    background-color: var(--u-bg-color-2);
+    position: absolute;
+    right: -32px;
+    padding: 4px;
+    top: 8px;
+    cursor: pointer;
+  }
+}
+.u-utools-content-wrapper {
+  --at-apply: w-full min-h-screen h-full overflow-hidden grid;
+  box-sizing: border-box;
+  grid-template-rows: 24px calc(100vh - 24px - 15px) 15px;
+  .content {
+    padding: 4px;
+    .content-inner {
+      --at-apply: h-full overflow-y-auto;
+      border-radius: var(--u-radius-medium);
+      background-color: var(--u-bg-color-2);
+    }
+  }
 }
 </style>
 `
