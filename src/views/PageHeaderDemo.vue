@@ -63,7 +63,6 @@ const handleBack = () => {
       title="设置页面"
       subtitle="subtitle"
       size="large"
-      @back.once.passive="() => {}"
     >
       <template #extra>
         <t-button>帮助</t-button>
