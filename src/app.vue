@@ -3,7 +3,7 @@ import { UtoolsLayout } from '@xiaou66/u-utools-ui'
 import {onMounted} from "vue";
 
 onMounted(() => {
-  document.documentElement.setAttribute("theme-mode", "dark");
+  // document.documentElement.setAttribute("theme-mode", "dark");
 })
 </script>
 

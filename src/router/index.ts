@@ -22,6 +22,16 @@ export const routes: Readonly<RouteRecordRaw[]> = [
       icon: 'i-u-left',
       menu: true
     }
+  },
+  {
+    name: 'SplitPanel 组件',
+    path: '/split-panel',
+    component: () => import('@/views/SplitPanelDemo.vue'),
+    meta: {
+      title: 'SplitPanel 组件',
+      icon: 'i-u-left',
+      menu: true
+    }
   }
 ];
 
