@@ -1,11 +1,14 @@
 .u-slider {
   &-green {
+    &:hover {
+
+    }
     .t-slider__button {
       background: rgb(var(--green-4));
       border-color: rgb(var(--green-4));
     }
-    .t-slider__button--dragging {
-      background: rgb(var(--green-5));
+    .t-slider__button--dragging, .t-slider__button:hover {
+      background-color: rgb(var(--green-5));
       border-color: rgb(var(--green-5));
     }
   }
@@ -14,8 +17,8 @@
       background: rgb(var(--blue-5));
       border-color: rgb(var(--blue-5));
     }
-    .t-slider__button--dragging {
-      background: rgb(var(--blue-6));
+    .t-slider__button--dragging, .t-slider__button:hover {
+      background-color: rgb(var(--blue-6)) !important;
       border-color: rgb(var(--blue-6));
     }
   }
@@ -33,6 +36,6 @@
   }
   .t-slider__button--dragging {
     box-shadow: none;
-    transform: scale(1.2);
+    transform: scale(1.25);
   }
 }
