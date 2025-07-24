@@ -1,147 +1,147 @@
 <script setup lang="ts">
-import { ref, reactive, nextTick, onMounted, onUnmounted, provide } from 'vue';
+import { ref, reactive, nextTick, onMounted, onUnmounted, provide } from 'vue'
 
 interface Props {
-  hideOnSelect?: boolean;
+  hideOnSelect?: boolean
 }
 
 interface Emits {
-  (e: 'select', value: any, event: Event): void;
+  (e: 'select', value: any, event: Event): void
 }
 
 const props = withDefaults(defineProps<Props>(), {
   hideOnSelect: true,
-});
+})
 
-const emit = defineEmits<Emits>();
+const emit = defineEmits<Emits>()
 
-const prefixCls = 'u-context-menu';
-const triggerRef = ref<HTMLElement>();
-const menuRef = ref<HTMLElement>();
-const visible = ref(false);
+const prefixCls = 'u-context-menu'
+const triggerRef = ref<HTMLElement>()
+const menuRef = ref<HTMLElement>()
+const visible = ref(false)
 const menuStyle = reactive({
   left: '0px',
   top: '0px',
-});
+})
 
 const handleContextMenu = (event: MouseEvent) => {
-  event.preventDefault();
-  event.stopPropagation();
+  event.preventDefault()
+  event.stopPropagation()
 
   // 设置菜单位置
-  menuStyle.left = event.clientX + 'px';
-  menuStyle.top = event.clientY + 'px';
+  menuStyle.left = event.clientX + 'px'
+  menuStyle.top = event.clientY + 'px'
 
-  visible.value = true;
+  visible.value = true
 
   // 下一帧检查菜单位置是否超出屏幕
   nextTick(() => {
-    adjustMenuPosition(event.clientX, event.clientY);
-  });
-};
+    adjustMenuPosition(event.clientX, event.clientY)
+  })
+}
 
 const adjustMenuPosition = (x: number, y: number) => {
-  if (!menuRef.value) return;
+  if (!menuRef.value) return
 
-  const menu = menuRef.value;
-  const menuRect = menu.getBoundingClientRect();
-  const windowWidth = window.innerWidth;
-  const windowHeight = window.innerHeight;
+  const menu = menuRef.value
+  const menuRect = menu.getBoundingClientRect()
+  const windowWidth = window.innerWidth
+  const windowHeight = window.innerHeight
 
-  let adjustedX = x;
-  let adjustedY = y;
+  let adjustedX = x
+  let adjustedY = y
 
   // 如果菜单超出右边界，向左调整
   if (x + menuRect.width > windowWidth) {
-    adjustedX = windowWidth - menuRect.width - 4;
+    adjustedX = windowWidth - menuRect.width - 4
   }
 
   // 如果菜单超出下边界，向上调整
   if (y + menuRect.height > windowHeight) {
-    adjustedY = windowHeight - menuRect.height - 4;
+    adjustedY = windowHeight - menuRect.height - 4
   }
 
   // 确保不超出左边界和上边界
-  adjustedX = Math.max(4, adjustedX);
-  adjustedY = Math.max(4, adjustedY);
+  adjustedX = Math.max(4, adjustedX)
+  adjustedY = Math.max(4, adjustedY)
 
-  menuStyle.left = adjustedX + 'px';
-  menuStyle.top = adjustedY + 'px';
-};
+  menuStyle.left = adjustedX + 'px'
+  menuStyle.top = adjustedY + 'px'
+}
 
 const handleMaskClick = () => {
-  visible.value = false;
-};
+  visible.value = false
+}
 
 const handleSelect = (value: any, event: Event) => {
-  emit('select', value, event);
+  emit('select', value, event)
   if (props.hideOnSelect) {
-    visible.value = false;
+    visible.value = false
   }
-};
+}
 
 const handleClickOutside = (event: MouseEvent) => {
-  if (!visible.value) return;
+  if (!visible.value) return
 
-  const target = event.target as Node;
-  const menu = menuRef.value;
-  const trigger = triggerRef.value;
+  const target = event.target as HTMLElement
+  const menu = menuRef.value
+  const trigger = triggerRef.value
 
   // 完全忽略右键相关的所有事件
-  if (event.button === 2 || event.which === 3) return;
+  if (event.button === 2 || event.which === 3) return
 
-  if (menu && !menu.contains(target) && trigger && !trigger.contains(target)) {
-    visible.value = false;
+  // 检查是否点击在菜单或触发器内（子菜单现在在菜单内，会被自动包含）
+  const isClickInsideMenu = menu && menu.contains(target)
+  const isClickInsideTrigger = trigger && trigger.contains(target)
+
+  if (!isClickInsideMenu && !isClickInsideTrigger) {
+    visible.value = false
   }
-};
+}
 
 const handleEscape = (event: KeyboardEvent) => {
   if (event.key === 'Escape' && visible.value) {
-    visible.value = false;
+    visible.value = false
   }
-};
+}
 
 // 全局右键事件处理函数 - 完全阻止所有右键相关行为
 const handleGlobalContextMenu = (event: MouseEvent) => {
-  if (!visible.value) return;
+  if (!visible.value) return
 
   // 无条件阻止所有右键事件的默认行为和传播
-  event.preventDefault();
-  event.stopPropagation();
-  event.stopImmediatePropagation();
+  event.preventDefault()
+  event.stopPropagation()
+  event.stopImmediatePropagation()
 
   // 永远不关闭菜单
-};
+}
 
 // 提供给子组件使用的方法
 const closeMenu = () => {
-  visible.value = false;
-};
+  visible.value = false
+}
 
 // 提供上下文给子组件
-provide('handleSelect', handleSelect);
-provide('closeMenu', closeMenu);
+provide('handleSelect', handleSelect)
+provide('closeMenu', closeMenu)
 
 onMounted(() => {
-  document.addEventListener('click', handleClickOutside);
-  document.addEventListener('mousedown', handleClickOutside); // 添加mousedown监听
-  document.addEventListener('keydown', handleEscape);
-  document.addEventListener('contextmenu', handleGlobalContextMenu);
-});
+  document.addEventListener('click', handleClickOutside)
+  document.addEventListener('mousedown', handleClickOutside) // 添加mousedown监听
+  document.addEventListener('keydown', handleEscape)
+  document.addEventListener('contextmenu', handleGlobalContextMenu)
+})
 
 onUnmounted(() => {
-  document.removeEventListener('click', handleClickOutside);
-  document.removeEventListener('mousedown', handleClickOutside); // 移除mousedown监听
-  document.removeEventListener('keydown', handleEscape);
-  document.removeEventListener('contextmenu', handleGlobalContextMenu);
-});
+  document.removeEventListener('click', handleClickOutside)
+  document.removeEventListener('mousedown', handleClickOutside) // 移除mousedown监听
+  document.removeEventListener('keydown', handleEscape)
+  document.removeEventListener('contextmenu', handleGlobalContextMenu)
+})
 </script>
 <template>
-  <div
-    ref="triggerRef"
-    class="u-context-menu-trigger"
-    @contextmenu.prevent="handleContextMenu"
-  >
+  <div ref="triggerRef" class="u-context-menu-trigger" @contextmenu.prevent="handleContextMenu">
     <slot />
   </div>
 
