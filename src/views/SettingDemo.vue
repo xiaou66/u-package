@@ -5,7 +5,9 @@ import {SettingGroup, SettingItem} from "@xiaou66/u-web-ui";
 
 <template>
   <SettingGroup title="我是设置分组">
-    <SettingItem  title="我是设置">11</SettingItem>
+    <SettingItem  title="我是设置">
+      <t-input class="u-t-input"></t-input>
+    </SettingItem>
   </SettingGroup>
 </template>
 
