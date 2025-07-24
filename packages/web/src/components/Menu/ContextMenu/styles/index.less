@@ -1,10 +1,13 @@
+@import "../../../../assets/less/variables.less";
+@contextMenuPrefix: @{u-prefix}-context-menu;
+
 // 右键菜单容器样式
-.u-context-menu-trigger {
+.@{contextMenuPrefix}-trigger {
   display: contents;
 }
 
 // 遮罩层
-.u-context-menu-mask {
+.@{contextMenuPrefix}-mask {
   position: fixed;
   top: 0;
   left: 0;
@@ -15,7 +18,7 @@
 }
 
 // 菜单容器
-.u-context-menu-menu {
+.@{contextMenuPrefix}-menu {
   position: fixed;
   z-index: 1000;
   min-width: 100px;
@@ -32,7 +35,7 @@
 }
 
 // 子菜单弹出层
-.u-context-menu-submenu-popup {
+.@{contextMenuPrefix}-submenu-popup {
   position: absolute;
   left: 100%;
   top: 0;
@@ -40,7 +43,7 @@
 }
 
 // 菜单项样式
-.u-context-menu-item {
+.@{contextMenuPrefix}-item {
   display: flex;
   align-items: center;
   padding: 6px 12px;
@@ -62,7 +65,7 @@
     background-color: rgba(0, 0, 0, 0.08);
   }
 
-  &--disabled {
+  &-disabled {
     color: rgba(0, 0, 0, 0.25);
     cursor: not-allowed;
 
@@ -71,7 +74,7 @@
     }
   }
 
-  &--danger {
+  &-danger {
     color: #ff4d4f;
 
     &:hover {
@@ -79,45 +82,45 @@
     }
   }
 
-  &__icon {
+  &-icon {
     margin-right: 8px;
     font-size: 14px;
   }
 
-  &__label {
+  &-label {
     flex: 1;
   }
 }
 
 // 子菜单样式
-.u-context-menu-submenu {
+.@{contextMenuPrefix}-submenu {
   position: relative; // 为子菜单提供定位上下文
 
-  &__arrow {
+  &-arrow {
     margin-left: 8px;
     font-size: 10px;
     color: rgba(0, 0, 0, 0.45);
     transition: transform 0.2s ease;
   }
 
-  &--active {
+  &-active {
     background-color: rgba(0, 0, 0, 0.04);
 
-    .u-context-menu-submenu__arrow {
+    .@{contextMenuPrefix}-submenu-arrow {
       color: rgba(0, 0, 0, 0.88);
     }
   }
 
-  &--disabled {
-    .u-context-menu-submenu__arrow {
+  &-disabled {
+    .@{contextMenuPrefix}-submenu-arrow {
       color: rgba(0, 0, 0, 0.25);
     }
   }
 }
 
 // 分组标题样式
-.u-context-menu-group {
-  &__title {
+.@{contextMenuPrefix}-group {
+  &-title {
     padding: 8px 12px 4px;
     font-size: 12px;
     line-height: 20px;
@@ -133,7 +136,7 @@
 }
 
 // 分隔线样式
-.u-context-menu-divider {
+.@{contextMenuPrefix}-divider {
   height: 1px;
   background-color: #f0f0f0;
   margin: 4px 0;
@@ -141,12 +144,12 @@
 
 // 暗色主题支持
 @media (prefers-color-scheme: dark) {
-  .u-context-menu-menu {
+  .@{contextMenuPrefix}-menu {
     background: #1f1f1f;
     border-color: #424242;
   }
 
-  .u-context-menu-item {
+  .@{contextMenuPrefix}-item {
     color: rgba(255, 255, 255, 0.88);
 
     &:hover {
@@ -170,7 +173,7 @@
     }
   }
 
-  .u-context-menu-submenu {
+  .@{contextMenuPrefix}-submenu {
     &__arrow {
       color: rgba(255, 255, 255, 0.45);
     }
@@ -178,23 +181,23 @@
     &--active {
       background-color: rgba(255, 255, 255, 0.08);
 
-      .u-context-menu-submenu__arrow {
+      .@{contextMenuPrefix}-submenu__arrow {
         color: rgba(255, 255, 255, 0.88);
       }
     }
 
     &--disabled {
-      .u-context-menu-submenu__arrow {
+      .@{contextMenuPrefix}-submenu__arrow {
         color: rgba(255, 255, 255, 0.25);
       }
     }
   }
 
-  .u-context-menu-group__title {
+  .@{contextMenuPrefix}-group__title {
     color: rgba(255, 255, 255, 0.45);
   }
 
-  .u-context-menu-divider {
+  .@{contextMenuPrefix}-divider {
     background-color: #424242;
   }
 }

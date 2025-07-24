@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, reactive, nextTick, onMounted, onUnmounted, provide } from 'vue'
+import { getBuildCurrentClassPrefix } from '@utils'
 
 interface Props {
   hideOnSelect?: boolean
@@ -15,7 +16,7 @@ const props = withDefaults(defineProps<Props>(), {
 
 const emit = defineEmits<Emits>()
 
-const prefixCls = 'u-context-menu'
+const buildClassPrefix = getBuildCurrentClassPrefix('context-menu')
 const triggerRef = ref<HTMLElement>()
 const menuRef = ref<HTMLElement>()
 const visible = ref(false)
@@ -141,7 +142,11 @@ onUnmounted(() => {
 })
 </script>
 <template>
-  <div ref="triggerRef" class="u-context-menu-trigger" @contextmenu.prevent="handleContextMenu">
+  <div
+    ref="triggerRef"
+    :class="buildClassPrefix('trigger')"
+    @contextmenu.prevent="handleContextMenu"
+  >
     <slot />
   </div>
 
@@ -149,7 +154,7 @@ onUnmounted(() => {
     <div
       v-if="visible"
       ref="menuRef"
-      :class="`${prefixCls}-menu`"
+      :class="buildClassPrefix('menu')"
       :style="menuStyle"
       @contextmenu.prevent
     >
@@ -161,7 +166,7 @@ onUnmounted(() => {
   <Teleport to="body">
     <div
       v-if="visible"
-      :class="`${prefixCls}-mask`"
+      :class="buildClassPrefix('mask')"
       @click="handleMaskClick"
       @contextmenu.prevent="handleMaskClick"
     />

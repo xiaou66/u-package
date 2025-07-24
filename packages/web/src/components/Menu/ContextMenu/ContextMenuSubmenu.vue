@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, reactive, nextTick, onMounted, onUnmounted, provide, inject } from 'vue'
+import { getBuildCurrentClassPrefix } from '@utils'
 
 interface Props {
   label: string
@@ -16,6 +17,10 @@ const props = withDefaults(defineProps<Props>(), {
 })
 
 const emit = defineEmits<Emits>()
+
+const buildItemClassPrefix = getBuildCurrentClassPrefix('context-menu', 'item')
+const buildSubmenuClassPrefix = getBuildCurrentClassPrefix('context-menu', 'submenu')
+const buildMenuClassPrefix = getBuildCurrentClassPrefix('context-menu', 'menu')
 
 const triggerRef = ref<HTMLElement>()
 const submenuRef = ref<HTMLElement>()
@@ -262,11 +267,11 @@ onUnmounted(() => {
   <div
     ref="triggerRef"
     :class="[
-      'u-context-menu-item',
-      'u-context-menu-submenu',
+      buildItemClassPrefix(),
+      buildSubmenuClassPrefix(),
       {
-        'u-context-menu-item--disabled': disabled,
-        'u-context-menu-submenu--active': visible,
+        [buildItemClassPrefix('disabled')]: disabled,
+        [buildSubmenuClassPrefix('active')]: visible,
       },
     ]"
     @contextmenu.prevent.stop="handleContextMenu"
@@ -274,17 +279,17 @@ onUnmounted(() => {
     @mouseleave="handleMouseLeave"
     @click="handleClick"
   >
-    <span v-if="icon" class="u-context-menu-item__icon">
+    <span v-if="icon" :class="buildItemClassPrefix('icon')">
       {{ icon }}
     </span>
-    <span class="u-context-menu-item__label">{{ label }}</span>
-    <span class="u-context-menu-submenu__arrow">▶</span>
+    <span :class="buildItemClassPrefix('label')">{{ label }}</span>
+    <span :class="buildSubmenuClassPrefix('arrow')">▶</span>
 
     <!-- 子菜单 -->
     <div
       v-if="visible"
       ref="submenuRef"
-      :class="`u-context-menu-menu u-context-menu-submenu-popup`"
+      :class="[buildMenuClassPrefix(), buildSubmenuClassPrefix('popup')]"
       :style="submenuStyle"
       @contextmenu.prevent.stop="handleSubmenuContextMenu"
       @mouseenter="handleSubmenuMouseEnter"

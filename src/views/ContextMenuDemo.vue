@@ -1,7 +1,7 @@
 <template>
   <div class="context-menu-demo">
     <h2>右键菜单演示</h2>
-    
+
     <div class="demo-section">
       <h3>基础用法</h3>
       <ContextMenu @select="handleMenuSelect">
@@ -9,22 +9,22 @@
           右键点击这里
         </div>
         <template #content>
-          <ContextMenuItem 
-            label="复制" 
-            value="copy" 
-            icon="📋" 
+          <ContextMenuItem
+            label="复制"
+            value="copy"
+            icon="📋"
           />
-          <ContextMenuItem 
-            label="粘贴" 
-            value="paste" 
-            icon="📄" 
+          <ContextMenuItem
+            label="粘贴"
+            value="paste"
+            icon="📄"
           />
           <ContextMenuDivider />
-          <ContextMenuItem 
-            label="删除" 
-            value="delete" 
-            icon="🗑️" 
-            danger 
+          <ContextMenuItem
+            label="删除"
+            value="delete"
+            icon="🗑️"
+            danger
           />
         </template>
       </ContextMenu>
@@ -60,7 +60,7 @@
         <template #content>
           <ContextMenuItem label="刷新" value="refresh" icon="🔄" />
           <ContextMenuDivider />
-          
+
           <ContextMenuSubmenu label="新建" icon="➕">
             <ContextMenuItem label="文件夹" value="new-folder" icon="📁" />
             <ContextMenuItem label="文本文件" value="new-text" icon="📄" />
@@ -73,7 +73,7 @@
             <ContextMenuDivider />
             <ContextMenuItem label="快捷方式" value="new-shortcut" icon="🔗" />
           </ContextMenuSubmenu>
-          
+
           <ContextMenuSubmenu label="编辑" icon="✏️">
             <ContextMenuItem label="剪切" value="cut" icon="✂️" />
             <ContextMenuItem label="复制" value="copy-sub" icon="📋" />
@@ -85,7 +85,7 @@
               <ContextMenuItem label="清除选择" value="select-none" icon="❌" />
             </ContextMenuSubmenu>
           </ContextMenuSubmenu>
-          
+
           <ContextMenuDivider />
           <ContextMenuItem label="属性" value="properties" icon="⚙️" />
         </template>
@@ -101,7 +101,7 @@
         <template #content>
           <ContextMenuItem label="可用项" value="enabled" icon="✅" />
           <ContextMenuItem label="禁用项" value="disabled" icon="❌" disabled />
-          
+
           <ContextMenuSubmenu label="工具" icon="🔧">
             <ContextMenuItem label="搜索" value="search" icon="🔍" />
             <ContextMenuSubmenu label="视图" icon="👁️">
@@ -125,7 +125,7 @@
               <ContextMenuItem label="高级设置" value="settings-advanced" />
             </ContextMenuSubmenu>
           </ContextMenuSubmenu>
-          
+
           <ContextMenuDivider />
           <ContextMenuItem label="危险操作" value="danger" icon="⚠️" danger />
         </template>
@@ -141,13 +141,13 @@
 
 <script lang="ts">
 import { defineComponent, ref } from 'vue';
-import { 
-  ContextMenu, 
-  ContextMenuItem, 
-  ContextMenuGroup, 
+import {
+  ContextMenu,
+  ContextMenuItem,
+  ContextMenuGroup,
   ContextMenuDivider,
   ContextMenuSubmenu
-} from '../../packages/web/src/components/Menu/ContextMenu';
+} from '@xiaou66/u-utools-ui';
 
 export default defineComponent({
   name: 'ContextMenuDemo',

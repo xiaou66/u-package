@@ -1,13 +1,17 @@
 <script setup lang="ts">
+import { getBuildCurrentClassPrefix } from '@utils'
+
 interface Props {
-  title?: string;
+  title?: string
 }
 
-defineProps<Props>();
+defineProps<Props>()
+
+const buildClassPrefix = getBuildCurrentClassPrefix('context-menu', 'group')
 </script>
 <template>
-  <div class="u-context-menu-group">
-    <div v-if="title" class="u-context-menu-group__title">{{ title }}</div>
+  <div :class="buildClassPrefix()">
+    <div v-if="title" :class="buildClassPrefix('title')">{{ title }}</div>
     <slot />
   </div>
 </template>
