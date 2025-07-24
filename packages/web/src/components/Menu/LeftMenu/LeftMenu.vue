@@ -8,8 +8,11 @@ withDefaults(defineProps<{
   hideOperations?: boolean;
 }>(), {
   hideOperations: false
+});
+
+const collapsed = defineModel<boolean>('collapsed', {
+  default: false,
 })
-const collapsed = ref(document.documentElement.clientWidth <= 800)
 
 function changeCollapsed() {
   collapsed.value = !collapsed.value
@@ -35,7 +38,7 @@ defineExpose<LeftMenuInstance>({
 
 <template>
   <t-menu :value="route.name"
-          :collapsed="collapsed"
+          v-model:collapsed="collapsed"
           :width="['180px', '52px']">
     <template v-if="!hideOperations"
               #operations>

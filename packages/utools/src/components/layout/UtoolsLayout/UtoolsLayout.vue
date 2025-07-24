@@ -3,7 +3,7 @@ import UtoolsBaseLayout from './UtoolsBaseLayout.vue'
 import { LeftMenu } from '@xiaou66/u-web-ui'
 import type { LeftMenuInstance } from '@xiaou66/u-web-ui'
 import { getUtoolsClassPrefix } from '@utils'
-import { useTemplateRef } from 'vue'
+import { ref, useTemplateRef } from 'vue'
 withDefaults(
   defineProps<{
     title?: string
@@ -15,15 +15,22 @@ withDefaults(
   },
 )
 const leftMenuRef = useTemplateRef<LeftMenuInstance>('leftMenuRef');
+const collapsed = ref(true);
 </script>
 
 <template>
   <UtoolsBaseLayout>
     <template #left>
       <div :class="getUtoolsClassPrefix('left-menu')">
-        <div :class="getUtoolsClassPrefix('left-menu', 'collapse')"
-             @click="leftMenuRef?.changeCollapsed()" />
-        <LeftMenu ref="leftMenuRef" hideOperations>
+        <div class="flex items-center justify-center"
+             :class="getUtoolsClassPrefix('left-menu', 'collapse')"
+             @click="leftMenuRef?.changeCollapsed()">
+          <div class="text-lg font-bold"
+               :class="collapsed ? 'i-u-expand-left' : 'i-u-expand-right'" />
+        </div>
+        <LeftMenu ref="leftMenuRef"
+                  v-model:collapsed="collapsed"
+                  hideOperations>
           <template #logo>
             <t-avatar :image="avatar"></t-avatar>
             <div class="title">{{ title }}</div>
@@ -96,6 +103,12 @@ const leftMenuRef = useTemplateRef<LeftMenuInstance>('leftMenuRef');
     padding: 4px;
     top: 8px;
     cursor: pointer;
+    color: var(--u-text-color-3);
+    transition: all 280ms linear;
+    &:hover {
+      box-shadow: rgba(0, 0, 0, 0.1) 0px 1px 2px 0px;
+      color: var(--u-text-hover-color);
+    }
   }
 }
 .u-utools-content-wrapper {
