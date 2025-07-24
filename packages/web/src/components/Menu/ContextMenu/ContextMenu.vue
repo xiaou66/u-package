@@ -163,7 +163,7 @@ onUnmounted(() => {
       v-if="visible"
       :class="`${prefixCls}-mask`"
       @click="handleMaskClick"
-      @contextmenu.prevent
+      @contextmenu.prevent="handleMaskClick"
     />
   </Teleport>
 </template>
