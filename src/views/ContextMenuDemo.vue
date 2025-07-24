@@ -1,7 +1,7 @@
 <template>
   <div class="context-menu-demo">
     <h2>右键菜单演示</h2>
-
+    <t-slider class="u-slider u-slider-no-fill u-slider-blue" />
     <div class="demo-section">
       <h3>基础用法</h3>
       <ContextMenu @select="handleMenuSelect">
@@ -196,7 +196,7 @@ export default defineComponent({
 });
 </script>
 
-<style scoped>
+<style lang="less">
 .context-menu-demo {
   padding: 20px;
 }
