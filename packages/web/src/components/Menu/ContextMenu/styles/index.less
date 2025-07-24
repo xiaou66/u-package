@@ -24,13 +24,10 @@
   min-width: 100px;
   padding: 4px 0;
   width: max-content;
-  background: #ffffff;
-  border: 1px solid #e7e7e7;
-  border-radius: 6px;
-  box-shadow:
-    0 6px 16px 0 rgba(0, 0, 0, 0.08),
-    0 3px 6px -4px rgba(0, 0, 0, 0.12),
-    0 9px 28px 8px rgba(0, 0, 0, 0.05);
+  background: var(--u-bg-color-3);
+  border: 1px solid var(--gray-3);
+  border-radius: var(--u-radius-default);
+  box-shadow: var(--u-shadow-lg);
   user-select: none;
 }
 
@@ -50,7 +47,7 @@
   margin: 0 4px;
   font-size: 14px;
   line-height: 22px;
-  color: rgba(0, 0, 0, 0.88);
+  color: var(--u-text-color);
   cursor: pointer;
   border-radius: 4px;
   transition: all 0.2s ease;
@@ -58,27 +55,25 @@
   white-space: nowrap;
 
   &:hover {
-    background-color: rgba(0, 0, 0, 0.04);
+    background-color: var(--u-bg-color-3-hover);
   }
 
   &:active {
-    background-color: rgba(0, 0, 0, 0.08);
+    background-color: var(--u-bg-color-3-active);
   }
 
   &-disabled {
-    color: rgba(0, 0, 0, 0.25);
+    color: var(--u-text-color-disabled);
     cursor: not-allowed;
-
     &:hover {
       background-color: transparent;
     }
   }
 
   &-danger {
-    color: #ff4d4f;
-
+    color: var(--u-text-color-danger);
     &:hover {
-      background-color: #fff2f0;
+      background-color: rgba(var(--red-5), 0.1);
     }
   }
 
@@ -95,25 +90,24 @@
 // 子菜单样式
 .@{contextMenuPrefix}-submenu {
   position: relative; // 为子菜单提供定位上下文
-
   &-arrow {
     margin-left: 8px;
     font-size: 10px;
-    color: rgba(0, 0, 0, 0.45);
-    transition: transform 0.2s ease;
+    color: rgb(var(--gray-4));
+    transition: color 90ms linear;
   }
 
   &-active {
     background-color: rgba(0, 0, 0, 0.04);
-
-    .@{contextMenuPrefix}-submenu-arrow {
-      color: rgba(0, 0, 0, 0.88);
+    // 当前菜单项的直接箭头
+    >.@{contextMenuPrefix}-submenu-arrow {
+      color: rgb(var(--gray-6));
     }
   }
 
   &-disabled {
     .@{contextMenuPrefix}-submenu-arrow {
-      color: rgba(0, 0, 0, 0.25);
+      color: rgb(var(--gray-3));
     }
   }
 }
@@ -121,83 +115,23 @@
 // 分组标题样式
 .@{contextMenuPrefix}-group {
   &-title {
-    padding: 8px 12px 4px;
+    padding: 4px 6px 4px;
     font-size: 12px;
     line-height: 20px;
-    color: rgba(0, 0, 0, 0.45);
+    color: var(--u-text-color-secondary);
     font-weight: 500;
   }
 
   &:not(:first-child) {
-    border-top: 1px solid #f0f0f0;
-    margin-top: 4px;
-    padding-top: 4px;
+    border-top: 1px solid var(--u-color-neutral-2);
+    margin-top: 2px;
+    padding-top: 2px;
   }
 }
 
 // 分隔线样式
 .@{contextMenuPrefix}-divider {
   height: 1px;
-  background-color: #f0f0f0;
+  background-color: var(--u-color-neutral-2);
   margin: 4px 0;
-}
-
-// 暗色主题支持
-@media (prefers-color-scheme: dark) {
-  .@{contextMenuPrefix}-menu {
-    background: #1f1f1f;
-    border-color: #424242;
-  }
-
-  .@{contextMenuPrefix}-item {
-    color: rgba(255, 255, 255, 0.88);
-
-    &:hover {
-      background-color: rgba(255, 255, 255, 0.08);
-    }
-
-    &:active {
-      background-color: rgba(255, 255, 255, 0.12);
-    }
-
-    &--disabled {
-      color: rgba(255, 255, 255, 0.25);
-    }
-
-    &--danger {
-      color: #ff7875;
-
-      &:hover {
-        background-color: rgba(255, 77, 79, 0.1);
-      }
-    }
-  }
-
-  .@{contextMenuPrefix}-submenu {
-    &__arrow {
-      color: rgba(255, 255, 255, 0.45);
-    }
-
-    &--active {
-      background-color: rgba(255, 255, 255, 0.08);
-
-      .@{contextMenuPrefix}-submenu__arrow {
-        color: rgba(255, 255, 255, 0.88);
-      }
-    }
-
-    &--disabled {
-      .@{contextMenuPrefix}-submenu__arrow {
-        color: rgba(255, 255, 255, 0.25);
-      }
-    }
-  }
-
-  .@{contextMenuPrefix}-group__title {
-    color: rgba(255, 255, 255, 0.45);
-  }
-
-  .@{contextMenuPrefix}-divider {
-    background-color: #424242;
-  }
 }

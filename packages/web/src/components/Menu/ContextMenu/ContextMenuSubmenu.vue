@@ -279,7 +279,7 @@ onUnmounted(() => {
     @mouseleave="handleMouseLeave"
     @click="handleClick"
   >
-    <span v-if="icon" :class="buildItemClassPrefix('icon')">
+    <span v-if="icon" :class="[buildItemClassPrefix('icon'), icon]">
       {{ icon }}
     </span>
     <span :class="buildItemClassPrefix('label')">{{ label }}</span>

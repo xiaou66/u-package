@@ -107,7 +107,7 @@ const collapsed = ref(true);
     transition: all 280ms linear;
     &:hover {
       box-shadow: rgba(0, 0, 0, 0.1) 0px 1px 2px 0px;
-      color: var(--u-text-hover-color);
+      color: var(--u-text-color-hover);
     }
   }
 }

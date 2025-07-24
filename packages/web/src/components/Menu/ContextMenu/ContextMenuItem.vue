@@ -66,7 +66,7 @@ const handleContextMenu = (event: Event) => {
     @click="handleClick"
     @contextmenu.prevent.stop="handleContextMenu"
   >
-    <span v-if="icon" :class="buildClassPrefix('icon')">
+    <span v-if="icon" :class="[buildClassPrefix('icon'), icon]">
       {{ icon }}
     </span>
     <span :class="buildClassPrefix('label')">{{ label }}</span>

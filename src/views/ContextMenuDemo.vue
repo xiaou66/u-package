@@ -41,7 +41,6 @@
             <ContextMenuItem label="撤销" value="undo" icon="↩️" />
             <ContextMenuItem label="重做" value="redo" icon="↪️" />
           </ContextMenuGroup>
-          <ContextMenuDivider />
           <ContextMenuGroup title="文件操作">
             <ContextMenuItem label="新建" value="new" icon="➕" />
             <ContextMenuItem label="打开" value="open" icon="📂" />
@@ -102,6 +101,29 @@
           <ContextMenuItem label="可用项" value="enabled" icon="✅" />
           <ContextMenuItem label="禁用项" value="disabled" icon="❌" disabled />
 
+          <ContextMenuSubmenu label="工具" icon="🔧">
+            <ContextMenuItem label="搜索" value="search" icon="🔍" />
+            <ContextMenuSubmenu label="视图" icon="👁️">
+              <ContextMenuItem label="列表视图" value="view-list" icon="📋" />
+              <ContextMenuItem label="图标视图" value="view-icons" icon="🎯" />
+              <ContextMenuSubmenu label="详细信息" icon="📊">
+                <ContextMenuItem label="显示大小" value="show-size" />
+                <ContextMenuItem label="显示日期" value="show-date" />
+                <ContextMenuItem label="显示类型" value="show-type" />
+                <ContextMenuSubmenu label="排序方式" icon="🔄">
+                  <ContextMenuItem label="按名称" value="sort-name" />
+                  <ContextMenuItem label="按大小" value="sort-size" />
+                  <ContextMenuItem label="按日期" value="sort-date" />
+                  <ContextMenuItem label="按类型" value="sort-type" />
+                </ContextMenuSubmenu>
+              </ContextMenuSubmenu>
+            </ContextMenuSubmenu>
+            <ContextMenuDivider />
+            <ContextMenuSubmenu label="设置" icon="⚙️" disabled>
+              <ContextMenuItem label="通用设置" value="settings-general" />
+              <ContextMenuItem label="高级设置" value="settings-advanced" />
+            </ContextMenuSubmenu>
+          </ContextMenuSubmenu>
           <ContextMenuSubmenu label="工具" icon="🔧">
             <ContextMenuItem label="搜索" value="search" icon="🔍" />
             <ContextMenuSubmenu label="视图" icon="👁️">
