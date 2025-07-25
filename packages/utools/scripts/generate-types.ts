@@ -3,8 +3,15 @@
  * 根据导出的组件自动生成 vue-component-type-helpers 类型定义
  */
 
-const fs = require('fs')
-const path = require('path')
+import fs from 'fs'
+import path from 'path'
+
+// 类型定义
+interface ComponentInfo {
+  name: string
+  relativePath: string
+  importPath: string
+}
 
 const utoolsDir = path.resolve(__dirname, '..')
 const srcDir = path.join(utoolsDir, 'src')
@@ -13,11 +20,11 @@ const typesFilePath = path.join(srcDir, 'types.ts')
 /**
  * 扫描组件导出文件，提取组件信息
  */
-function scanComponentExports() {
-  const components = []
+export function scanComponentExports(): ComponentInfo[] {
+  const components: ComponentInfo[] = []
 
   // 扫描 src/components 目录下的所有 index.ts 文件
-  function scanDirectory(dir, basePath = '') {
+  function scanDirectory(dir: string, basePath: string = ''): void {
     const items = fs.readdirSync(dir)
 
     for (const item of items) {
@@ -41,8 +48,8 @@ function scanComponentExports() {
 /**
  * 从 index.ts 文件中提取组件导出
  */
-function extractExports(content, basePath) {
-  const components = []
+function extractExports(content: string, basePath: string): ComponentInfo[] {
+  const components: ComponentInfo[] = []
 
   // 匹配 export { default as ComponentName } from './ComponentName.vue'
   const defaultExportRegex = /export\s*{\s*default\s+as\s+(\w+)\s*}\s*from\s*['"]([^'"]+\.vue)['"]/g
@@ -50,7 +57,7 @@ function extractExports(content, basePath) {
   // 匹配 export { ComponentName } from './ComponentName.vue'
   const namedExportRegex = /export\s*{\s*(\w+)\s*}\s*from\s*['"]([^'"]+\.vue)['"]/g
 
-  let match
+  let match: RegExpExecArray | null
 
   // 处理 default as 导出
   while ((match = defaultExportRegex.exec(content)) !== null) {
@@ -84,7 +91,7 @@ function extractExports(content, basePath) {
 /**
  * 验证组件名称是否有效
  */
-function isValidComponentName(name) {
+function isValidComponentName(name: string): boolean {
   // 只处理以大写字母开头的组件名
   return /^[A-Z][a-zA-Z0-9]*$/.test(name) &&
          !name.includes('Test') &&
@@ -94,7 +101,7 @@ function isValidComponentName(name) {
 /**
  * 生成 types.ts 文件内容
  */
-function generateTypesFile(components) {
+export function generateTypesFile(components: ComponentInfo[]): string {
   const imports = components.map(comp =>
     `import ${comp.name} from '${comp.importPath}'`
   ).join('\n')
@@ -168,7 +175,7 @@ ${globalComponents}
 /**
  * 主函数
  */
-function main() {
+export function main(): void {
   try {
     console.log('🔍 扫描组件导出...')
     const components = scanComponentExports()
@@ -200,7 +207,7 @@ function main() {
     console.log(`📍 文件位置: ${path.relative(process.cwd(), typesFilePath)}`)
 
   } catch (error) {
-    console.error('❌ 生成失败:', error.message)
+    console.error('❌ 生成失败:', (error as Error).message)
     process.exit(1)
   }
 }
@@ -208,10 +215,4 @@ function main() {
 // 如果直接运行此脚本
 if (require.main === module) {
   main()
-}
-
-module.exports = {
-  scanComponentExports,
-  generateTypesFile,
-  main
 }

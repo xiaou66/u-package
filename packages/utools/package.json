@@ -15,9 +15,7 @@
     "build": "cd ../web && pnpm run build &&  cd ../utools && vite build",
     "dev": "vite",
     "prepare": "npm run build",
-    "publish": "npm publish",
-    "generate-types": "node scripts/generate-types.js",
-    "prebuild": "npm run generate-types"
+    "publish": "npm publish"
   },
   "author": "xiaou",
   "license": "ISC",
