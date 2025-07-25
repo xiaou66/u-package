@@ -16,7 +16,7 @@ export interface LeftMenuInstance {
 }
 
 export type MenuRouterItem = (RouteRecord & { meta?: MenuItem });
-
+export type LoadRouterType = () => MenuRouterItem[];
 /**
  * LeftMenu 组件 Props
  */
@@ -28,11 +28,11 @@ export interface LeftMenuProps {
   /**
    * 自定义加载路由事件
    */
-  loadRouter?: () => MenuRouterItem[];
+  loadRouter?: LoadRouterType;
   /**
    * 是否启用刷新事件监听器
    */
-  refreshEventListener: boolean;
+  refreshEventListener?: boolean;
 }
 
 
