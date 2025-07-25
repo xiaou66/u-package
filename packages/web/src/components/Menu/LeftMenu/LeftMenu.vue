@@ -1,20 +1,15 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { type RouteRecord, useRoute, useRouter } from 'vue-router'
-import type { MenuItem } from "../Menu";
-import type {LeftMenuInstance} from "./LeftMenu";
+import {
+  LeftMenuEvents,
+  type LeftMenuInstance,
+  type LeftMenuProps,
+  type MenuRouterItem
+} from "./LeftMenu";
+import {useEventListener} from "@vueuse/core";
 
-const props = withDefaults(defineProps<{
-  hideOperations?: boolean;
-  /**
-   * 自定义加载路由事件
-   */
-  loadRouter?: () => MenuRouterItem[];
-  /**
-   * 是否启用刷新事件监听器
-   */
-  refreshEventListener: boolean;
-}>(), {
+const props = withDefaults(defineProps<LeftMenuProps>(), {
   hideOperations: false,
   refreshEventListener: false,
 });
@@ -29,7 +24,6 @@ function changeCollapsed() {
 
 const router = useRouter()
 const route = useRoute();
-type MenuRouterItem = (RouteRecord & { meta?: MenuItem });
 const menuRouterList = ref<MenuRouterItem[]>([])
 
 // 方法
@@ -40,7 +34,11 @@ function autoLoadRouter() {
 }
 
 function loadRouter() {
-  props?.loadRouter() || autoLoadRouter();
+  if (props.loadRouter) {
+    props.loadRouter();
+  } else {
+    autoLoadRouter();
+  }
 }
 
 onMounted(() => {
@@ -56,6 +54,11 @@ function getValidChildren(menuItem: MenuRouterItem): MenuRouterItem[] {
   if (!menuItem.children) return [];
   return menuItem.children.filter(child => child.meta?.menu) as MenuRouterItem[];
 }
+
+if (props.refreshEventListener) {
+  useEventListener(document, LeftMenuEvents.Refresh, loadRouter);
+}
+
 
 defineExpose<LeftMenuInstance>({
   changeCollapsed,
