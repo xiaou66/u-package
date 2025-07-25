@@ -12,6 +12,18 @@ const router = createRouter({
         icon: 'i-u-left',
         menu: true
       },
+      children: [
+        {
+          name: 'setting-group',
+          path: 'setting-group',
+          component: () => import('@/views/SettingDemo.vue'),
+          meta: {
+            title: 'setting-group',
+            icon: 'i-u-left',
+            menu: true
+          }
+        }
+      ]
     },
     {
       name: 'PageHeader 组件',

@@ -4,10 +4,19 @@ import { type RouteRecord, useRoute, useRouter } from 'vue-router'
 import type { MenuItem } from "../Menu";
 import type {LeftMenuInstance} from "./LeftMenu";
 
-withDefaults(defineProps<{
+const props = withDefaults(defineProps<{
   hideOperations?: boolean;
+  /**
+   * 自定义加载路由事件
+   */
+  loadRouter?: () => MenuRouterItem[];
+  /**
+   * 是否启用刷新事件监听器
+   */
+  refreshEventListener: boolean;
 }>(), {
-  hideOperations: false
+  hideOperations: false,
+  refreshEventListener: false,
 });
 
 const collapsed = defineModel<boolean>('collapsed', {
@@ -23,9 +32,19 @@ const route = useRoute();
 type MenuRouterItem = (RouteRecord & { meta?: MenuItem });
 const menuRouterList = ref<MenuRouterItem[]>([])
 
-onMounted(() => {
+// 方法
+function autoLoadRouter() {
   menuRouterList.value = router.getRoutes().filter(item => item.meta)
+    .filter((item) => item.path.split("/").length <= 2)
     .filter((item) => item.meta.menu) as MenuRouterItem[];
+}
+
+function loadRouter() {
+  props?.loadRouter() || autoLoadRouter();
+}
+
+onMounted(() => {
+  autoLoadRouter();
 })
 
 function go(item: RouteRecord) {
@@ -39,7 +58,8 @@ function getValidChildren(menuItem: MenuRouterItem): MenuRouterItem[] {
 }
 
 defineExpose<LeftMenuInstance>({
-  changeCollapsed
+  changeCollapsed,
+  refreshRouter: loadRouter
 });
 </script>
 
@@ -61,7 +81,7 @@ defineExpose<LeftMenuInstance>({
     <!-- 渲染菜单项 -->
     <template v-for="(menuItem) in menuRouterList" :key="String(menuItem.name)">
       <!-- 有子菜单的情况 -->
-      <t-submenu 
+      <t-submenu
         v-if="getValidChildren(menuItem).length > 0"
         :value="String(menuItem.name)">
         <template #icon>
@@ -70,9 +90,9 @@ defineExpose<LeftMenuInstance>({
         <template #title>
           {{ menuItem.meta.title }}
         </template>
-        
+
         <!-- 渲染子菜单项 -->
-        <t-menu-item 
+        <t-menu-item
           v-for="childItem in getValidChildren(menuItem)"
           :key="String(childItem.name)"
           :value="String(childItem.name)"
@@ -85,9 +105,9 @@ defineExpose<LeftMenuInstance>({
       </t-submenu>
 
       <!-- 没有子菜单的普通菜单项 -->
-      <t-menu-item 
+      <t-menu-item
         v-else
-        :value="String(menuItem.name)" 
+        :value="String(menuItem.name)"
         @click="go(menuItem)">
         <template #icon>
           <t-icon :class="menuItem.meta.icon"></t-icon>
