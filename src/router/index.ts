@@ -36,7 +36,12 @@ const router = createRouter({
     {
       path: '/context-menu',
       name: 'context-menu',
-      component: () => import('../views/ContextMenuDemo.vue')
+      component: () => import('../views/ContextMenuDemo.vue'),
+      meta: {
+        title: '右键菜单',
+        icon: 'i-u-left',
+        menu: true
+      }
     }
   ]
 })
