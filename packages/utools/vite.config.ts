@@ -6,6 +6,7 @@ import AutoImport from 'unplugin-auto-import/vite';
 import Components from 'unplugin-vue-components/vite';
 import { TDesignResolver } from 'unplugin-vue-components/resolvers';
 import {fileURLToPath, URL} from "node:url";
+import autoGenerateTypesPlugin from './plugins/auto-generate-types-plugin.js';
 
 export default defineConfig({
   build: {
@@ -26,6 +27,13 @@ export default defineConfig({
     }
   },
   plugins: [
+    autoGenerateTypesPlugin({
+      enabled: true,
+      watchPaths: [
+        'src/components/**/index.ts',
+        'src/components/**/*.vue'
+      ]
+    }),
     vue(),
     UnoCSS(),
     dts({

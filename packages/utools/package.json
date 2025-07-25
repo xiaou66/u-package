@@ -15,14 +15,15 @@
     "build": "cd ../web && pnpm run build &&  cd ../utools && vite build",
     "dev": "vite",
     "prepare": "npm run build",
-    "publish": "npm publish"
+    "publish": "npm publish",
+    "generate-types": "node scripts/generate-types.js",
+    "prebuild": "npm run generate-types"
   },
   "author": "xiaou",
   "license": "ISC",
   "dependencies": {
-    "@xiaou66/u-web-ui": "workspace:*"
-  },
-  "devDependencies": {
+    "@xiaou66/u-web-ui": "workspace:*",
+    "vue-component-type-helpers": "^3.0.4"
   },
   "exports": {
     ".": {

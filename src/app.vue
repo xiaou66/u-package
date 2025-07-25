@@ -8,7 +8,6 @@ onMounted(() => {
 
 <template>
   <div id="app">
-    <UtoolsLayout />
   </div>
 </template>
 
