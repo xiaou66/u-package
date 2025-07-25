@@ -4,23 +4,34 @@ const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     {
-      path: '/',
-      redirect: '/split-panel'
-    },
-    {
-      path: '/split-panel',
-      name: 'split-panel',
-      component: () => import('../views/SplitPanelDemo.vue')
-    },
-    {
-      path: '/page-header',
-      name: 'page-header',
-      component: () => import('../views/PageHeaderDemo.vue')
-    },
-    {
+      name: 'setting 组件',
       path: '/setting',
-      name: 'setting',
-      component: () => import('../views/SettingDemo.vue')
+      component: () => import('@/views/SettingDemo.vue'),
+      meta: {
+        title: 'setting 组件',
+        icon: 'i-u-left',
+        menu: true
+      }
+    },
+    {
+      name: 'PageHeader 组件',
+      path: '/page-header',
+      component: () => import('@/views/PageHeaderDemo.vue'),
+      meta: {
+        title: 'PageHeader 组件',
+        icon: 'i-u-left',
+        menu: true
+      }
+    },
+    {
+      name: 'SplitPanel 组件',
+      path: '/split-panel',
+      component: () => import('@/views/SplitPanelDemo.vue'),
+      meta: {
+        title: 'SplitPanel 组件',
+        icon: 'i-u-left',
+        menu: true
+      }
     },
     {
       path: '/context-menu',
