@@ -20,48 +20,48 @@ function autoGenerateTypesPlugin(options = {}) {
 
   let isGenerating = false
   let generateTimer = null
-  
+
   const pluginName = 'auto-generate-types'
-  
+
   function debounceGenerate() {
     if (generateTimer) {
       clearTimeout(generateTimer)
     }
-    
+
     generateTimer = setTimeout(() => {
       generateTypes()
     }, debounceMs)
   }
-  
+
   function generateTypes() {
     if (isGenerating) return
-    
+
     isGenerating = true
-    
+
     try {
       console.log(`[${pluginName}] 🔄 重新生成组件类型...`)
-      
+
       const components = scanComponentExports()
-      
+
       if (components.length === 0) {
         console.log(`[${pluginName}] ⚠️  未找到组件导出`)
         return
       }
-      
+
       const typesContent = generateTypesFile(components)
       const outputPath = path.resolve(process.cwd(), outputFile)
-      
+
       fs.writeFileSync(outputPath, typesContent, 'utf8')
-      
+
       console.log(`[${pluginName}] ✅ 类型文件已更新 (${components.length} 个组件)`)
-      
+
     } catch (error) {
       console.error(`[${pluginName}] ❌ 生成失败:`, error.message)
     } finally {
       isGenerating = false
     }
   }
-  
+
   function shouldWatch(filePath) {
     return watchPaths.some(pattern => {
       // 简单的 glob 匹配
@@ -74,31 +74,31 @@ function autoGenerateTypesPlugin(options = {}) {
       return regex.test(filePath)
     })
   }
-  
+
   return {
     name: pluginName,
-    
+
     buildStart() {
       if (!enabled) return
-      
+
       // 初始生成
       generateTypes()
     },
-    
+
     handleHotUpdate({ file, server }) {
       if (!enabled) return
-      
+
       const relativePath = path.relative(process.cwd(), file)
-      
+
       if (shouldWatch(relativePath)) {
         console.log(`[${pluginName}] 📁 检测到文件变化: ${relativePath}`)
         debounceGenerate()
       }
     },
-    
+
     configureServer(server) {
       if (!enabled) return
-      
+
       // 添加自定义命令
       server.middlewares.use('/__generate-types', (req, res) => {
         generateTypes()

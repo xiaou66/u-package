@@ -187,11 +187,11 @@ function main() {
     const typesContent = generateTypesFile(components)
 
     // 备份现有文件
-    if (fs.existsSync(typesFilePath)) {
-      const backupPath = `${typesFilePath}.backup.${Date.now()}`
-      fs.copyFileSync(typesFilePath, backupPath)
-      console.log(`💾 已备份现有文件到: ${path.basename(backupPath)}`)
-    }
+    // if (fs.existsSync(typesFilePath)) {
+    //   const backupPath = `${typesFilePath}.backup.${Date.now()}`
+    //   fs.copyFileSync(typesFilePath, backupPath)
+    //   console.log(`💾 已备份现有文件到: ${path.basename(backupPath)}`)
+    // }
 
     // 写入新文件
     fs.writeFileSync(typesFilePath, typesContent, 'utf8')

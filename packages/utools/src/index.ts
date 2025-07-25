@@ -22,10 +22,6 @@ export {
 } from './composables/useComponentProps';
 
 export type {
-  DemoCardProps,
-  DemoCardEmits,
-  DemoCardSlots,
-  DemoCardInstance,
   UtoolsLayoutProps,
   UtoolsLayoutEmits,
   UtoolsLayoutSlots,

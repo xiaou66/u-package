@@ -39,6 +39,17 @@ export default defineConfigWithVueTs(
     rules: {
       // 忽略 @typescript-eslint/no-explicit-any 规则
       '@typescript-eslint/no-explicit-any': 'off',
+      '@typescript-eslint/ban-ts-comment': 'off',
+    },
+  },
+
+  // JavaScript 文件的特殊规则配置
+  {
+    name: 'app/javascript-rules',
+    files: ['**/*.{js,mjs,cjs}'],
+    rules: {
+      // 在 JavaScript 文件中允许使用 require
+      '@typescript-eslint/no-require-imports': 'off',
     },
   },
 
