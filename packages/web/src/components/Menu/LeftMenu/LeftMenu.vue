@@ -22,6 +22,7 @@ const router = useRouter()
 const route = useRoute();
 type MenuRouterItem = (RouteRecord & { meta?: MenuItem });
 const menuRouterList = ref<MenuRouterItem[]>([])
+
 onMounted(() => {
   menuRouterList.value = router.getRoutes().filter(item => item.meta)
     .filter((item) => item.meta.menu) as MenuRouterItem[];
@@ -29,6 +30,12 @@ onMounted(() => {
 
 function go(item: RouteRecord) {
   router.push(item.path)
+}
+
+// 获取有效的子菜单项（过滤出带有 meta.menu 的子路由）
+function getValidChildren(menuItem: MenuRouterItem): MenuRouterItem[] {
+  if (!menuItem.children) return [];
+  return menuItem.children.filter(child => child.meta?.menu) as MenuRouterItem[];
 }
 
 defineExpose<LeftMenuInstance>({
@@ -50,13 +57,43 @@ defineExpose<LeftMenuInstance>({
     <template v-if="$slots.logo" #logo>
       <slot name="logo"></slot>
     </template>
-    <t-menu-item v-for="(menuItem) in menuRouterList"
-                 :key="menuItem.name"
-                 :value="menuItem.name" @click=go(menuItem)>
-      <template #icon>
-        <t-icon :class="menuItem.meta.icon"></t-icon>
-      </template>
-      {{menuItem.meta.title}}
-    </t-menu-item>
+
+    <!-- 渲染菜单项 -->
+    <template v-for="(menuItem) in menuRouterList" :key="String(menuItem.name)">
+      <!-- 有子菜单的情况 -->
+      <t-submenu 
+        v-if="getValidChildren(menuItem).length > 0"
+        :value="String(menuItem.name)">
+        <template #icon>
+          <t-icon :class="menuItem.meta.icon"></t-icon>
+        </template>
+        <template #title>
+          {{ menuItem.meta.title }}
+        </template>
+        
+        <!-- 渲染子菜单项 -->
+        <t-menu-item 
+          v-for="childItem in getValidChildren(menuItem)"
+          :key="String(childItem.name)"
+          :value="String(childItem.name)"
+          @click="go(childItem)">
+          <template #icon>
+            <t-icon :class="childItem.meta.icon"></t-icon>
+          </template>
+          {{ childItem.meta.title }}
+        </t-menu-item>
+      </t-submenu>
+
+      <!-- 没有子菜单的普通菜单项 -->
+      <t-menu-item 
+        v-else
+        :value="String(menuItem.name)" 
+        @click="go(menuItem)">
+        <template #icon>
+          <t-icon :class="menuItem.meta.icon"></t-icon>
+        </template>
+        {{ menuItem.meta.title }}
+      </t-menu-item>
+    </template>
   </t-menu>
 </template>

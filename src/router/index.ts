@@ -11,7 +11,7 @@ const router = createRouter({
         title: 'setting 组件',
         icon: 'i-u-left',
         menu: true
-      }
+      },
     },
     {
       name: 'PageHeader 组件',
