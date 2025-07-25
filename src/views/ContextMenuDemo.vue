@@ -1,3 +1,37 @@
+<script lang="ts">
+import { defineComponent, ref } from 'vue';
+import {
+  ContextMenu,
+  ContextMenuItem,
+  ContextMenuGroup,
+  ContextMenuDivider,
+  ContextMenuSubmenu
+} from '@xiaou66/u-utools-ui';
+
+export default defineComponent({
+  name: 'ContextMenuDemo',
+  components: {
+    ContextMenu,
+    ContextMenuItem,
+    ContextMenuGroup,
+    ContextMenuDivider,
+    ContextMenuSubmenu,
+  },
+  setup() {
+    const selectedValue = ref('');
+
+    const handleMenuSelect = (value: string | number) => {
+      console.log('选择了菜单项:', value);
+      selectedValue.value = `选择了: ${value} (${new Date().toLocaleTimeString()})`;
+    };
+
+    return {
+      selectedValue,
+      handleMenuSelect,
+    };
+  },
+});
+</script>
 <template>
   <div class="context-menu-demo">
     <h2>右键菜单演示</h2>
@@ -161,40 +195,7 @@
   </div>
 </template>
 
-<script lang="ts">
-import { defineComponent, ref } from 'vue';
-import {
-  ContextMenu,
-  ContextMenuItem,
-  ContextMenuGroup,
-  ContextMenuDivider,
-  ContextMenuSubmenu
-} from '@xiaou66/u-utools-ui';
 
-export default defineComponent({
-  name: 'ContextMenuDemo',
-  components: {
-    ContextMenu,
-    ContextMenuItem,
-    ContextMenuGroup,
-    ContextMenuDivider,
-    ContextMenuSubmenu,
-  },
-  setup() {
-    const selectedValue = ref('');
-
-    const handleMenuSelect = (value: string | number) => {
-      console.log('选择了菜单项:', value);
-      selectedValue.value = `选择了: ${value} (${new Date().toLocaleTimeString()})`;
-    };
-
-    return {
-      selectedValue,
-      handleMenuSelect,
-    };
-  },
-});
-</script>
 
 <style lang="less">
 .context-menu-demo {
