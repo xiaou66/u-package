@@ -1,13 +1,15 @@
 <script setup lang="ts">
 import UtoolsBaseLayout from './UtoolsBaseLayout.vue'
-import { LeftMenu } from '@xiaou66/u-web-ui'
+import { LeftMenu, type LoadRouterType } from '@xiaou66/u-web-ui'
 import type { LeftMenuInstance } from '@xiaou66/u-web-ui'
 import { getUtoolsClassPrefix } from '@utils'
 import { ref, useTemplateRef } from 'vue'
 withDefaults(
   defineProps<{
     title?: string
-    avatar?: string
+    avatar?: string,
+    loadRouter?: LoadRouterType,
+    refreshEventListener?: boolean;
   }>(),
   {
     title: 'utools demo',
@@ -29,6 +31,7 @@ const collapsed = ref(true);
                :class="collapsed ? 'i-u-expand-left' : 'i-u-expand-right'" />
         </div>
         <LeftMenu ref="leftMenuRef"
+                  v-bind="{ loadRouter, refreshEventListener }"
                   v-model:collapsed="collapsed"
                   hideOperations>
           <template #logo>

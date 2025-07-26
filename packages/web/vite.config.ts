@@ -35,7 +35,7 @@ export default defineConfig({
       include: ['src/**/*', 'env.d.ts'],
       exclude: ['src/**/*.spec.ts', 'src/**/*.test.ts', 'vite.config.*', 'vitest.config.*', '*.config.*'],
       staticImport: true,
-      rollupTypes: true,
+      rollupTypes: false,
       tsconfigPath: './tsconfig.app.json',
       copyDtsFiles: false,
       logLevel: 'info'
