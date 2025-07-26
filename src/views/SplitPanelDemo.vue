@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { SplitPanel } from '@xiaou66/u-utools-ui';
+import { SplitPanel } from '@xiaou66/u-web-ui';
 
 const size = ref<number | string>(0.3);
 const verticalSize = ref<number | string>('200px');

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
-import { type RouteRecord, useRoute, useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import {
   LeftMenuEvents,
   type LeftMenuInstance,
@@ -35,18 +35,18 @@ function autoLoadRouter() {
 
 function loadRouter() {
   if (props.loadRouter) {
-    props.loadRouter();
+    menuRouterList.value = props.loadRouter();
   } else {
     autoLoadRouter();
   }
 }
 
 onMounted(() => {
-  autoLoadRouter();
+  loadRouter();
 })
 
-function go(item: RouteRecord) {
-  router.push(item.path)
+function go(item: MenuRouterItem) {
+  router.push({ name: item.name });
 }
 
 // 获取有效的子菜单项（过滤出带有 meta.menu 的子路由）

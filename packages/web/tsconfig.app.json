@@ -5,8 +5,7 @@
     "src/**/*.vue",
     "env.d.ts"
   ],
-  "exclude": [
-    "dist", "node_modules"],
+  "exclude": ["dist", "node_modules"],
   "compilerOptions": {
     "declaration": true,
     "declarationMap": true,
@@ -17,8 +16,6 @@
     "noEmit": false,
     "baseUrl": ".",
     "paths": {
-      "@xiaou66/u-web-ui": ["./dist/index.d.ts"],
-      "@xiaou66/u-web-ui/*": ["./dist/*"],
       "@utils": ["./src/utils"],
       "@": ["./src"]
     },

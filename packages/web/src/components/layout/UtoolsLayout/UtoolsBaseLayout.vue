@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { getClassPrefix } from '@xiaou66/u-web-ui'
+import { getClassPrefix } from '@utils'
 </script>
 
 <template>
@@ -8,7 +8,7 @@ import { getClassPrefix } from '@xiaou66/u-web-ui'
       <slot name="left"></slot>
     </t-aside>
     <t-layout class="min-h-0"
-              :class="[getClassPrefix('main-content')]">
+              :class="[getClassPrefix('utools', 'main-content')]">
       <t-content class="h-full">
         <slot name="default"></slot>
       </t-content>

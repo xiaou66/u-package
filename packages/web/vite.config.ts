@@ -33,7 +33,13 @@ export default defineConfig({
     dts({
       insertTypesEntry: true,
       include: ['src/**/*', 'env.d.ts'],
-      exclude: ['src/**/*.spec.ts', 'src/**/*.test.ts', 'vite.config.*', 'vitest.config.*', '*.config.*'],
+      exclude: [
+        'src/**/*.spec.ts',
+        'src/**/*.test.ts',
+        '*.config.*',
+        'src/**/styles/index.ts',
+        'src/**/*.less'
+      ],
       staticImport: true,
       rollupTypes: false,
       tsconfigPath: './tsconfig.app.json',

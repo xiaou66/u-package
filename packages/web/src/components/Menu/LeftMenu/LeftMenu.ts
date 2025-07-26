@@ -1,4 +1,4 @@
-import type {RouteRecord} from "vue-router";
+import type { RouteRecord, RouteRecordRaw } from 'vue-router'
 import type { MenuItem } from "../Menu";
 
 /**
@@ -15,7 +15,7 @@ export interface LeftMenuInstance {
   refreshRouter: () => void;
 }
 
-export type MenuRouterItem = (RouteRecord & { meta?: MenuItem });
+export type MenuRouterItem = ((RouteRecord | RouteRecordRaw) & { meta: MenuItem });
 export type LoadRouterType = () => MenuRouterItem[];
 /**
  * LeftMenu 组件 Props

@@ -6,7 +6,7 @@ import {
   ContextMenuGroup,
   ContextMenuDivider,
   ContextMenuSubmenu
-} from '@xiaou66/u-utools-ui';
+} from '@xiaou66/u-web-ui';
 
 export default defineComponent({
   name: 'ContextMenuDemo',
