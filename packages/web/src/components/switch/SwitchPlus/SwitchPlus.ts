@@ -2,9 +2,13 @@ import type { PropType } from 'vue';
 
 /**
  * SwitchPlus 组件的 Props 类型
- * 注意：modelValue 通过 defineModel 定义，不在 Props 中
  */
 export interface SwitchPlusProps {
+  /**
+   * @zh 绑定值
+   * @en Value
+   */
+  modelValue?: string | number | boolean;
   /**
    * @zh 默认选中状态（非受控状态）
    * @en Default selected state (uncontrolled state)
@@ -31,7 +35,7 @@ export interface SwitchPlusProps {
    * @en Size of switch
    * @defaultValue 'medium'
    */
-  size?: 'small' | 'medium';
+  size?: 'small' | 'medium' | 'large';
   /**
    * @zh 选中时的值
    * @en Value when checked
@@ -73,9 +77,9 @@ export interface SwitchPlusProps {
 
 /**
  * SwitchPlus 组件的 Emits 类型
- * 注意：update:modelValue 由 defineModel 自动处理，不需要手动定义
  */
 export interface SwitchPlusEmits {
+  'update:modelValue': [value: boolean | string | number];
   /**
    * @zh 值改变时触发
    * @en Trigger when the value changes

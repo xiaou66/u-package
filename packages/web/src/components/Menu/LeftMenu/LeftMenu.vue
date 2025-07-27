@@ -6,7 +6,7 @@ import {
   type LeftMenuInstance,
   type LeftMenuProps,
   type MenuRouterItem
-} from "./LeftMenu";
+} from './LeftMenu'
 import {useEventListener} from "@vueuse/core";
 
 const props = withDefaults(defineProps<LeftMenuProps>(), {
@@ -67,6 +67,7 @@ defineExpose<LeftMenuInstance>({
 </script>
 
 <template>
+  <div>111</div>
   <t-menu :value="route.name"
           v-model:collapsed="collapsed"
           :width="['180px', '52px']">
@@ -101,7 +102,7 @@ defineExpose<LeftMenuInstance>({
           :value="String(childItem.name)"
           @click="go(childItem)">
           <template #icon>
-            <t-icon :class="childItem.meta.icon"></t-icon>
+            <t-icon :class="childItem.meta.icon" size="small"></t-icon>
           </template>
           {{ childItem.meta.title }}
         </t-menu-item>

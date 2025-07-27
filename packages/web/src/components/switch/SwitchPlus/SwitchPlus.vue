@@ -101,6 +101,7 @@ const cls = computed(() => [
   prefixCls,
   `${prefixCls}-type-${props.type}`,
   {
+    [`${prefixCls}-medium`]: mergedSize.value === 'medium',
     [`${prefixCls}-small`]: mergedSize.value === 'small',
     [`${prefixCls}-checked`]: computedCheck.value,
     [`${prefixCls}-disabled`]: mergedDisabled.value,

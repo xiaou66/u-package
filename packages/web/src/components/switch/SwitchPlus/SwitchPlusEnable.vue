@@ -9,7 +9,7 @@ const value = defineModel<string | number | boolean>('value', {
 });
 
 // 定义 props (排除 modelValue)
-withDefaults(defineProps<SwitchPlusProps>(), {
+const props = withDefaults(defineProps<SwitchPlusProps>(), {
   defaultChecked: false,
   disabled: false,
   loading: false,
@@ -18,13 +18,13 @@ withDefaults(defineProps<SwitchPlusProps>(), {
   checkedValue: true,
   uncheckedValue: false,
   checkedColor: '#10b981'
-});
+})
 
 </script>
 
 <template>
   <SwitchPlus v-model:value="value"
-              v-bind="$props">
+              v-bind="props">
     <template #checked-icon>
       <span style="width: 14px; height: 14px;"
             class="i-u-checkSmall" />
@@ -35,7 +35,3 @@ withDefaults(defineProps<SwitchPlusProps>(), {
     </template>
   </SwitchPlus>
 </template>
-
-<style scoped lang="less">
-
-</style>

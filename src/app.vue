@@ -7,13 +7,13 @@ onMounted(() => {
 })
 
 function handleLoadRouter() {
-  console.log('handleLoadRouter', settingRouters)
-  return routes;
+  // console.log('handleLoadRouter', settingRouters)
+  // return routes;
 }
 </script>
 
 <template>
-  <UtoolsLayout :load-router="handleLoadRouter"></UtoolsLayout>
+  <UtoolsLayout ></UtoolsLayout>
 </template>
 
 <style>

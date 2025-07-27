@@ -7,6 +7,8 @@ const value2 = ref(true)
 const value3 = ref(false)
 const value4 = ref(false)
 const value5 = ref(false)
+const value6 = ref(false)
+const value7 = ref(false)
 const loading = ref(false)
 
 function handleChange(value: boolean) {
@@ -31,43 +33,55 @@ async function beforeChange(newValue: boolean) {
     <div class="space-y-4">
       <div class="flex items-center space-x-4">
         <span class="w-32">基础用法:</span>
-        <SwitchPlus v-model:value="value1" @change="handleChange" />
+        <SwitchPlus v-model="value1" @change="handleChange" />
         <span>当前值: {{ value1 }}</span>
       </div>
 
       <div class="flex items-center space-x-4">
         <span class="w-32">默认选中:</span>
-        <SwitchPlus v-model:value="value2" @change="handleChange" />
+        <SwitchPlus v-model="value2" @change="handleChange" />
         <span>当前值: {{ value2 }}</span>
       </div>
 
       <div class="flex items-center space-x-4">
-        <span class="w-32">小尺寸:</span>
-        <SwitchPlus v-model="value3" size="small" @change="handleChange" />
+        <span class="w-32">大尺寸 (默认):</span>
+        <SwitchPlus v-model="value3" size="large" @change="handleChange" />
         <span>当前值: {{ value3 }}</span>
       </div>
 
       <div class="flex items-center space-x-4">
-        <span class="w-32">圆角类型:</span>
-        <SwitchPlus v-model="value4" type="round" @change="handleChange" />
+        <span class="w-32">中等尺寸:</span>
+        <SwitchPlus v-model="value4" size="medium" @change="handleChange" />
         <span>当前值: {{ value4 }}</span>
       </div>
 
       <div class="flex items-center space-x-4">
-        <span class="w-32">线条类型:</span>
-        <SwitchPlus v-model="value5" type="line" @change="handleChange" />
+        <span class="w-32">小尺寸:</span>
+        <SwitchPlus v-model="value5" size="small" @change="handleChange" />
         <span>当前值: {{ value5 }}</span>
       </div>
 
       <div class="flex items-center space-x-4">
+        <span class="w-32">圆角类型:</span>
+        <SwitchPlus v-model="value6" type="round" @change="handleChange" />
+        <span>当前值: {{ value6 }}</span>
+      </div>
+
+      <div class="flex items-center space-x-4">
+        <span class="w-32">线条类型:</span>
+        <SwitchPlus v-model="value7" type="line" @change="handleChange" />
+        <span>当前值: {{ value7 }}</span>
+      </div>
+
+      <div class="flex items-center space-x-4">
         <span class="w-32">禁用状态:</span>
-        <SwitchPlus :model-value="true" disabled />
-        <SwitchPlus :model-value="false" disabled />
+<!--        <SwitchPlus :model-value="true" disabled />-->
+<!--        <SwitchPlus :model-value="false" disabled />-->
       </div>
 
       <div class="flex items-center space-x-4">
         <span class="w-32">加载状态:</span>
-        <SwitchPlus v-model="loading" :loading="loading" />
+        <SwitchPlus v-model="loading" loading />
       </div>
 
       <div class="flex items-center space-x-4">
@@ -113,7 +127,7 @@ async function beforeChange(newValue: boolean) {
         </SwitchPlus>
         <span>图标颜色应跟随自定义颜色</span>
       </div>
-      <SwitchPlusEnable v-model:value="value5"></SwitchPlusEnable>
+      <SwitchPlusEnable  v-model="value5"></SwitchPlusEnable>
     </div>
   </div>
 </template>

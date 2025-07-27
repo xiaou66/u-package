@@ -3,26 +3,34 @@
 @switch-prefix-cls: ~'@{u-prefix}-switch-plus';
 
 // 基础尺寸变量
-@switch-size-default: 28px;
-@switch-size-small: 20px;
-@switch-size-dot-default: 20px;
-@switch-size-dot-small: 14px;
-@switch-line-size-dot-default: 18px;
-@switch-line-size-dot-small: 12px;
+@switch-size-large: 28px;      // large 尺寸 (原来的 default)
+@switch-size-medium: 24px;     // medium 尺寸 (新调整)
+@switch-size-small: 20px;      // small 尺寸
+@switch-size-dot-large: 20px;  // large 按钮尺寸
+@switch-size-dot-medium: 16px; // medium 按钮尺寸
+@switch-size-dot-small: 14px;  // small 按钮尺寸
+@switch-line-size-dot-large: 18px;  // large 线条按钮尺寸
+@switch-line-size-dot-medium: 14px; // medium 线条按钮尺寸
+@switch-line-size-dot-small: 12px;  // small 线条按钮尺寸
 @switch-line-height-bg-line: 4px;
 
 // 宽度变量
-@switch-circle-default-width: 44px;
-@switch-circle-small-width: 32px;
-@switch-round-default-width: 44px;
-@switch-round-small-width: 32px;
-@switch-line-default-width: 44px;
-@switch-line-small-width: 32px;
+@switch-circle-large-width: 44px;   // large 圆形宽度
+@switch-circle-medium-width: 38px;  // medium 圆形宽度
+@switch-circle-small-width: 32px;   // small 圆形宽度
+@switch-round-large-width: 44px;    // large 圆角宽度
+@switch-round-medium-width: 38px;   // medium 圆角宽度
+@switch-round-small-width: 32px;    // small 圆角宽度
+@switch-line-large-width: 44px;     // large 线条宽度
+@switch-line-medium-width: 38px;    // medium 线条宽度
+@switch-line-small-width: 32px;     // small 线条宽度
 
 // 间距变量
-@switch-size-default-gap: ((@switch-size-default - @switch-size-dot-default) / 2);
+@switch-size-large-gap: ((@switch-size-large - @switch-size-dot-large) / 2);
+@switch-size-medium-gap: ((@switch-size-medium - @switch-size-dot-medium) / 2);
 @switch-size-small-gap: ((@switch-size-small - @switch-size-dot-small) / 2);
-@switch-size-default-line-gap: ((@switch-size-default - @switch-line-size-dot-default) / 2);
+@switch-size-large-line-gap: ((@switch-size-large - @switch-line-size-dot-large) / 2);
+@switch-size-medium-line-gap: ((@switch-size-medium - @switch-line-size-dot-medium) / 2);
 @switch-size-small-line-gap: ((@switch-size-small - @switch-line-size-dot-small) / 2);
 
 @switch-font-size-text: 12px;
@@ -85,39 +93,39 @@
 }
 
 .switch-slide-text-leave-to {
-  left: @switch-size-dot-default + @switch-size-default-gap + 6px !important;
+  left: @switch-size-dot-large + @switch-size-large-gap + 6px !important;
 }
 
 .switch-slide-text-leave-active {
   transition: left @transition-duration-2 @transition-timing-function-standard;
 }
 
-// 主要样式
+// 主要样式 (默认为 large 尺寸)
 .@{switch-prefix-cls} {
   position: relative;
   box-sizing: border-box;
-  min-width: @switch-circle-default-width;
-  height: @switch-size-default;
+  min-width: @switch-circle-large-width;
+  height: @switch-size-large;
   padding: 0;
   overflow: hidden;
-  line-height: @switch-size-default;
+  line-height: @switch-size-large;
   vertical-align: middle;
   background-color: @switch-color-bg_off;
   border: none;
-  border-radius: (@switch-size-default / 2);
+  border-radius: (@switch-size-large / 2);
   outline: none;
   cursor: pointer;
   transition: background-color @transition-duration-2 @transition-timing-function-standard;
 
   &-handle {
     position: absolute;
-    top: @switch-size-default-gap;
-    left: @switch-size-default-gap;
+    top: @switch-size-large-gap;
+    left: @switch-size-large-gap;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: @switch-size-dot-default;
-    height: @switch-size-dot-default;
+    width: @switch-size-dot-large;
+    height: @switch-size-dot-large;
     color: @switch-color-dot-icon_off;
     font-size: 12px;
     background-color: @switch-color-dot-bg;
@@ -131,7 +139,7 @@
   }
 
   &-checked &-handle {
-    left: calc(100% - @switch-size-dot-default - @switch-size-default-gap);
+    left: calc(100% - @switch-size-dot-large - @switch-size-large-gap);
     color: @switch-color-dot-icon_on;
   }
 
@@ -144,7 +152,7 @@
   }
 
   &-text-holder {
-    margin: 0 8px 0 @switch-size-dot-default + @switch-size-default-gap + 6px;
+    margin: 0 8px 0 @switch-size-dot-large + @switch-size-large-gap + 6px;
     font-size: @switch-font-size-text;
     opacity: 0;
   }
@@ -152,13 +160,13 @@
   &-text {
     position: absolute;
     top: 0;
-    left: @switch-size-dot-default + @switch-size-default-gap + 6px;
+    left: @switch-size-dot-large + @switch-size-large-gap + 6px;
     color: @switch-color-text_off;
     font-size: @switch-font-size-text;
   }
 
   &-checked &-text-holder {
-    margin: 0 @switch-size-dot-default + @switch-size-default-gap + 6px 0 8px;
+    margin: 0 @switch-size-dot-large + @switch-size-large-gap + 6px 0 8px;
   }
 
   &-checked &-text {
@@ -215,6 +223,52 @@
     animation: switch-loading-spin 1s linear infinite;
   }
 
+  // medium 尺寸
+  &-medium {
+    min-width: @switch-circle-medium-width;
+    height: @switch-size-medium;
+    line-height: @switch-size-medium;
+  }
+
+  &-medium&-checked {
+    padding-left: -@switch-size-medium-gap;
+  }
+
+  &-medium &-handle {
+    top: @switch-size-medium-gap;
+    left: @switch-size-medium-gap;
+    width: @switch-size-dot-medium;
+    height: @switch-size-dot-medium;
+    border-radius: (@switch-size-medium / 2);
+
+    &-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.8);
+    }
+  }
+
+  &-medium&-checked &-handle {
+    left: calc(100% - @switch-size-dot-medium - @switch-size-medium-gap);
+  }
+
+  &-medium &-text-holder {
+    margin: 0 8px 0 @switch-size-dot-medium + @switch-size-medium-gap + 6px;
+  }
+
+  &-medium &-text {
+    left: @switch-size-dot-medium + @switch-size-medium-gap + 6px;
+  }
+
+  &-medium&-checked &-text-holder {
+    margin: 0 @switch-size-dot-medium + @switch-size-medium-gap + 6px 0 8px;
+  }
+
+  &-medium&-checked &-text {
+    left: 8px;
+  }
+
   // 小尺寸
   &-small {
     min-width: @switch-circle-small-width;
@@ -249,11 +303,20 @@
 // 圆角类型
 .@{switch-prefix-cls} {
   &-type-round {
-    min-width: @switch-round-default-width;
-    border-radius: var(--u-radius-small);
+    min-width: @switch-round-large-width;
+    border-radius: @radius-small;
   }
 
   &-type-round &-handle {
+    border-radius: 2px;
+  }
+
+  &-type-round&-medium {
+    min-width: @switch-round-medium-width;
+    border-radius: var(--u-radius-small);
+  }
+
+  &-type-round&-medium &-handle {
     border-radius: 2px;
   }
 
@@ -272,7 +335,7 @@
 // 线条类型
 .@{switch-prefix-cls} {
   &-type-line {
-    min-width: @switch-line-default-width;
+    min-width: @switch-line-large-width;
     overflow: unset;
     background-color: transparent;
 
@@ -288,12 +351,12 @@
   }
 
   &-type-line &-handle {
-    top: @switch-size-default-line-gap;
+    top: @switch-size-large-line-gap;
     left: 0;
-    width: @switch-line-size-dot-default;
-    height: @switch-line-size-dot-default;
+    width: @switch-line-size-dot-large;
+    height: @switch-line-size-dot-large;
     background-color: @switch-color-dot-bg;
-    border-radius: (@switch-line-size-dot-default / 2);
+    border-radius: (@switch-line-size-dot-large / 2);
     box-shadow: @switch-line-color-dot-shadow;
   }
 
@@ -318,7 +381,23 @@
   }
 
   &-type-line&-checked &-handle {
-    left: calc(100% - @switch-line-size-dot-default);
+    left: calc(100% - @switch-line-size-dot-large);
+  }
+
+  // 线条类型 medium 尺寸
+  &-type-line&-medium {
+    min-width: @switch-line-medium-width;
+  }
+
+  &-type-line&-medium &-handle {
+    top: @switch-size-medium-line-gap;
+    width: @switch-line-size-dot-medium;
+    height: @switch-line-size-dot-medium;
+    border-radius: (@switch-line-size-dot-medium / 2);
+  }
+
+  &-type-line&-medium&-checked &-handle {
+    left: calc(100% - @switch-line-size-dot-medium);
   }
 
   // 线条类型禁用状态
@@ -378,6 +457,6 @@
   }
 
   &-type-line&-small&-checked &-handle {
-    left: calc(100% - @switch-line-size-dot-small - @switch-size-small-line-gap);
+    left: calc(100% - @switch-line-size-dot-small);
   }
 }
