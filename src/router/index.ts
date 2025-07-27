@@ -55,6 +55,16 @@ export const routes: MenuRouterItem[] = [
       icon: 'i-u-left',
       menu: true
     }
+  },
+  {
+    path: '/switch-plus',
+    name: 'switch-plus',
+    component: () => import('../views/SwitchPlusDemo.vue'),
+    meta: {
+      title: 'SwitchPlus 组件',
+      icon: 'i-u-left',
+      menu: true
+    }
   }
 ];
 

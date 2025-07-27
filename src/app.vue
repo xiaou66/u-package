@@ -3,7 +3,7 @@ import {onMounted} from 'vue'
 import { UtoolsLayout } from '@xiaou66/u-web-ui'
 import { settingRouters, routes } from './router'
 onMounted(() => {
-  // document.documentElement.setAttribute("theme-mode", "dark");
+  document.documentElement.setAttribute("theme-mode", "dark");
 })
 
 function handleLoadRouter() {
