@@ -67,7 +67,6 @@ defineExpose<LeftMenuInstance>({
 </script>
 
 <template>
-  <div>111</div>
   <t-menu :value="route.name"
           v-model:collapsed="collapsed"
           :width="['180px', '52px']">
