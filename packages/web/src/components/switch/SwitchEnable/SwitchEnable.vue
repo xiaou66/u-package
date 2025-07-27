@@ -9,20 +9,18 @@ defineOptions({
 })
 
 // 定义 props
-withDefaults(defineProps<SwitchEnableProps>(), {
+const props = withDefaults(defineProps<SwitchEnableProps>(), {
   color: 'green',
   size: 'large',
 });
 
-// 使用 defineModel 定义 v-model，明确指定类型为 boolean
-const value = defineModel<boolean>('value', {
-  default: false,
-})
-
 // 定义 emits，支持 change 事件
 const emit = defineEmits<SwitchEnableEmits>()
 
-// 处理 change 事件
+const value = defineModel<boolean>('value', {
+  default: false,
+});
+
 const handleChange = (newValue: boolean, context: { e: Event }) => {
   emit('change', newValue, context)
 }
@@ -35,8 +33,9 @@ const renderContent: SwitchProps['label'] = (h, data) => {
 
 <template>
   <t-switch class="u-web-switch"
-            :class="{ 'u-web-switch-green': color === 'green' }"
-            v-bind="$props"
+            :class="{ 'u-web-switch-green': props.color === 'green' }"
+            v-bind="{ ...props, value: undefined }"
+            v-model="value"
             @change="handleChange"
             :label="renderContent">
   </t-switch>
