@@ -14,6 +14,8 @@
     "allowImportingTsExtensions": false,
     "strict": true,
     "noEmit": false,
+    "jsx": "preserve",
+    "jsxImportSource": "vue",
     "baseUrl": ".",
     "paths": {
       "@utils": ["./src/utils"],

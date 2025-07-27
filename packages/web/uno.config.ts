@@ -29,9 +29,7 @@ export default defineConfig({
         u: FileSystemIconLoader(
           fileURLToPath(new URL('./src/assets/icon', import.meta.url)),
           (svg) => {
-            const newSvg = svg.replace(/(<svg.*?width=)"(.*?)"/, '$1"1em"')
-              .replace(/(<svg.*?height=)"(.*?)"/, '$1"1em"')
-              .replace(/(<svg.*?fill=)"(?!none)(.*?)"/, '$1"currentColor"')
+            const newSvg = svg.replace(/(<svg.*?fill=)"(?!none)(.*?)"/, '$1"currentColor"')
               .replace(/(<svg.*?stroke=)"(?!none)(.*?)"/, '$1"currentColor"')
             return newSvg;
           }

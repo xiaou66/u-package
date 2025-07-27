@@ -1,1 +1,1 @@
-export * from './SwitchEnable.vue';
+export * from './SwitchEnable';
