@@ -91,8 +91,8 @@ const handleBlur = (ev: FocusEvent) => {
 };
 
 // 监听 value 变化，处理 null/undefined 情况
-watch(value, (value) => {
-  if (isUndefined(value) || isNull(value)) {
+watch(value, (newValue) => {
+  if (isUndefined(newValue) || isNull(newValue)) {
     value.value = props.uncheckedValue;
   }
 });
