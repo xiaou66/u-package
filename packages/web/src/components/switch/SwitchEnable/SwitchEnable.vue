@@ -9,7 +9,10 @@ defineOptions({
 })
 
 // 定义 props
-defineProps<SwitchEnableProps>();
+withDefaults(defineProps<SwitchEnableProps>(), {
+  color: 'green',
+  size: 'large',
+});
 
 // 使用 defineModel 定义 v-model，明确指定类型为 boolean
 const value = defineModel<boolean>('value', {
@@ -31,12 +34,22 @@ const renderContent: SwitchProps['label'] = (h, data) => {
 </script>
 
 <template>
-  <t-switch size="large"
-            v-bind="$attrs"
-            v-model:value="value"
+  <t-switch class="u-web-switch"
+            :class="{ 'u-web-switch-green': color === 'green' }"
+            v-bind="$props"
             @change="handleChange"
             :label="renderContent">
   </t-switch>
 </template>
 
-<style scoped lang="less"></style>
+<style lang="less">
+.u-web-switch-green {
+  transition: background-color 0.2s linear;
+  &.t-is-checked {
+    background-color: rgba(var(--green-5));
+  }
+  &.t-is-checked:hover {
+    background-color: rgba(var(--green-6));
+  }
+}
+</style>
