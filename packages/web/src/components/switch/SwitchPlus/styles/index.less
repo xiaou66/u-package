@@ -57,6 +57,16 @@
 @transition-timing-function-standard: ease;
 @radius-small: var(--u-radius-small);
 
+// 加载动画关键帧
+@keyframes switch-loading-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 // 文本滑动动画
 .switch-slide-text-enter-from {
   left: -100% !important;
@@ -197,6 +207,12 @@
 
   &-loading&-checked &-text {
     color: @switch-color-text_on_loading;
+  }
+
+  // 加载图标样式
+  &-loading-icon {
+    display: inline-block;
+    animation: switch-loading-spin 1s linear infinite;
   }
 
   // 小尺寸

@@ -10,12 +10,12 @@ defineOptions({
 });
 
 // 定义 model
-const modelValue = defineModel<string | number | boolean>('modelValue', {
+const value = defineModel<string | number | boolean>('value', {
   default: false,
 });
 
-// 定义 props (排除 modelValue)
-const props = withDefaults(defineProps<Omit<SwitchPlusProps, 'modelValue'>>(), {
+// 定义 props (排除 value)
+const props = withDefaults(defineProps<SwitchPlusProps>(), {
   defaultChecked: false,
   disabled: false,
   loading: false,
@@ -25,8 +25,8 @@ const props = withDefaults(defineProps<Omit<SwitchPlusProps, 'modelValue'>>(), {
   uncheckedValue: false,
 });
 
-// 定义 emits (排除 update:modelValue)
-const emit = defineEmits<Omit<SwitchPlusEmits, 'update:modelValue'>>();
+// 定义 emits (排除 update:value)
+const emit = defineEmits<SwitchPlusEmits>();
 
 // 定义插槽
 defineSlots<SwitchPlusSlots>();
@@ -35,27 +35,27 @@ defineSlots<SwitchPlusSlots>();
 const slots = useSlots();
 
 // 响应式引用
-const { disabled, size } = toRefs(props);
+const { size } = toRefs(props);
 const buildClassPrefix = getBuildCurrentClassPrefix('switch-plus');
 const prefixCls = buildClassPrefix();
 
-const mergedDisabled = computed(() => disabled.value);
+const mergedDisabled = computed(() => props.disabled);
 const mergedSize = computed(() => props.size);
 
-// 初始化 modelValue 如果未设置
-if (modelValue.value === false && props.defaultChecked) {
-  modelValue.value = props.checkedValue;
+// 初始化 value 如果未设置
+if (value.value === false && props.defaultChecked) {
+  value.value = props.checkedValue;
 }
 
 const computedCheck = computed<boolean>(
-  () => modelValue.value === props.checkedValue
+  () => value.value === props.checkedValue
 );
 const _loading = ref(false);
 const computedLoading = computed(() => _loading.value || props.loading);
 
 const handleChange = (checked: boolean, ev: Event) => {
   const newValue = checked ? props.checkedValue : props.uncheckedValue;
-  modelValue.value = newValue;
+  value.value = newValue;
   emit('change', newValue, ev);
 };
 
@@ -90,10 +90,10 @@ const handleBlur = (ev: FocusEvent) => {
   emit('blur', ev);
 };
 
-// 监听 modelValue 变化，处理 null/undefined 情况
-watch(modelValue, (value) => {
+// 监听 value 变化，处理 null/undefined 情况
+watch(value, (value) => {
   if (isUndefined(value) || isNull(value)) {
-    modelValue.value = props.uncheckedValue;
+    value.value = props.uncheckedValue;
   }
 });
 
@@ -123,6 +123,23 @@ const buttonStyle = computed(() => {
   }
   return undefined;
 });
+
+const handleStyle = computed(() => {
+  // 如果是加载状态，不改变图标颜色
+  if (computedLoading.value) {
+    return undefined;
+  }
+
+  // 如果设置了自定义颜色，图标颜色跟随
+  if (computedCheck.value && props.checkedColor) {
+    return { color: props.checkedColor };
+  }
+  if (!computedCheck.value && props.uncheckedColor) {
+    return { color: props.uncheckedColor };
+  }
+
+  return undefined;
+});
 </script>
 
 <template>
@@ -132,14 +149,14 @@ const buttonStyle = computed(() => {
     :aria-checked="computedCheck"
     :class="cls"
     :style="buttonStyle"
-    :disabled="mergedDisabled"
+    :disabled="mergedDisabled || computedLoading"
     @click="handleClick"
     @focus="handleFocus"
     @blur="handleBlur"
   >
-    <span :class="`${prefixCls}-handle`">
+    <span :class="`${prefixCls}-handle`" :style="handleStyle">
       <span :class="`${prefixCls}-handle-icon`">
-        <span v-if="computedLoading" class="i-u-loading animate-spin" />
+        <span v-if="computedLoading" class="i-u-loading" :class="`${prefixCls}-loading-icon`" />
         <template v-else>
           <slot v-if="computedCheck" name="checked-icon" />
           <slot v-else name="unchecked-icon" />
