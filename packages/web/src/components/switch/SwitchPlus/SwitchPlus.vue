@@ -103,6 +103,7 @@ const cls = computed(() => [
   {
     [`${prefixCls}-medium`]: mergedSize.value === 'medium',
     [`${prefixCls}-small`]: mergedSize.value === 'small',
+    [`${prefixCls}-mini`]: mergedSize.value === 'mini',
     [`${prefixCls}-checked`]: computedCheck.value,
     [`${prefixCls}-disabled`]: mergedDisabled.value,
     [`${prefixCls}-loading`]: computedLoading.value,

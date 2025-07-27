@@ -30,11 +30,12 @@ const collapsed = ref(true)
             @click="leftMenuRef?.changeCollapsed()"
           >
             <div
-              class="text-lg font-bold"
+              class="w-5 h-5 font-bold"
               :class="collapsed ? 'i-u-expandLeft' : 'i-u-expandRight'"
             />
           </div>
           <LeftMenu ref="leftMenuRef"
+            v-bind="{ loadRouter, refreshEventListener }"
             v-model:collapsed="collapsed"
             hideOperations
           >

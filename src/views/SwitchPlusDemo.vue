@@ -9,6 +9,7 @@ const value4 = ref(false)
 const value5 = ref(false)
 const value6 = ref(false)
 const value7 = ref(false)
+const value8 = ref(false)
 const loading = ref(false)
 
 function handleChange(value: boolean) {
@@ -59,6 +60,12 @@ async function beforeChange(newValue: boolean) {
         <span class="w-32">小尺寸:</span>
         <SwitchPlus v-model="value5" size="small" @change="handleChange" />
         <span>当前值: {{ value5 }}</span>
+      </div>
+
+      <div class="flex items-center space-x-4">
+        <span class="w-32">迷你尺寸:</span>
+        <SwitchPlus v-model="value8" size="mini" @change="handleChange" />
+        <span>当前值: {{ value8 }}</span>
       </div>
 
       <div class="flex items-center space-x-4">
@@ -127,7 +134,7 @@ async function beforeChange(newValue: boolean) {
         </SwitchPlus>
         <span>图标颜色应跟随自定义颜色</span>
       </div>
-      <SwitchPlusEnable  v-model="value5"></SwitchPlusEnable>
+      <SwitchPlusEnable size="mini" v-model:value="value5"></SwitchPlusEnable>
     </div>
   </div>
 </template>

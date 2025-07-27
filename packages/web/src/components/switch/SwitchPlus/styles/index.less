@@ -3,35 +3,43 @@
 @switch-prefix-cls: ~'@{u-prefix}-switch-plus';
 
 // 基础尺寸变量
-@switch-size-large: 28px;      // large 尺寸 (原来的 default)
-@switch-size-medium: 24px;     // medium 尺寸 (新调整)
+@switch-size-large: 28px;      // large 尺寸
+@switch-size-medium: 24px;     // medium 尺寸
 @switch-size-small: 20px;      // small 尺寸
+@switch-size-mini: 16px;       // mini 尺寸
 @switch-size-dot-large: 20px;  // large 按钮尺寸
 @switch-size-dot-medium: 16px; // medium 按钮尺寸
 @switch-size-dot-small: 14px;  // small 按钮尺寸
+@switch-size-dot-mini: 10px;   // mini 按钮尺寸
 @switch-line-size-dot-large: 18px;  // large 线条按钮尺寸
 @switch-line-size-dot-medium: 14px; // medium 线条按钮尺寸
 @switch-line-size-dot-small: 12px;  // small 线条按钮尺寸
+@switch-line-size-dot-mini: 8px;    // mini 线条按钮尺寸
 @switch-line-height-bg-line: 4px;
 
 // 宽度变量
 @switch-circle-large-width: 44px;   // large 圆形宽度
 @switch-circle-medium-width: 38px;  // medium 圆形宽度
 @switch-circle-small-width: 32px;   // small 圆形宽度
+@switch-circle-mini-width: 26px;    // mini 圆形宽度
 @switch-round-large-width: 44px;    // large 圆角宽度
 @switch-round-medium-width: 38px;   // medium 圆角宽度
 @switch-round-small-width: 32px;    // small 圆角宽度
+@switch-round-mini-width: 26px;     // mini 圆角宽度
 @switch-line-large-width: 44px;     // large 线条宽度
 @switch-line-medium-width: 38px;    // medium 线条宽度
 @switch-line-small-width: 32px;     // small 线条宽度
+@switch-line-mini-width: 26px;      // mini 线条宽度
 
 // 间距变量
 @switch-size-large-gap: ((@switch-size-large - @switch-size-dot-large) / 2);
 @switch-size-medium-gap: ((@switch-size-medium - @switch-size-dot-medium) / 2);
 @switch-size-small-gap: ((@switch-size-small - @switch-size-dot-small) / 2);
+@switch-size-mini-gap: ((@switch-size-mini - @switch-size-dot-mini) / 2);
 @switch-size-large-line-gap: ((@switch-size-large - @switch-line-size-dot-large) / 2);
 @switch-size-medium-line-gap: ((@switch-size-medium - @switch-line-size-dot-medium) / 2);
 @switch-size-small-line-gap: ((@switch-size-small - @switch-line-size-dot-small) / 2);
+@switch-size-mini-line-gap: ((@switch-size-mini - @switch-line-size-dot-mini) / 2);
 
 @switch-font-size-text: 12px;
 
@@ -298,6 +306,54 @@
   &-small&-checked &-handle {
     left: calc(100% - @switch-size-dot-small - @switch-size-small-gap);
   }
+
+  // mini 尺寸
+  &-mini {
+    min-width: @switch-circle-mini-width;
+    height: @switch-size-mini;
+    line-height: @switch-size-mini;
+  }
+
+  &-mini&-checked {
+    padding-left: -@switch-size-mini-gap;
+  }
+
+  &-mini &-handle {
+    top: @switch-size-mini-gap;
+    left: @switch-size-mini-gap;
+    width: @switch-size-dot-mini;
+    height: @switch-size-dot-mini;
+    border-radius: (@switch-size-mini / 2);
+
+    &-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.5);
+    }
+  }
+
+  &-mini&-checked &-handle {
+    left: calc(100% - @switch-size-dot-mini - @switch-size-mini-gap);
+  }
+
+  &-mini &-text-holder {
+    margin: 0 6px 0 @switch-size-dot-mini + @switch-size-mini-gap + 4px;
+    font-size: 10px;
+  }
+
+  &-mini &-text {
+    left: @switch-size-dot-mini + @switch-size-mini-gap + 4px;
+    font-size: 10px;
+  }
+
+  &-mini&-checked &-text-holder {
+    margin: 0 @switch-size-dot-mini + @switch-size-mini-gap + 4px 0 6px;
+  }
+
+  &-mini&-checked &-text {
+    left: 6px;
+  }
 }
 
 // 圆角类型
@@ -328,6 +384,15 @@
   }
 
   &-type-round&-small &-handle {
+    border-radius: 1px;
+  }
+
+  &-type-round&-mini {
+    min-width: @switch-round-mini-width;
+    border-radius: 2px;
+  }
+
+  &-type-round&-mini &-handle {
     border-radius: 1px;
   }
 }
@@ -458,5 +523,21 @@
 
   &-type-line&-small&-checked &-handle {
     left: calc(100% - @switch-line-size-dot-small);
+  }
+
+  // 线条类型 mini 尺寸
+  &-type-line&-mini {
+    min-width: @switch-line-mini-width;
+  }
+
+  &-type-line&-mini &-handle {
+    top: @switch-size-mini-line-gap;
+    width: @switch-line-size-dot-mini;
+    height: @switch-line-size-dot-mini;
+    border-radius: (@switch-line-size-dot-mini / 2);
+  }
+
+  &-type-line&-mini&-checked &-handle {
+    left: calc(100% - @switch-line-size-dot-mini);
   }
 }

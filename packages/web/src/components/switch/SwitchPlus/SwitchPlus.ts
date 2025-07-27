@@ -35,7 +35,7 @@ export interface SwitchPlusProps {
    * @en Size of switch
    * @defaultValue 'medium'
    */
-  size?: 'small' | 'medium' | 'large';
+  size?: 'mini' | 'small' | 'medium' | 'large';
   /**
    * @zh 选中时的值
    * @en Value when checked
