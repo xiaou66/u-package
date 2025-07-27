@@ -53,6 +53,14 @@
     }
   }
 }
+
+/* 当左侧菜单折叠时，调整最大宽度 */
+.utools .t-is-collapsed ~ * .u-web-utools-main-content-area,
+.utools:has(.t-is-collapsed) .u-web-utools-main-content-area {
+  /* 计算：100vw - 左侧菜单折叠宽度(52px) - 右侧按钮宽度(32px) - 安全边距(16px) */
+  width: calc(100vw - 52px);
+}
+
 .u-web-utools-content-wrapper {
   --at-apply: w-full min-h-screen h-full overflow-hidden grid;
   box-sizing: border-box;
@@ -64,6 +72,8 @@
   .content {
     padding: 4px;
     width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
     .content-inner {
       width: 100%;
       --at-apply: h-full overflow-y-auto;
