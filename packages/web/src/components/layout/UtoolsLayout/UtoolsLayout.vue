@@ -48,7 +48,7 @@ const collapsed = ref(true)
       </template>
       <template #default>
         <div :class="getClassPrefix('utools', 'content-wrapper')">
-          <div class="flex justify-end h-full pr-3">
+          <div class="flex justify-end h-full pr-3 w-full">
             <slot name="header-tips">
             </slot>
           </div>

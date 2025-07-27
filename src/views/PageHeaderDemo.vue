@@ -67,6 +67,7 @@ const handleBack = () => {
         <t-button>帮助</t-button>
       </template>
     </PageHeader>
+      <div style="width: 1200px"></div>
     </div>
   </div>
 </template>

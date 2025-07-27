@@ -36,12 +36,15 @@ const value2 = ref('1')
         <t-input class="u-t-input"></t-input>
       </SettingItem>
     </SettingGroup>
-    <t-radio-group class="u-web-radio-group u-web-radio-group-default" v-model="value2" variant="default-filled">
+    <t-radio-group class="u-web-radio-group"
+                   v-model="value2"
+                   variant="default-filled">
       <t-radio-button value="1">utools 截图</t-radio-button>
       <t-radio-button value="2">222</t-radio-button>
     </t-radio-group>
   </div>
 </template>
 
-<style  lang="less">
+<style lang="less">
+
 </style>

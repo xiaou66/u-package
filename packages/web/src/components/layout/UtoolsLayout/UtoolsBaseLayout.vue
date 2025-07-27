@@ -9,7 +9,8 @@ import { getClassPrefix } from '@utils'
     </t-aside>
     <t-layout class="min-h-0"
               :class="[getClassPrefix('utools', 'main-content')]">
-      <t-content class="h-full">
+      <t-content class="h-full overflow-hidden"
+                 :class="[getClassPrefix('utools', 'main-content-area')]">
         <slot name="default"></slot>
       </t-content>
     </t-layout>
