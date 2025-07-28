@@ -69,6 +69,7 @@ const handleBack = () => {
     </PageHeader>
       <div style="width: 1200px"></div>
     </div>
+    <t-divider class="u-web-divider-mini">111</t-divider>
   </div>
 </template>
 
