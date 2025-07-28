@@ -65,6 +65,16 @@ export const routes: MenuRouterItem[] = [
       icon: 'i-u-left',
       menu: true
     }
+  },
+  {
+    path: '/back-top',
+    name: 'back-top',
+    component: () => import('../views/BackTopDemo.vue'),
+    meta: {
+      title: 'BackTop 回到顶部',
+      icon: 'i-u-left',
+      menu: true
+    }
   }
 ];
 

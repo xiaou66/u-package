@@ -1,3 +1,4 @@
+export * from './BackTop'
 export * from './layout'
 export * from './Menu'
 export * from './PageHeader'
