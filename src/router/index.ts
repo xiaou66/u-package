@@ -75,6 +75,16 @@ export const routes: MenuRouterItem[] = [
       icon: 'i-u-left',
       menu: true
     }
+  },
+  {
+    path: '/result',
+    name: 'result',
+    component: () => import('../views/ResultDemo.vue'),
+    meta: {
+      title: 'Result 结果页',
+      icon: 'i-u-left',
+      menu: true
+    }
   }
 ];
 
