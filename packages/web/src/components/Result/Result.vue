@@ -1,45 +1,3 @@
-<template>
-  <div :class="prefixCls">
-    <div
-      :class="[
-        `${prefixCls}-icon`,
-        {
-          [`${prefixCls}-icon-${status}`]: status,
-          [`${prefixCls}-icon-custom`]: status === null,
-        },
-      ]"
-    >
-      <div :class="`${prefixCls}-icon-tip`">
-        <slot name="icon">
-          <span v-if="status === 'info'" class="i-u-info" />
-          <span v-else-if="status === 'success'" class="i-u-check" />
-          <span v-else-if="status === 'warning'" class="i-u-exclamation" />
-          <span v-else-if="status === 'error'" class="i-u-close" />
-          <ResultForbidden v-else-if="status === '403'" />
-          <ResultNotFound v-else-if="status === '404'" />
-          <ResultServerError v-else-if="status === '500'" />
-        </slot>
-      </div>
-    </div>
-    <div v-if="title || $slots.title" :class="`${prefixCls}-title`">
-      <slot name="title">
-        {{ title }}
-      </slot>
-    </div>
-    <div v-if="subtitle || $slots.subtitle" :class="`${prefixCls}-subtitle`">
-      <slot name="subtitle">
-        {{ subtitle }}
-      </slot>
-    </div>
-    <div v-if="$slots.extra" :class="`${prefixCls}-extra`">
-      <slot name="extra"></slot>
-    </div>
-    <div v-if="$slots.default" :class="`${prefixCls}-content`">
-      <slot></slot>
-    </div>
-  </div>
-</template>
-
 <script setup lang="ts">
 import { getClassPrefix } from '@utils';
 import ResultForbidden from './403.vue';
@@ -119,3 +77,44 @@ defineSlots<ResultSlots>();
 
 const prefixCls = getClassPrefix('result');
 </script>
+<template>
+  <div :class="prefixCls">
+    <div
+      :class="[
+        `${prefixCls}-icon`,
+        {
+          [`${prefixCls}-icon-${status}`]: status,
+          [`${prefixCls}-icon-custom`]: status === null,
+        },
+      ]"
+    >
+      <div :class="`${prefixCls}-icon-tip`">
+        <slot name="icon">
+          <span v-if="status === 'info'" class="i-u-info" />
+          <span v-else-if="status === 'success'" class="i-u-check" />
+          <span v-else-if="status === 'warning'" class="i-u-exclamation" />
+          <span v-else-if="status === 'error'" class="i-u-close" />
+          <ResultForbidden v-else-if="status === '403'" />
+          <ResultNotFound v-else-if="status === '404'" />
+          <ResultServerError v-else-if="status === '500'" />
+        </slot>
+      </div>
+    </div>
+    <div v-if="title || $slots.title" :class="`${prefixCls}-title`">
+      <slot name="title">
+        {{ title }}
+      </slot>
+    </div>
+    <div v-if="subtitle || $slots.subtitle" :class="`${prefixCls}-subtitle`">
+      <slot name="subtitle">
+        {{ subtitle }}
+      </slot>
+    </div>
+    <div v-if="$slots.extra" :class="`${prefixCls}-extra`">
+      <slot name="extra"></slot>
+    </div>
+    <div v-if="$slots.default" :class="`${prefixCls}-content`">
+      <slot></slot>
+    </div>
+  </div>
+</template>

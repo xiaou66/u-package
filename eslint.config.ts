@@ -40,6 +40,8 @@ export default defineConfigWithVueTs(
       // 忽略 @typescript-eslint/no-explicit-any 规则
       '@typescript-eslint/no-explicit-any': 'off',
       '@typescript-eslint/ban-ts-comment': 'off',
+      // 忽略 Vue 组件名称必须为多个单词的规则
+      'vue/multi-word-component-names': 'off',
     },
   },
 
