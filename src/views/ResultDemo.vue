@@ -1,6 +1,6 @@
 <template>
   <div class="p-6 space-y-8">
-    <t-select  multiple filterable>
+    <t-select size="small" multiple filterable>
       <t-option :value="1" label="11">测试1</t-option>
       <t-option :value="2" label="22">测试2</t-option>
     </t-select>
