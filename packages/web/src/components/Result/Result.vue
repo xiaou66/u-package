@@ -3,7 +3,7 @@ import { getClassPrefix } from '@utils';
 import ResultForbidden from './403.vue';
 import ResultNotFound from './404.vue';
 import ResultServerError from './500.vue';
-import type { ResultStatus, ResultSlots } from './Result.ts';
+import type { ResultStatus, ResultSlots, ResultProps } from './Result.ts'
 
 const RESULT_STATUS = [
   'info',
@@ -16,26 +16,7 @@ const RESULT_STATUS = [
   null,
 ] as const;
 
-interface Props {
-  /**
-   * @zh 结果页显示的状态
-   * @en The status displayed on the result page
-   * @values 'info','success','warning','error','403','404','500', null
-   */
-  status?: ResultStatus;
-  /**
-   * @zh 标题内容
-   * @en Title
-   */
-  title?: string;
-  /**
-   * @zh 子标题内容
-   * @en Subtitle
-   */
-  subtitle?: string;
-}
-
-const props = withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<ResultProps>(), {
   status: 'info',
 });
 
@@ -48,31 +29,6 @@ if (!isValidStatus(props.status)) {
   console.warn(`Invalid status: ${props.status}. Valid values are: ${RESULT_STATUS.join(', ')}`);
 }
 
-/**
- * @zh 图标
- * @en Icon
- * @slot icon
- */
-/**
- * @zh 标题
- * @en Title
- * @slot title
- */
-/**
- * @zh 副标题
- * @en Subtitle
- * @slot subtitle
- */
-/**
- * @zh 操作区
- * @en Extra
- * @slot extra
- */
-/**
- * @zh 默认插槽
- * @en Default
- * @slot default
- */
 defineSlots<ResultSlots>();
 
 const prefixCls = getClassPrefix('result');
@@ -90,9 +46,9 @@ const prefixCls = getClassPrefix('result');
     >
       <div :class="`${prefixCls}-icon-tip`">
         <slot name="icon">
-          <span v-if="status === 'info'" class="i-u-info" />
+          <span v-if="status === 'info'" class="i-u-info w-12 h-12" />
           <span v-else-if="status === 'success'" class="i-u-check" />
-          <span v-else-if="status === 'warning'" class="i-u-exclamation" />
+          <span v-else-if="status === 'warning'" class="i-u-info w-12 h-12" />
           <span v-else-if="status === 'error'" class="i-u-close" />
           <ResultForbidden v-else-if="status === '403'" />
           <ResultNotFound v-else-if="status === '404'" />

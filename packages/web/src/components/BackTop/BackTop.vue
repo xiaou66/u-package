@@ -7,6 +7,7 @@ const props = withDefaults(defineProps<BackTopProps>(), {
   visibleHeight: 200,
   easing: 'quartOut',
   duration: 200,
+  size: 'default'
 })
 
 const emit = defineEmits<BackTopEmits>()
@@ -125,7 +126,12 @@ const positionStyle = computed(() => {
   <transition name="fade-in">
     <div
       v-if="visible"
-      :class="prefixCls"
+      :class="[
+        prefixCls,
+        {
+          [`${prefixCls}-${size}`]: size !== 'default',
+        }
+      ]"
       :style="positionStyle"
       @click="scrollToTop"
     >

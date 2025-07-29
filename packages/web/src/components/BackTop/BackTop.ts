@@ -29,6 +29,11 @@ export interface BackTopProps {
     right?: number;
     bottom?: number;
   }
+  /**
+   * @zh 按钮的大小
+   * @en Button size
+   */
+  size?: 'small' | 'default';
 }
 
 export interface BackTopSlots {

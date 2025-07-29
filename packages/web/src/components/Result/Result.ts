@@ -32,6 +32,7 @@ export interface ResultProps {
   subtitle?: string;
 }
 
+
 /**
  * Result 组件的插槽类型
  */

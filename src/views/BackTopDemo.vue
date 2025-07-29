@@ -36,7 +36,7 @@ const handleBackTopClick = () => {
     </div>
 
     <!-- 默认回到顶部按钮 -->
-    <BackTop target-container=".content-inner" @click="handleBackTopClick" />
+    <BackTop size="small" target-container=".content-inner" @click="handleBackTopClick" />
   </div>
 </template>
 
