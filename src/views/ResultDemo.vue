@@ -132,7 +132,7 @@
           subtitle="使用自定义图标的结果页面"
         >
           <template #icon>
-            <span class="i-u-loading text-6xl text-blue-500" />
+            <span class="i-p-loading text-6xl text-blue-500" />
           </template>
           <template #extra>
             <t-button theme="primary">确定</t-button>

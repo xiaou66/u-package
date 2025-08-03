@@ -27,11 +27,11 @@ const props = withDefaults(defineProps<SwitchPlusProps>(), {
               v-bind="props">
     <template #checked-icon>
       <span style="width: 14px; height: 14px;"
-            class="i-u-checkSmall" />
+            class="i-p-checkSmall" />
     </template>
     <template #unchecked-icon>
       <span  style="width: 14px; height: 14px;"
-             class="i-u-closeSmall" />
+             class="i-p-closeSmall" />
     </template>
   </SwitchPlus>
 </template>

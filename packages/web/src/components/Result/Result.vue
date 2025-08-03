@@ -46,10 +46,10 @@ const prefixCls = getClassPrefix('result');
     >
       <div :class="`${prefixCls}-icon-tip`">
         <slot name="icon">
-          <span v-if="status === 'info'" class="i-u-info w-12 h-12" />
-          <span v-else-if="status === 'success'" class="i-u-check" />
-          <span v-else-if="status === 'warning'" class="i-u-info w-12 h-12" />
-          <span v-else-if="status === 'error'" class="i-u-close" />
+          <span v-if="status === 'info'" class="i-p-info w-12 h-12" />
+          <span v-else-if="status === 'success'" class="i-p-check" />
+          <span v-else-if="status === 'warning'" class="i-p-info w-12 h-12" />
+          <span v-else-if="status === 'error'" class="i-p-close" />
           <ResultForbidden v-else-if="status === '403'" />
           <ResultNotFound v-else-if="status === '404'" />
           <ResultServerError v-else-if="status === '500'" />

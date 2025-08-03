@@ -26,7 +26,7 @@ export default defineConfig({
     presetIcons({
       collections: {
         // 自定义图标集合
-        u: FileSystemIconLoader(
+        p: FileSystemIconLoader(
           fileURLToPath(new URL('./src/assets/icon', import.meta.url)),
           (svg) => {
             const newSvg = svg.replace(/(<svg.*?fill=)"(?!none)(.*?)"/, '$1"currentColor"')

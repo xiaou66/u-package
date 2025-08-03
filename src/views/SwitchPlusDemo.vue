@@ -114,10 +114,10 @@ async function beforeChange(newValue: boolean) {
         <span class="w-32">带图标:</span>
         <SwitchPlus v-model="value4">
           <template #checked-icon>
-            <span class="i-u-check" />
+            <span class="i-p-check" />
           </template>
           <template #unchecked-icon>
-            <span class="i-u-close" />
+            <span class="i-p-close" />
           </template>
         </SwitchPlus>
       </div>
@@ -126,10 +126,10 @@ async function beforeChange(newValue: boolean) {
         <span class="w-32">自定义颜色+图标:</span>
         <SwitchPlus v-model="value5" checked-color="#10b981" unchecked-color="#ef4444">
           <template #checked-icon>
-            <span class="i-u-check" />
+            <span class="i-p-check" />
           </template>
           <template #unchecked-icon>
-            <span class="i-u-close" />
+            <span class="i-p-close" />
           </template>
         </SwitchPlus>
         <span>图标颜色应跟随自定义颜色</span>

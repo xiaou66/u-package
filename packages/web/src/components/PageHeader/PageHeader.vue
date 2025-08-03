@@ -40,7 +40,7 @@ const hasBack = computed(() => {
                   variant="text"
                   @click="$emit('back')">
           <template #icon>
-            <t-icon  class="i-u-left"></t-icon>
+            <t-icon  class="i-p-left"></t-icon>
           </template>
         </t-button>
       </slot>

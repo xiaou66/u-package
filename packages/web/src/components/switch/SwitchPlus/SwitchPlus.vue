@@ -158,7 +158,7 @@ const handleStyle = computed(() => {
   >
     <span :class="`${prefixCls}-handle`" :style="handleStyle">
       <span :class="`${prefixCls}-handle-icon`">
-        <span v-if="computedLoading" class="i-u-loading" :class="`${prefixCls}-loading-icon`" />
+        <span v-if="computedLoading" class="i-p-loading" :class="`${prefixCls}-loading-icon`" />
         <template v-else>
           <slot v-if="computedCheck" name="checked-icon" />
           <slot v-else name="unchecked-icon" />

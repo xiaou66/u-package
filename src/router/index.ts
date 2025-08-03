@@ -9,7 +9,7 @@ export const settingRouters: MenuRouterItem[] = [
     component: () => import('@/views/SettingDemo.vue'),
     meta: {
       title: 'setting-group',
-      icon: 'i-u-left',
+      icon: 'i-p-left',
       menu: true
     }
   }
@@ -21,7 +21,7 @@ export const routes: MenuRouterItem[] = [
     component: () => import('@/views/SettingDemo.vue'),
     meta: {
       title: 'setting 组件',
-      icon: 'i-u-left',
+      icon: 'i-p-left',
       menu: true
     },
     children: settingRouters
@@ -32,7 +32,7 @@ export const routes: MenuRouterItem[] = [
     component: () => import('@/views/PageHeaderDemo.vue'),
     meta: {
       title: 'PageHeader 组件',
-      icon: 'i-u-left',
+      icon: 'i-p-left',
       menu: true
     }
   },
@@ -42,7 +42,7 @@ export const routes: MenuRouterItem[] = [
     component: () => import('@/views/SplitPanelDemo.vue'),
     meta: {
       title: 'SplitPanel 组件',
-      icon: 'i-u-left',
+      icon: 'i-p-left',
       menu: true
     }
   },
@@ -52,7 +52,7 @@ export const routes: MenuRouterItem[] = [
     component: () => import('../views/ContextMenuDemo.vue'),
     meta: {
       title: '右键菜单',
-      icon: 'i-u-left',
+      icon: 'i-p-left',
       menu: true
     }
   },
@@ -62,7 +62,7 @@ export const routes: MenuRouterItem[] = [
     component: () => import('../views/SwitchPlusDemo.vue'),
     meta: {
       title: 'SwitchPlus 组件',
-      icon: 'i-u-left',
+      icon: 'i-p-left',
       menu: true
     }
   },
@@ -72,7 +72,7 @@ export const routes: MenuRouterItem[] = [
     component: () => import('../views/BackTopDemo.vue'),
     meta: {
       title: 'BackTop 回到顶部',
-      icon: 'i-u-left',
+      icon: 'i-p-left',
       menu: true
     }
   },
@@ -82,7 +82,7 @@ export const routes: MenuRouterItem[] = [
     component: () => import('../views/ResultDemo.vue'),
     meta: {
       title: 'Result 结果页',
-      icon: 'i-u-left',
+      icon: 'i-p-left',
       menu: true
     }
   }

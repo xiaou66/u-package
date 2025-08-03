@@ -26,8 +26,8 @@ const handleChange = (newValue: boolean, context: { e: Event }) => {
 }
 const renderContent: SwitchProps['label'] = (h, data) => {
   return data.value
-    ? <span class="i-u-check" style="width: 10px; height: 10px;" />
-    : <span class="i-u-close" style="width: 10px; height: 10px;" />;
+    ? <span class="i-p-check" style="width: 10px; height: 10px;" />
+    : <span class="i-p-close" style="width: 10px; height: 10px;" />;
 };
 </script>
 

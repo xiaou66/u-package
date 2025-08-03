@@ -31,7 +31,7 @@ const collapsed = ref(true)
           >
             <div
               class="w-5 h-5 font-bold"
-              :class="collapsed ? 'i-u-expandLeft' : 'i-u-expandRight'"
+              :class="collapsed ? 'i-p-expandLeft' : 'i-p-expandRight'"
             />
           </div>
           <LeftMenu ref="leftMenuRef"
