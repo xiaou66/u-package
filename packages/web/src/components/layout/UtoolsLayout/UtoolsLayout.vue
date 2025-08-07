@@ -42,8 +42,10 @@ const collapsed = ref(true)
             hideOperations
           >
             <template #logo>
-              <t-avatar :image="avatar"></t-avatar>
-              <div class="title">{{ title }}</div>
+              <div class="w-8 h-auto overflow-hidden rounded-full">
+                <img class="logo w-full h-full" :src="avatar" />
+              </div>
+              <div class="title pl-5">{{ title }}</div>
             </template>
           </LeftMenu>
         </div>

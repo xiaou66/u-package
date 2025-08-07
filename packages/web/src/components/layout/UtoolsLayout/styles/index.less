@@ -1,12 +1,15 @@
 /* 覆盖 TDesign 菜单折叠状态下的 logo 左边距 */
 .utools {
   height: 100%;
+  .t-default-menu.t-is-collapsed .t-menu__logo > * {
+    margin-left: 0;
+  }
+  .t-menu__logo > * {
+    margin-left: 0;
+  }
   .t-is-collapsed {
     .t-menu__logo .title {
       display: none;
-    }
-    .t-menu__logo > * {
-      margin-left: 0 !important;
     }
     .t-menu__logo:not(:empty) {
       --at-apply: justify-center;
@@ -16,7 +19,9 @@
   .t-menu__logo {
     padding: 0px 8px;
   }
-
+  .u-web-left-menu-small .t-default-menu__inner .t-menu{
+    padding: 8px 2px;
+  }
   .t-default-menu__inner .t-menu {
     padding: 12px 6px;
   }

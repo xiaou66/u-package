@@ -70,7 +70,7 @@ defineExpose<LeftMenuInstance>({
 <template>
   <t-menu :value="route.name"
           v-model:collapsed="collapsed"
-          :width="['180px', size === 'small' ? '38px' : '52px']"
+          :width="['180px', size === 'small' ? '42px' : '52px']"
           :class="[
             { 'u-web-left-menu-small': size === 'small' }
           ]">
