@@ -9,10 +9,12 @@ withDefaults(
     loadRouter?: LoadRouterType
     refreshEventListener?: boolean
     title?: string
+    size?: 'default' | 'small'
   }>(),
   {
     title: 'utools demo',
     avatar: 'https://www.u-tools.cn/assets/favicon.png',
+    size: 'default',
   },
 )
 const leftMenuRef = ref<LeftMenuInstance>()
@@ -35,7 +37,7 @@ const collapsed = ref(true)
             />
           </div>
           <LeftMenu ref="leftMenuRef"
-            v-bind="{ loadRouter, refreshEventListener }"
+            v-bind="{ loadRouter, refreshEventListener, size }"
             v-model:collapsed="collapsed"
             hideOperations
           >

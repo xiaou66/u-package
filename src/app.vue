@@ -12,8 +12,12 @@ function handleLoadRouter() {
 </script>
 
 <template>
-  <UtoolsLayout :load-router="handleLoadRouter"></UtoolsLayout>
+  <UtoolsLayout :load-router="handleLoadRouter"
+                size="small"></UtoolsLayout>
 </template>
 
-<style>
+<style lang="less">
+body {
+  overflow: hidden;
+}
 </style>

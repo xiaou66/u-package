@@ -55,10 +55,12 @@
 }
 
 /* 当左侧菜单折叠时，调整最大宽度 */
-.utools .t-is-collapsed ~ * .u-web-utools-main-content-area,
-.utools:has(.t-is-collapsed) .u-web-utools-main-content-area {
-  /* 计算：100vw - 左侧菜单折叠宽度(52px) - 右侧按钮宽度(32px) - 安全边距(16px) */
+.utools .t-is-collapsed ~ * .u-web-utools-main-content-area {
   width: calc(100vw - 52px);
+}
+
+.utools .u-web-left-menu-small .t-is-collapsed ~ * .u-web-utools-main-content-area {
+  width: calc(100vw - 38px);
 }
 
 .u-web-utools-content-wrapper {

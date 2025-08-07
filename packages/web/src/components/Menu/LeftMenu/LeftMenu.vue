@@ -12,6 +12,7 @@ import {useEventListener} from "@vueuse/core";
 const props = withDefaults(defineProps<LeftMenuProps>(), {
   hideOperations: false,
   refreshEventListener: false,
+  size: 'default'
 });
 
 const collapsed = defineModel<boolean>('collapsed', {
@@ -69,7 +70,10 @@ defineExpose<LeftMenuInstance>({
 <template>
   <t-menu :value="route.name"
           v-model:collapsed="collapsed"
-          :width="['180px', '52px']">
+          :width="['180px', size === 'small' ? '38px' : '52px']"
+          :class="[
+            { 'u-web-left-menu-small': size === 'small' }
+          ]">
     <template v-if="!hideOperations"
               #operations>
       <t-button variant="text" shape="square"

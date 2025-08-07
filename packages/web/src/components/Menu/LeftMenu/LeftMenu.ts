@@ -33,6 +33,10 @@ export interface LeftMenuProps {
    * 是否启用刷新事件监听器
    */
   refreshEventListener?: boolean;
+  /**
+   * 菜单大小
+   */
+  size?: 'small' | 'default'
 }
 
 
