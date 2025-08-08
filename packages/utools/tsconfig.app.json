@@ -21,6 +21,7 @@
       "@utils": ["./src/utils"],
       "@": ["./src"]
     },
-    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.components.tsbuildinfo"
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.components.tsbuildinfo",
+    "types": ["utools-api-types"]
   }
 }

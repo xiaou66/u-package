@@ -14,7 +14,7 @@ export default defineConfig({
     sourcemap: false,
     outDir: 'dist',
     rollupOptions: {
-      external: ['@vueuse/core'],
+      external: ['@vueuse/core', 'vue-router'],
     }
   },
   plugins: [
