@@ -1,5 +1,4 @@
 import type { Router } from 'vue-router'
-import { isFunction } from 'es-toolkit';
 
 export interface PluginEnterEvent {
   code: string;
@@ -67,14 +66,6 @@ export class UtoolsCodeEvent<T = Record<string, any>> extends CustomEvent<any> {
 }
 
 
-export interface PluginEnterEvent {
-  code: string;
-  type: string;
-  payload: any;
-  option: any
-}
-
-
 /**
  * 事件类型判断辅助函数
  * @param obj
@@ -115,12 +106,14 @@ const defaultInitBaseEventHandlerOptions = {
   pluginHeight: 600
 }
 
-function initBaseEventHandler(options: InitBaseEventHandlerOptions = defaultInitBaseEventHandlerOptions) {
-  utools.setExpendHeight(isFunction(options.pluginHeight) ? options.pluginHeight() : options.pluginHeight || 600);
+export function initBaseEventHandler(options: InitBaseEventHandlerOptions = defaultInitBaseEventHandlerOptions) {
+  const height = typeof options.pluginHeight === 'function' ? options.pluginHeight() : options.pluginHeight || 600;
+  (globalThis as any).utools?.setExpendHeight(height);
+
   addUtoolsCodeEventListener('ui.router', (e) => {
     console.log('ui.router', e)
     e.router.replace({ name: e.getParamsKey('router'), query: { ...e.params } })
       .then(() => {});
-    utools.setExpendHeight(600);
+    (globalThis as any).utools?.setExpendHeight(height);
   });
 }

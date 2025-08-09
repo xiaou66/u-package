@@ -1,6 +1,6 @@
 {
   "name": "@xiaou66/u-utools",
-  "version": "0.0.1",
+  "version": "0.0.3",
   "description": "utools 工具包",
   "main": "./dist/index.es.js",
   "module": "./dist/index.es.js",
@@ -12,7 +12,8 @@
     "dist"
   ],
   "scripts": {
-    "build": "vite build",
+    "build": "vite build && npm run build:types",
+    "build:types": "tsc --declaration --emitDeclarationOnly --outDir dist src/index.ts",
     "dev": "vite",
     "prepare": "npm run build",
     "publish": "npm publish"
@@ -46,10 +47,8 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.es.js",
-      "require": "./dist/index.cjs.js",
       "default": "./dist/index.es.js"
     },
-    "./dist/u-web-ui.css": "./dist/u-web-ui.css",
     "./package.json": "./package.json"
   }
 }
