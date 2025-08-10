@@ -1,25 +1,3 @@
-<template>
-  <transition>
-    <div
-      ref="trackRef"
-      :class="[
-        `${prefixCls}-track`,
-        `${prefixCls}-track-direction-${direction}`,
-      ]"
-      @mousedown.self="handleTrackClick"
-    >
-      <div
-        ref="thumbRef"
-        :class="thumbCls"
-        :style="thumbStyle"
-        @mousedown="handleThumbMouseDown"
-      >
-        <div :class="`${prefixCls}-thumb-bar`" />
-      </div>
-    </div>
-  </transition>
-</template>
-
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { off, on } from '@utils';
@@ -110,7 +88,7 @@ const handleTrackClick = (ev: MouseEvent) => {
   if (thumbRef.value) {
     const _offset = getLegalOffset(
       ev[thumbMap.value.client] >
-        thumbRef.value.getBoundingClientRect()[thumbMap.value.direction]
+      thumbRef.value.getBoundingClientRect()[thumbMap.value.direction]
         ? offset.value + (props.data?.thumbSize ?? 0)
         : offset.value - (props.data?.thumbSize ?? 0)
     );
@@ -135,8 +113,8 @@ const handleMouseMove = (ev: MouseEvent) => {
   if (trackRef.value && thumbRef.value) {
     const _offset = getLegalOffset(
       ev[thumbMap.value.client] -
-        trackRef.value.getBoundingClientRect()[thumbMap.value.direction] -
-        mouseOffset.value
+      trackRef.value.getBoundingClientRect()[thumbMap.value.direction] -
+      mouseOffset.value
     );
     if (_offset !== offset.value) {
       offset.value = _offset;
@@ -172,3 +150,24 @@ defineExpose({
   setOffset,
 });
 </script>
+<template>
+  <transition>
+    <div
+      ref="trackRef"
+      :class="[
+        `${prefixCls}-track`,
+        `${prefixCls}-track-direction-${direction}`,
+      ]"
+      @mousedown.self="handleTrackClick"
+    >
+      <div
+        ref="thumbRef"
+        :class="thumbCls"
+        :style="thumbStyle"
+        @mousedown="handleThumbMouseDown"
+      >
+        <div :class="`${prefixCls}-thumb-bar`" />
+      </div>
+    </div>
+  </transition>
+</template>

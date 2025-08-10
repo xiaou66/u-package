@@ -1,32 +1,3 @@
-<template>
-  <div :class="cls" :style="style">
-    <div
-      ref="containerRef"
-      :class="`${prefixCls}-container`"
-      v-bind="$attrs"
-      @scroll="handleScroll"
-    >
-      <slot />
-    </div>
-    <thumb
-      v-if="!hide && hasHorizontalScrollbar"
-      ref="horizontalThumbRef"
-      :data="horizontalData"
-      direction="horizontal"
-      :both="isBoth"
-      @scroll="handleHorizontalScroll"
-    />
-    <thumb
-      v-if="!hide && hasVerticalScrollbar"
-      ref="verticalThumbRef"
-      :data="verticalData"
-      direction="vertical"
-      :both="isBoth"
-      @scroll="handleVerticalScroll"
-    />
-  </div>
-</template>
-
 <script setup lang="ts">
 import {
   computed,
@@ -146,20 +117,20 @@ const getContainerSize = () => {
 
     const horizontalThumbWidth = Math.round(
       horizontalTrackWidth /
-        Math.min(
-          scrollWidth / clientWidth,
-          horizontalTrackWidth / THUMB_MIN_SIZE
-        )
+      Math.min(
+        scrollWidth / clientWidth,
+        horizontalTrackWidth / THUMB_MIN_SIZE
+      )
     );
     const maxHorizontalOffset = horizontalTrackWidth - horizontalThumbWidth;
     const horizontalRatio =
       (scrollWidth - clientWidth) / maxHorizontalOffset;
     const verticalThumbHeight = Math.round(
       verticalTrackHeight /
-        Math.min(
-          scrollHeight / clientHeight,
-          verticalTrackHeight / THUMB_MIN_SIZE
-        )
+      Math.min(
+        scrollHeight / clientHeight,
+        verticalTrackHeight / THUMB_MIN_SIZE
+      )
     );
     const maxVerticalOffset = verticalTrackHeight - verticalThumbHeight;
     const verticalRatio = (scrollHeight - clientHeight) / maxVerticalOffset;
@@ -283,9 +254,9 @@ const scrollTo = (
   options?:
     | number
     | {
-        left?: number;
-        top?: number;
-      },
+    left?: number;
+    top?: number;
+  },
   y?: number
 ) => {
   if (isObject(options)) {
@@ -328,3 +299,31 @@ defineExpose({
   scrollLeft,
 });
 </script>
+<template>
+  <div :class="cls" :style="style">
+    <div
+      ref="containerRef"
+      :class="`${prefixCls}-container`"
+      v-bind="$attrs"
+      @scroll="handleScroll"
+    >
+      <slot />
+    </div>
+    <thumb
+      v-if="!hide && hasHorizontalScrollbar"
+      ref="horizontalThumbRef"
+      :data="horizontalData"
+      direction="horizontal"
+      :both="isBoth"
+      @scroll="handleHorizontalScroll"
+    />
+    <thumb
+      v-if="!hide && hasVerticalScrollbar"
+      ref="verticalThumbRef"
+      :data="verticalData"
+      direction="vertical"
+      :both="isBoth"
+      @scroll="handleVerticalScroll"
+    />
+  </div>
+</template>
