@@ -7,7 +7,7 @@ const props = withDefaults(defineProps<{
   desc?: string;
   click?: boolean;
   vip?: boolean;
-  size?: string;
+  size?: 'default' | 'small';
   background?: string;
 }>(), {
   size: 'default',

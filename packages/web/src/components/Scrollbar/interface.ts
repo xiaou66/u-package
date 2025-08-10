@@ -105,3 +105,29 @@ export interface ScrollbarComponentEmits {
    */
   (e: 'scroll', ev: Event): void;
 }
+
+export interface ScrollbarInstance {
+  /**
+   * @zh 滚动
+   * @en scrollTo
+   * @public
+   * @param {number | {left?: number;top?: number}} options
+   * @param {number} y
+   */
+  scrollTo: (options?: | number | { left?: number; top?: number; }, y?: number) => void;
+  /**
+   * @zh 纵向滚动
+   * @en scroll vertically
+   * @public
+   * @param {number} top
+   */
+  scrollTop: (top: number) => void;
+
+  /**
+   * @zh 横向滚动
+   * @en scroll horizontal
+   * @public
+   * @param {number} left
+   */
+  scrollLeft: (left: number) => void;
+}

@@ -7,11 +7,10 @@ import {
 } from 'vue';
 import type {
   CSSProperties,
-  StyleValue,
 } from 'vue';
 import Thumb from './thumb.vue';
 import { getClassPrefix, isObject } from '@utils';
-import type { ThumbData, ScrollbarComponentProps, ScrollbarComponentEmits } from './interface';
+import type { ThumbData, ScrollbarComponentProps, ScrollbarComponentEmits, ScrollbarInstance } from './interface'
 
 const THUMB_MIN_SIZE = 20;
 const TRACK_SIZE = 15;
@@ -203,15 +202,7 @@ const cls = computed(() => [
  * @param {number | {left?: number;top?: number}} options
  * @param {number} y
  */
-const scrollTo = (
-  options?:
-    | number
-    | {
-    left?: number;
-    top?: number;
-  },
-  y?: number
-) => {
+const scrollTo = (options?:| number | { left?: number; top?: number; }, y?: number) => {
   if (isObject(options)) {
     containerRef.value?.scrollTo(options);
   } else if (options || y) {
@@ -224,7 +215,6 @@ const scrollTo = (
  * @en scroll vertically
  * @public
  * @param {number} top
- * @version 2.40.0
  */
 const scrollTop = (top: number) => {
   containerRef.value?.scrollTo({
@@ -237,7 +227,6 @@ const scrollTop = (top: number) => {
  * @en scroll horizontal
  * @public
  * @param {number} left
- * @version 2.40.0
  */
 const scrollLeft = (left: number) => {
   containerRef.value?.scrollTo({
@@ -246,7 +235,7 @@ const scrollLeft = (left: number) => {
 };
 
 // 暴露公共方法
-defineExpose({
+defineExpose<ScrollbarInstance>({
   scrollTo,
   scrollTop,
   scrollLeft,
