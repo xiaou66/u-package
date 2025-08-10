@@ -1,29 +1,10 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { off, on } from '@utils';
-// Inline interfaces to avoid build issues
-interface ThumbData {
-  ratio: number;
-  thumbSize: number;
-  max: number;
-}
-
-interface ThumbMap {
-  size: 'width' | 'height';
-  direction: 'left' | 'top';
-  offset: 'offsetWidth' | 'offsetHeight';
-  client: 'clientX' | 'clientY';
-}
 import { getClassPrefix } from '@utils';
+import type { ThumbMap, ThumbProps } from './interface';
 
-interface Props {
-  data?: ThumbData;
-  direction?: 'horizontal' | 'vertical';
-  alwaysShow?: boolean;
-  both?: boolean;
-}
-
-const props = withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<ThumbProps>(), {
   direction: 'horizontal',
   alwaysShow: false,
   both: false,
@@ -35,7 +16,6 @@ const emit = defineEmits<{
 
 const prefixCls = getClassPrefix('scrollbar');
 
-const visible = ref(false);
 const trackRef = ref<HTMLElement>();
 const thumbRef = ref<HTMLElement>();
 
@@ -151,23 +131,21 @@ defineExpose({
 });
 </script>
 <template>
-  <transition>
-    <div
-      ref="trackRef"
-      :class="[
+  <div
+    ref="trackRef"
+    :class="[
         `${prefixCls}-track`,
         `${prefixCls}-track-direction-${direction}`,
       ]"
-      @mousedown.self="handleTrackClick"
+    @mousedown.self="handleTrackClick"
+  >
+    <div
+      ref="thumbRef"
+      :class="thumbCls"
+      :style="thumbStyle"
+      @mousedown="handleThumbMouseDown"
     >
-      <div
-        ref="thumbRef"
-        :class="thumbCls"
-        :style="thumbStyle"
-        @mousedown="handleThumbMouseDown"
-      >
-        <div :class="`${prefixCls}-thumb-bar`" />
-      </div>
+      <div :class="`${prefixCls}-thumb-bar`" />
     </div>
-  </transition>
+  </div>
 </template>

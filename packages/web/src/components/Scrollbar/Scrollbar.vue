@@ -9,67 +9,20 @@ import type {
   CSSProperties,
   StyleValue,
 } from 'vue';
-// Inline interfaces to avoid build issues
-interface ThumbData {
-  ratio: number;
-  thumbSize: number;
-  max: number;
-}
 import Thumb from './thumb.vue';
 import { getClassPrefix, isObject } from '@utils';
+import type { ThumbData, ScrollbarComponentProps, ScrollbarComponentEmits } from './interface';
 
 const THUMB_MIN_SIZE = 20;
 const TRACK_SIZE = 15;
-
-interface Props {
-  /**
-   * @zh 类型
-   * @en Type
-   */
-  type?: 'track' | 'embed';
-  /**
-   * @zh 外层的类名
-   * @en Outer class
-   */
-  outerClass?: any;
-  /**
-   * @zh 外层的样式
-   * @en Outer style
-   */
-  outerStyle?: StyleValue;
-  /**
-   * @zh 隐藏滚动条
-   * @en Hide scrollbar
-   */
-  hide?: boolean;
-  /**
-   * @zh 禁用横向滚动
-   * @en Disable horizontal scroll
-   */
-  disableHorizontal?: boolean;
-  /**
-   * @zh 禁用纵向滚动
-   * @en Disable vertical scroll
-   */
-  disableVertical?: boolean;
-}
-
-const props = withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<ScrollbarComponentProps>(), {
   type: 'embed',
   hide: false,
   disableHorizontal: false,
   disableVertical: false,
 });
 
-interface Emits {
-  /**
-   * @zh 滚动时触发
-   * @en Triggered when scroll
-   */
-  (e: 'scroll', ev: Event): void;
-}
-
-const emit = defineEmits<Emits>();
+const emit = defineEmits<ScrollbarComponentEmits>();
 
 const prefixCls = getClassPrefix('scrollbar');
 
