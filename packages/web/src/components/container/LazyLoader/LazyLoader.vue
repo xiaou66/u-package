@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { ref, useTemplateRef } from 'vue'
+import { ref } from 'vue'
 import { useIntersectionObserver } from '@vueuse/core'
 
 const props = withDefaults(defineProps<{
@@ -13,7 +13,7 @@ const props = withDefaults(defineProps<{
 });
 
 const load = ref<boolean>(false);
-const box = useTemplateRef<HTMLElement>('box');
+const box = ref<HTMLElement>();
 const { stop } = useIntersectionObserver(box, ([{ isIntersecting }]) => {
   if (isIntersecting) { // 当内容可见
     load.value = true;
@@ -26,9 +26,9 @@ const { stop } = useIntersectionObserver(box, ([{ isIntersecting }]) => {
 </script>
 
 <template>
-  <slot  v-if="load" name="default"></slot>
+  <slot v-if="load" name="default"></slot>
   <div v-else ref="box"
-        :style="{ height: h, width: w }">
+        :style="{ height: props.h, width: props.w }">
   </div>
 </template>
 
