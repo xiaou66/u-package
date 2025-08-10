@@ -6,3 +6,4 @@ export * from './Result'
 export * from './Setting'
 export * from './switch'
 export * from './Scrollbar';
+export * from './LazyLoader';
