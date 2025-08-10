@@ -5,3 +5,4 @@ export * from './PageHeader'
 export * from './Result'
 export * from './Setting'
 export * from './switch'
+export * from './Scrollbar';

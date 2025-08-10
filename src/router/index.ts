@@ -85,6 +85,16 @@ export const routes: MenuRouterItem[] = [
       icon: 'i-p-left',
       menu: true
     }
+  },
+  {
+    path: '/scrollbar',
+    name: 'scrollbar',
+    component: () => import('../views/ScrollbarDemo.vue'),
+    meta: {
+      title: 'Scrollbar 滚动条',
+      icon: 'i-p-left',
+      menu: true
+    }
   }
 ];
 
