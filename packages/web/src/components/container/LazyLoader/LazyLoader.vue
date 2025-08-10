@@ -26,9 +26,9 @@ const { stop } = useIntersectionObserver(box, ([{ isIntersecting }]) => {
 </script>
 
 <template>
-  <slot v-if="load"></slot>
-  <view v-else ref="box"
+  <slot  v-if="load" name="default"></slot>
+  <div v-else ref="box"
         :style="{ height: h, width: w }">
-  </view>
+  </div>
 </template>
 
