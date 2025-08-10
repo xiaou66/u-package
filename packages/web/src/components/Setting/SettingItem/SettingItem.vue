@@ -2,14 +2,15 @@
 import { computed, useAttrs } from 'vue'
 import { getClassPrefix } from "@utils";
 
-withDefaults(defineProps<{
+const props = withDefaults(defineProps<{
   title?: string;
   desc?: string;
   click?: boolean;
   vip?: boolean;
-  minName?: boolean;
+  size?: string;
   background?: string;
 }>(), {
+  size: 'default',
   background: 'var(--u-bg-color-3)'
 });
 
@@ -25,11 +26,15 @@ const settingItemClassList = computed(() => {
   if (hasClick.value) {
     classList.push('cursor-pointer');
   }
+  if (props.size !== 'default') {
+    classList.push(getClassPrefix('setting-item', props.size));
+  }
   return classList;
 })
 </script>
 <template>
-  <div :class="settingItemClassList"
+  <div :class="[ ...settingItemClassList ]"
+       :style="{ background: background }"
        v-on="{
           ...(hasClick && { click: $attrs.onClick || $attrs.onClickCapture })
         }">

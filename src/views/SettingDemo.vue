@@ -32,7 +32,8 @@ const value2 = ref('1')
 
     <br><br>
     <SettingGroup title="我是设置分组">
-      <SettingItem title="我是设置" desc="我是设置描述">
+      <SettingItem title="我是设置" desc="我是设置描述" size="small"
+                   background="transparent">
         <t-input class="u-t-input"></t-input>
       </SettingItem>
     </SettingGroup>
@@ -42,6 +43,11 @@ const value2 = ref('1')
       <t-radio-button value="1">utools 截图</t-radio-button>
       <t-radio-button value="2">222</t-radio-button>
     </t-radio-group>
+    <t-collapse class="u-t-collapse">
+      <t-collapse-panel value="1" header="我是折叠面板">
+        <p>我是折叠面板的内容</p>
+      </t-collapse-panel>
+    </t-collapse>
   </div>
 </template>
 
