@@ -31,6 +31,19 @@
   user-select: none;
 }
 
+// 过渡：菜单
+.@{contextMenuPrefix}-menu-transition-enter-from,
+.@{contextMenuPrefix}-menu-transition-leave-to {
+  opacity: 0;
+  transform: scale(0.98);
+}
+
+.@{contextMenuPrefix}-menu-transition-enter-active,
+.@{contextMenuPrefix}-menu-transition-leave-active {
+  transition: opacity 220ms ease, transform 180ms ease;
+  transform-origin: top left;
+}
+
 // 子菜单弹出层
 .@{contextMenuPrefix}-submenu-popup {
   position: absolute;

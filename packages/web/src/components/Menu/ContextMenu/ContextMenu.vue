@@ -160,15 +160,17 @@ onUnmounted(() => {
   </div>
 
   <Teleport to="body">
-    <div
-      v-if="visible"
-      ref="menuRef"
-      :class="buildClassPrefix('menu')"
-      :style="menuStyle"
-      @contextmenu.prevent
-    >
-      <slot name="content" />
-    </div>
+    <Transition :name="buildClassPrefix('menu-transition')">
+      <div
+        v-if="visible"
+        ref="menuRef"
+        :class="buildClassPrefix('menu')"
+        :style="menuStyle"
+        @contextmenu.prevent
+      >
+        <slot name="content" />
+      </div>
+    </Transition>
   </Teleport>
 
   <!-- 遮罩层，点击关闭菜单 -->
