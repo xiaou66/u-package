@@ -1,3 +1,4 @@
+export type TriggerEvent =  'click' | 'context-menu';
 /**
  * `ContextMenu` 组件的 Props
  */
@@ -8,6 +9,12 @@ export interface ContextMenuProps {
    * - 设为 `false` 可用于需要在一次打开中进行多次交互的场景。
    */
   hideOnSelect?: boolean;
+  /**
+   * 触发菜单方式
+   * - 默认：context-menu
+   * - 可选 click: 点击 | context-menu: 右键菜单
+   */
+  trigger?: TriggerEvent | TriggerEvent[];
 }
 
 /**

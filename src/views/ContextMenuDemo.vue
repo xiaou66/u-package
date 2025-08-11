@@ -37,10 +37,37 @@ export default defineComponent({
     <h2>右键菜单演示</h2>
     <t-slider class="u-slider u-slider-no-fill u-slider-green" />
     <div class="demo-section">
-      <h3>基础用法</h3>
+      <h3>基础用法 1</h3>
       <ContextMenu @select="handleMenuSelect">
         <div class="demo-target">
           右键点击这里
+        </div>
+        <template #content>
+          <ContextMenuItem
+            label="复制"
+            value="copy"
+            icon="📋"
+          />
+          <ContextMenuItem
+            label="粘贴"
+            value="paste"
+            icon="📄"
+          />
+          <ContextMenuDivider />
+          <ContextMenuItem
+            label="删除"
+            value="delete"
+            icon="🗑️"
+            danger
+          />
+        </template>
+      </ContextMenu>
+    </div>
+    <div class="demo-section">
+      <h3>基础用法 2</h3>
+      <ContextMenu @select="handleMenuSelect" trigger="click">
+        <div class="demo-target">
+          左键点击这里
         </div>
         <template #content>
           <ContextMenuItem

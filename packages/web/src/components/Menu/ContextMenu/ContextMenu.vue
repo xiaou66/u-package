@@ -2,10 +2,12 @@
 import { ref, reactive, nextTick, onMounted, onUnmounted, provide } from 'vue'
 import { getBuildCurrentClassPrefix } from '@utils'
 
-import type { ContextMenuProps, ContextMenuEmits } from './interface'
+import type { ContextMenuProps, ContextMenuEmits, TriggerEvent } from './interface'
+import type { JSX } from "vue/jsx-runtime";
 
 const props = withDefaults(defineProps<ContextMenuProps>(), {
   hideOnSelect: true,
+  trigger: 'context-menu',
 })
 
 const emit = defineEmits<ContextMenuEmits>()
@@ -18,6 +20,19 @@ const menuStyle = reactive({
   left: '0px',
   top: '0px',
 })
+
+function bindTriggerEvent() {
+  const triggerList: TriggerEvent[] = Array.isArray(props.trigger) ? props.trigger : [props.trigger];
+  const events: JSX.IntrinsicElements['div'] = {};
+  if (triggerList.includes('click')) {
+    events.onClick = handleContextMenu;
+  }
+
+  if (triggerList.includes('context-menu')) {
+    events.onContextmenu = handleContextMenu;
+  }
+  return events;
+}
 
 const handleContextMenu = (event: MouseEvent) => {
   event.preventDefault()
@@ -139,7 +154,7 @@ onUnmounted(() => {
   <div
     ref="triggerRef"
     :class="buildClassPrefix('trigger')"
-    @contextmenu.prevent="handleContextMenu"
+    v-bind="{ ...bindTriggerEvent() }"
   >
     <slot />
   </div>
