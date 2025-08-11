@@ -44,7 +44,8 @@ const collapsed = ref(true)
             <template #logo>
               <div class="w-8 h-auto overflow-hidden">
                 <img class="logo w-full h-full rounded-full"
-                     :src="avatar" />
+                     :src="avatar"
+                     alt="logo" />
               </div>
               <div class="title pl-5">{{ title }}</div>
             </template>
