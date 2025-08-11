@@ -8,7 +8,7 @@ import {
   watch
 } from 'vue';
 import { getClassPrefix } from '@utils';
-import type { SplitPanelProps, SplitPanelEmits, SplitPanelSlots } from './SplitPanel';
+import type { SplitPanelProps, SplitPanelEmits, SplitPanelSlots } from './interface';
 
 const props = withDefaults(defineProps<SplitPanelProps>(), {
   component: 'div',

@@ -1,11 +1,9 @@
 <script setup lang="ts">
 import { getBuildCurrentClassPrefix } from '@utils'
 
-interface Props {
-  title?: string
-}
+import type { ContextMenuGroupProps } from './interface'
 
-defineProps<Props>()
+defineProps<ContextMenuGroupProps>()
 
 const buildClassPrefix = getBuildCurrentClassPrefix('context-menu', 'group')
 </script>

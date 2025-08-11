@@ -1,3 +1,3 @@
 import './styles'
-export * from './BackTop';
+export * from './interface';
 export { default as BackTop } from './BackTop.vue';

@@ -6,7 +6,7 @@ import {
   type LeftMenuInstance,
   type LeftMenuProps,
   type MenuRouterItem
-} from './LeftMenu'
+} from './interface'
 import {useEventListener} from "@vueuse/core";
 
 const props = withDefaults(defineProps<LeftMenuProps>(), {

@@ -1,6 +1,6 @@
 <script lang="tsx" setup>
 import type { SwitchProps } from 'tdesign-vue-next'
-import type { SwitchEnableProps, SwitchEnableEmits } from './SwitchEnable'
+import type { SwitchEnableProps, SwitchEnableEmits } from './interface'
 
 // 定义组件选项
 defineOptions({

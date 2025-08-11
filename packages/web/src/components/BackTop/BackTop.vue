@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted, computed } from 'vue'
 import { getClassPrefix } from '@utils'
-import type { BackTopProps, BackTopEmits, BackTopSlots } from './BackTop'
+import type { BackTopProps, BackTopEmits, BackTopSlots } from './interface'
 
 const props = withDefaults(defineProps<BackTopProps>(), {
   visibleHeight: 200,

@@ -2,7 +2,7 @@
 import { computed, ref, toRefs, watch, useSlots } from 'vue';
 import { getBuildCurrentClassPrefix } from '@utils';
 import { isFunction, isNull, isUndefined } from '@utils';
-import type { SwitchPlusProps, SwitchPlusEmits, SwitchPlusSlots } from './SwitchPlus';
+import type { SwitchPlusProps, SwitchPlusEmits, SwitchPlusSlots } from './interface';
 
 // 定义组件选项
 defineOptions({

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { getBuildCurrentClassPrefix, isEventExist } from '@utils'
-import type { PageHeaderEmits, PageHeaderProps, PageHeaderSlots } from './PageHeader'
+import type { PageHeaderEmits, PageHeaderProps, PageHeaderSlots } from './interface'
 
 const props = withDefaults(defineProps<PageHeaderProps>(), {
   title: '',

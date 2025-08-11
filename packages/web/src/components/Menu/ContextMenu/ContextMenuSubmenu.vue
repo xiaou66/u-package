@@ -2,21 +2,13 @@
 import { ref, reactive, nextTick, onMounted, onUnmounted, provide, inject } from 'vue'
 import { getBuildCurrentClassPrefix } from '@utils'
 
-interface Props {
-  label: string
-  disabled?: boolean
-  icon?: string
-}
+import type { ContextMenuSubmenuProps, ContextMenuSubmenuEmits } from './interface'
 
-interface Emits {
-  (e: 'select', value: any, event: Event): void
-}
-
-const props = withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<ContextMenuSubmenuProps>(), {
   disabled: false,
 })
 
-const emit = defineEmits<Emits>()
+const emit = defineEmits<ContextMenuSubmenuEmits>()
 
 const buildItemClassPrefix = getBuildCurrentClassPrefix('context-menu', 'item')
 const buildSubmenuClassPrefix = getBuildCurrentClassPrefix('context-menu', 'submenu')

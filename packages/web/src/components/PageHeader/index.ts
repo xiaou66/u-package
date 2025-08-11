@@ -1,3 +1,3 @@
 import './styles';
-export * from './PageHeader';
+export * from './interface';
 export { default as PageHeader }  from './PageHeader.vue';

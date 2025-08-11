@@ -2,24 +2,14 @@
 import { inject } from 'vue'
 import { getBuildCurrentClassPrefix } from '@utils'
 
-interface Props {
-  label: string
-  value: string | number
-  disabled?: boolean
-  danger?: boolean
-  icon?: string
-}
+import type { ContextMenuItemProps, ContextMenuItemEmits } from './interface'
 
-interface Emits {
-  (e: 'click', value: string | number, event: Event): void
-}
-
-const props = withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<ContextMenuItemProps>(), {
   disabled: false,
   danger: false,
 })
 
-const emit = defineEmits<Emits>()
+const emit = defineEmits<ContextMenuItemEmits>()
 
 const buildClassPrefix = getBuildCurrentClassPrefix('context-menu', 'item')
 

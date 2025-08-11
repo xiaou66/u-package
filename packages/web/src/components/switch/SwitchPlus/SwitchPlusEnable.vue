@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import SwitchPlus from './SwitchPlus.vue';
-import type { SwitchPlusProps } from './SwitchPlus'
+import type { SwitchPlusProps } from './interface'
 
 
 // 定义 model

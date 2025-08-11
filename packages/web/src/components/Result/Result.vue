@@ -3,7 +3,7 @@ import { getClassPrefix } from '@utils';
 import ResultForbidden from './403.vue';
 import ResultNotFound from './404.vue';
 import ResultServerError from './500.vue';
-import type { ResultStatus, ResultSlots, ResultProps } from './Result.ts'
+import type { ResultStatus, ResultSlots, ResultProps } from './interface.ts'
 
 const RESULT_STATUS = [
   'info',

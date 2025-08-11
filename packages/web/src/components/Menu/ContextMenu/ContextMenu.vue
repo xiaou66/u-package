@@ -2,19 +2,13 @@
 import { ref, reactive, nextTick, onMounted, onUnmounted, provide } from 'vue'
 import { getBuildCurrentClassPrefix } from '@utils'
 
-interface Props {
-  hideOnSelect?: boolean
-}
+import type { ContextMenuProps, ContextMenuEmits } from './interface'
 
-interface Emits {
-  (e: 'select', value: any, event: Event): void
-}
-
-const props = withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<ContextMenuProps>(), {
   hideOnSelect: true,
 })
 
-const emit = defineEmits<Emits>()
+const emit = defineEmits<ContextMenuEmits>()
 
 const buildClassPrefix = getBuildCurrentClassPrefix('context-menu')
 const triggerRef = ref<HTMLElement>()
