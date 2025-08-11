@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import UtoolsBaseLayout from './UtoolsBaseLayout.vue'
 import { ref } from 'vue'
-import { LeftMenu, type LeftMenuInstance, type LoadRouterType } from '../../Menu'
+import { LeftMenu, type LeftMenuInstance, type LoadRouterType } from '@/components/menu'
 import { getClassPrefix } from '@utils'
 withDefaults(
   defineProps<{
