@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import WebBaseLayout from './WebBaseLayout.vue'
-import { LeftMenu } from '@/components/menu'
+import { LeftMenu } from '../../menu'
 import type { WebLayoutSlot } from "./interface";
 import { getClassPrefix } from "@utils";
 
