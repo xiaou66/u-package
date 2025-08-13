@@ -1,6 +1,6 @@
 {
   "name": "@xiaou66/u-utools",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "description": "utools 工具包",
   "main": "./dist/index.es.js",
   "module": "./dist/index.es.js",
@@ -13,7 +13,7 @@
   ],
   "scripts": {
     "build": "vite build && npm run build:types",
-    "build:types": "tsc --declaration --emitDeclarationOnly --outDir dist src/index.ts",
+    "build:types": "tsc -p tsconfig.json --declaration --emitDeclarationOnly",
     "dev": "vite",
     "prepare": "npm run build",
     "publish": "npm publish"
