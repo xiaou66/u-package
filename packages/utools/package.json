@@ -1,6 +1,6 @@
 {
   "name": "@xiaou66/u-utools",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "description": "utools 工具包",
   "main": "./dist/index.es.js",
   "module": "./dist/index.es.js",

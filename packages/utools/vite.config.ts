@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite'
 import { fileURLToPath, URL } from "node:url";
 import { resolve } from 'node:path'
+import dts from 'vite-plugin-dts'
 
 export default defineConfig({
   build: {
@@ -15,7 +16,24 @@ export default defineConfig({
       external: ['vue', 'vue-router', '@vueuse/core'],
     }
   },
-  plugins: [],
+  plugins: [
+    dts({
+      insertTypesEntry: true,
+      include: ['src/**/*'],
+      exclude: [
+        'src/**/*.spec.ts',
+        'src/**/*.test.ts',
+        '*.config.*',
+        'src/**/styles/index.ts',
+        'src/**/*.less'
+      ],
+      staticImport: true,
+      rollupTypes: true,
+      tsconfigPath: './tsconfig.app.json',
+      copyDtsFiles: false,
+      logLevel: 'info'
+    }),
+  ],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
