@@ -95,6 +95,16 @@ export const routes: MenuRouterItem[] = [
       icon: 'i-p-left',
       menu: true
     }
+  },
+  {
+    path: '/lazy-loader',
+    name: 'lazy-loader',
+    component: () => import('../views/LazyLoaderDemo.vue'),
+    meta: {
+      title: 'LazyLoader 懒加载',
+      icon: 'i-p-left',
+      menu: true
+    }
   }
 ];
 

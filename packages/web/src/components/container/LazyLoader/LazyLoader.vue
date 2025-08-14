@@ -1,6 +1,6 @@
 <script lang="ts" setup>
-import { ref } from 'vue'
-import { useIntersectionObserver } from '@vueuse/core'
+import { ref, watch } from 'vue'
+import { useGlobalIntersectionObserver } from './useGlobalIntersectionObserver'
 
 const props = withDefaults(defineProps<{
   w?: string;
@@ -12,23 +12,38 @@ const props = withDefaults(defineProps<{
   distance: 0,
 });
 
+const emit = defineEmits<{
+  load: []
+}>();
+
 const load = ref<boolean>(false);
 const box = ref<HTMLElement>();
-const { stop } = useIntersectionObserver(box, ([{ isIntersecting }]) => {
-  if (isIntersecting) { // 当内容可见
-    load.value = true;
-    stop();
+
+const { start, stop } = useGlobalIntersectionObserver(
+  (isIntersecting) => {
+    if (isIntersecting) { // 当内容可见
+      load.value = true;
+      emit('load'); // 触发加载事件
+      stop(); // 停止观察
+    }
+  },
+  {
+    rootMargin: `${props.distance}px`
   }
-}, {
-  rootMargin: `${props.distance}px`,
-  threshold: 0,
-});
+);
+
+// 当 box 元素准备好时开始观察
+watch(box, (newBox) => {
+  if (newBox) {
+    start(newBox);
+  }
+}, { immediate: true });
 </script>
 
 <template>
   <slot v-if="load" name="default"></slot>
   <div v-else ref="box"
-        :style="{ height: props.h, width: props.w }">
+        :style="{ height: h, width: w }">
   </div>
 </template>
 
