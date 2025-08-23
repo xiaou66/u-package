@@ -36,6 +36,9 @@ const value2 = ref('1')
                    background="transparent">
         <t-input class="u-t-input"></t-input>
       </SettingItem>
+      <SettingItem title="我是设置" desc="我是设置描述" size="small">
+        <t-input class="u-t-input"></t-input>
+      </SettingItem>
     </SettingGroup>
     <t-radio-group class="u-web-radio-group"
                    v-model="value2"

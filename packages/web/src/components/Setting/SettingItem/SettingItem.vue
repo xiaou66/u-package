@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, useAttrs } from 'vue'
+import { computed, useAttrs, ref } from 'vue'
 import { getClassPrefix } from "@utils";
 
 const props = withDefaults(defineProps<{
@@ -30,14 +30,28 @@ const settingItemClassList = computed(() => {
     classList.push(getClassPrefix('setting-item', props.size));
   }
   return classList;
-})
+});
+const styles = ref<Record<string, any>>({
+  background: props.background
+});
+function handleMouseEnter() {
+  styles.value = {
+  }
+}
+function handleMouseLeave() {
+  styles.value = {
+    background: props.background
+  };
+}
 </script>
 <template>
   <div :class="[ ...settingItemClassList ]"
-       :style="{ background: background }"
+       :style="{ ...styles }"
        v-on="{
           ...(hasClick && { click: $attrs.onClick || $attrs.onClickCapture })
-        }">
+        }"
+       @mouseenter="handleMouseEnter"
+       @mouseleave="handleMouseLeave">
     <div class="flex justify-between items-center">
       <div>
         <div class="u-fx u-gap5 u-fac" :class="getClassPrefix('setting-item-title')">
