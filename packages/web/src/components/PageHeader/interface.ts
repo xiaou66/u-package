@@ -1,6 +1,6 @@
 import type { JSX } from "vue/jsx-runtime";
 
-export type PageHeaderSize =  'small' | 'default' | 'large';
+export type PageHeaderSize =  'mini' | 'small' | 'default' | 'large';
 
 export interface PageHeaderProps {
   title?: string;
