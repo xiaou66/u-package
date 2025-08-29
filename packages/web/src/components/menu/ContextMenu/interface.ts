@@ -35,9 +35,9 @@ export interface ContextMenuEmits {
  */
 export interface ContextMenuItemProps {
   /** 菜单项显示文案 */
-  label: string;
+  label?: string;
   /** 菜单项值，将在 `select` 事件中原样透传 */
-  value: string | number;
+  value?: string | number;
   /** 是否禁用该项，禁用后不响应点击，默认 `false` */
   disabled?: boolean;
   /** 是否展示危险态样式（如红色），默认 `false` */
