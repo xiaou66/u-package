@@ -29,6 +29,18 @@
   border-radius: var(--u-radius-default);
   box-shadow: var(--u-shadow-lg);
   user-select: none;
+
+  // 小尺寸菜单
+  &-small {
+    min-width: 81px;
+    padding: 3px 0;
+  }
+
+  // 迷你尺寸菜单
+  &-mini {
+    min-width: 79px;
+    padding: 1px 0;
+  }
 }
 
 // 菜单出现过滤动画
@@ -67,6 +79,22 @@
   position: relative;
   white-space: nowrap;
 
+  // 小尺寸菜单项
+  .@{contextMenuPrefix}-menu-small & {
+    padding: 5px 9px;
+    margin: 0 3px;
+    font-size: 12px;
+    line-height: 19px;
+  }
+
+  // 迷你尺寸菜单项
+  .@{contextMenuPrefix}-menu-mini & {
+    padding: 3px 7px;
+    margin: 0 2px;
+    font-size: 12px;
+    line-height: 17px;
+  }
+
   &:hover {
     background-color: var(--u-bg-color-3-hover);
   }
@@ -93,6 +121,18 @@
   &-icon {
     margin-right: 8px;
     font-size: 14px;
+
+    // 小尺寸图标
+    .@{contextMenuPrefix}-menu-small & {
+      margin-right: 7px;
+      font-size: 13px;
+    }
+
+    // 迷你尺寸图标
+    .@{contextMenuPrefix}-menu-mini & {
+      margin-right: 5px;
+      font-size: 11px;
+    }
   }
 
   &-label {
@@ -108,6 +148,18 @@
     font-size: 10px;
     color: rgb(var(--gray-4));
     transition: color 90ms linear;
+
+    // 小尺寸子菜单箭头
+    .@{contextMenuPrefix}-menu-small & {
+      margin-left: 7px;
+      font-size: 9px;
+    }
+
+    // 迷你尺寸子菜单箭头
+    .@{contextMenuPrefix}-menu-mini & {
+      margin-left: 5px;
+      font-size: 7px;
+    }
   }
 
   &-active {
@@ -133,6 +185,20 @@
     line-height: 20px;
     color: var(--u-text-color-secondary);
     font-weight: 500;
+
+    // 小尺寸分组标题
+    .@{contextMenuPrefix}-menu-small & {
+      padding: 3px 5px 3px;
+      font-size: 10px;
+      line-height: 17px;
+    }
+
+    // 迷你尺寸分组标题
+    .@{contextMenuPrefix}-menu-mini & {
+      padding: 1px 3px 1px;
+      font-size: 10px;
+      line-height: 15px;
+    }
   }
 
   &:not(:first-child) {

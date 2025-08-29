@@ -1,4 +1,6 @@
 export type TriggerEvent =  'click' | 'context-menu';
+export type ContextMenuSize = 'default' | 'small' | 'mini';
+
 /**
  * `ContextMenu` 组件的 Props
  */
@@ -15,6 +17,12 @@ export interface ContextMenuProps {
    * - 可选 click: 点击 | context-menu: 右键菜单
    */
   trigger?: TriggerEvent | TriggerEvent[];
+  /**
+   * 菜单大小
+   * - 默认：default
+   * - 可选 default: 默认大小 | small: 小尺寸 | mini: 迷你尺寸
+   */
+  size?: ContextMenuSize;
 }
 
 /**
@@ -60,7 +68,7 @@ export interface ContextMenuItemEmits {
    * @param value 该菜单项的值
    * @param event 原生事件对象
    */
-  (e: 'click', value: string | number, event: Event): void;
+  (e: 'click', value: string | number | undefined, event: Event): void;
 }
 
 /**

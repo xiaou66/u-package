@@ -215,6 +215,130 @@ export default defineComponent({
       </ContextMenu>
     </div>
 
+    <div class="demo-section">
+      <h3>尺寸对比菜单</h3>
+      <div class="size-demo-container">
+        <div class="size-demo-item">
+          <h4>默认大小</h4>
+          <ContextMenu @select="handleMenuSelect">
+            <div class="demo-target demo-target-small">
+              右键查看默认大小菜单
+            </div>
+            <template #content>
+              <ContextMenuItem label="复制" value="copy-default" icon="📋" />
+              <ContextMenuItem label="粘贴" value="paste-default" icon="📄" />
+              <ContextMenuDivider />
+              <ContextMenuSubmenu label="更多操作" icon="⚙️">
+                <ContextMenuItem label="重命名" value="rename-default" icon="✏️" />
+                <ContextMenuItem label="移动" value="move-default" icon="📁" />
+              </ContextMenuSubmenu>
+              <ContextMenuDivider />
+              <ContextMenuItem label="删除" value="delete-default" icon="🗑️" danger />
+            </template>
+          </ContextMenu>
+        </div>
+
+        <div class="size-demo-item">
+          <h4>小尺寸</h4>
+          <ContextMenu @select="handleMenuSelect" size="small">
+            <div class="demo-target demo-target-small">
+              右键查看小尺寸菜单
+            </div>
+            <template #content>
+              <ContextMenuItem label="复制" value="copy-small" icon="📋" />
+              <ContextMenuItem label="粘贴" value="paste-small" icon="📄" />
+              <ContextMenuDivider />
+              <ContextMenuSubmenu label="更多操作" icon="⚙️">
+                <ContextMenuItem label="重命名" value="rename-small" icon="✏️" />
+                <ContextMenuItem label="移动" value="move-small" icon="📁" />
+              </ContextMenuSubmenu>
+              <ContextMenuDivider />
+              <ContextMenuItem label="删除" value="delete-small" icon="🗑️" danger />
+            </template>
+          </ContextMenu>
+        </div>
+
+        <div class="size-demo-item">
+          <h4>迷你尺寸</h4>
+          <ContextMenu @select="handleMenuSelect" size="mini">
+            <div class="demo-target demo-target-small">
+              右键查看迷你尺寸菜单
+            </div>
+            <template #content>
+              <ContextMenuItem label="复制" value="copy-mini" icon="📋" />
+              <ContextMenuItem label="粘贴" value="paste-mini" icon="📄" />
+              <ContextMenuDivider />
+              <ContextMenuSubmenu label="更多操作" icon="⚙️">
+                <ContextMenuItem label="重命名" value="rename-mini" icon="✏️" />
+                <ContextMenuItem label="移动" value="move-mini" icon="📁" />
+              </ContextMenuSubmenu>
+              <ContextMenuDivider />
+              <ContextMenuItem label="删除" value="delete-mini" icon="🗑️" danger />
+            </template>
+          </ContextMenu>
+        </div>
+      </div>
+
+      <div class="size-demo-container">
+        <div class="size-demo-item">
+          <h4>默认大小 - 分组菜单</h4>
+          <ContextMenu @select="handleMenuSelect">
+            <div class="demo-target demo-target-small">
+              右键查看默认分组菜单
+            </div>
+            <template #content>
+              <ContextMenuGroup title="编辑操作">
+                <ContextMenuItem label="撤销" value="undo-default" icon="↩️" />
+                <ContextMenuItem label="重做" value="redo-default" icon="↪️" />
+              </ContextMenuGroup>
+              <ContextMenuGroup title="文件操作">
+                <ContextMenuItem label="新建" value="new-default" icon="➕" />
+                <ContextMenuItem label="保存" value="save-default" icon="💾" />
+              </ContextMenuGroup>
+            </template>
+          </ContextMenu>
+        </div>
+
+        <div class="size-demo-item">
+          <h4>小尺寸 - 分组菜单</h4>
+          <ContextMenu @select="handleMenuSelect" size="small">
+            <div class="demo-target demo-target-small">
+              右键查看小尺寸分组菜单
+            </div>
+            <template #content>
+              <ContextMenuGroup title="编辑操作">
+                <ContextMenuItem label="撤销" value="undo-small" icon="↩️" />
+                <ContextMenuItem label="重做" value="redo-small" icon="↪️" />
+              </ContextMenuGroup>
+              <ContextMenuGroup title="文件操作">
+                <ContextMenuItem label="新建" value="new-small" icon="➕" />
+                <ContextMenuItem label="保存" value="save-small" icon="💾" />
+              </ContextMenuGroup>
+            </template>
+          </ContextMenu>
+        </div>
+
+        <div class="size-demo-item">
+          <h4>迷你尺寸 - 分组菜单</h4>
+          <ContextMenu @select="handleMenuSelect" size="mini">
+            <div class="demo-target demo-target-small">
+              右键查看迷你尺寸分组菜单
+            </div>
+            <template #content>
+              <ContextMenuGroup title="编辑操作">
+                <ContextMenuItem label="撤销" value="undo-mini" icon="↩️" />
+                <ContextMenuItem label="重做" value="redo-mini" icon="↪️" />
+              </ContextMenuGroup>
+              <ContextMenuGroup title="文件操作">
+                <ContextMenuItem label="新建" value="new-mini" icon="➕" />
+                <ContextMenuItem label="保存" value="save-mini" icon="💾" />
+              </ContextMenuGroup>
+            </template>
+          </ContextMenu>
+        </div>
+      </div>
+    </div>
+
     <div v-if="selectedValue" class="result">
       <h3>选择结果：</h3>
       <p>{{ selectedValue }}</p>
@@ -249,6 +373,31 @@ export default defineComponent({
 .demo-target:hover {
   border-color: #1890ff;
   background-color: #f6ffed;
+}
+
+.demo-target-small {
+  width: 180px;
+  height: 80px;
+  font-size: 14px;
+}
+
+.size-demo-container {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.size-demo-item {
+  flex: 1;
+  min-width: 200px;
+}
+
+.size-demo-item h4 {
+  margin: 0 0 10px 0;
+  color: #666;
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .result {

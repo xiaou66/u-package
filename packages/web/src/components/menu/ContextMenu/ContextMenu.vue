@@ -8,6 +8,7 @@ import type { JSX } from "vue/jsx-runtime";
 const props = withDefaults(defineProps<ContextMenuProps>(), {
   hideOnSelect: true,
   trigger: 'context-menu',
+  size: 'default',
 })
 
 const emit = defineEmits<ContextMenuEmits>()
@@ -164,7 +165,7 @@ onUnmounted(() => {
       <div
         v-if="visible"
         ref="menuRef"
-        :class="buildClassPrefix('menu')"
+        :class="[buildClassPrefix('menu'), buildClassPrefix(`menu-${props.size}`)]"
         :style="menuStyle"
         @contextmenu.prevent
       >
