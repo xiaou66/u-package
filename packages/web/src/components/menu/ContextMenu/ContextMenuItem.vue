@@ -6,7 +6,7 @@ import type { ContextMenuItemProps, ContextMenuItemEmits } from './interface'
 
 const props = withDefaults(defineProps<ContextMenuItemProps>(), {
   disabled: false,
-  danger: false,
+  theme: 'default',
 })
 
 const emit = defineEmits<ContextMenuItemEmits>()
@@ -50,19 +50,21 @@ const handleContextMenu = (event: Event) => {
       buildClassPrefix(),
       {
         [buildClassPrefix('disabled')]: disabled,
-        [buildClassPrefix('danger')]: danger,
+        [buildClassPrefix('danger')]: theme === 'danger',
       },
     ]"
     @click="handleClick"
     @contextmenu.prevent.stop="handleContextMenu"
   >
-    <slot name="icon">
+    <slot name="default">
+      <slot name="icon">
       <span v-if="icon" :class="[buildClassPrefix('icon'), icon]">
         {{ icon }}
       </span>
-    </slot>
-    <slot name="default">
-      <span :class="buildClassPrefix('label')">{{ label }}</span>
+      </slot>
+      <slot name="label">
+        <span :class="buildClassPrefix('label')">{{ label }}</span>
+      </slot>
     </slot>
   </div>
 </template>

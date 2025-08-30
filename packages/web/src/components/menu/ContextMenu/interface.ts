@@ -48,8 +48,11 @@ export interface ContextMenuItemProps {
   value?: string | number;
   /** 是否禁用该项，禁用后不响应点击，默认 `false` */
   disabled?: boolean;
-  /** 是否展示危险态样式（如红色），默认 `false` */
-  danger?: boolean;
+
+  /**
+   * 菜单项主题，可选 `default` | `danger`
+   */
+  theme?: 'default' | 'danger';
   /**
    * 图标类名或标识（与样式体系配合使用）。
    * 将作为类名挂载在图标容器上。
