@@ -8,6 +8,7 @@ const props = withDefaults(defineProps<ThumbProps>(), {
   direction: 'horizontal',
   alwaysShow: false,
   both: false,
+  size: 'default',
 });
 
 const emit = defineEmits<{
@@ -121,6 +122,7 @@ const setOffset = (_offset: number) => {
 const thumbCls = computed(() => [
   `${prefixCls}-thumb`,
   `${prefixCls}-thumb-direction-${props.direction}`,
+  `${prefixCls}-thumb-size-${props.size}`,
   {
     [`${prefixCls}-thumb-dragging`]: isDragging.value,
   },
@@ -136,6 +138,7 @@ defineExpose({
     :class="[
         `${prefixCls}-track`,
         `${prefixCls}-track-direction-${direction}`,
+        `${prefixCls}-track-size-${props.size}`,
       ]"
     @mousedown.self="handleTrackClick"
   >

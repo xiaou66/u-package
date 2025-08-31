@@ -129,4 +129,64 @@
       }
     }
   }
+
+  // Size variants
+  &-size-small {
+    .@{scroll-prefix-cls}-track {
+      &-direction-horizontal {
+        height: calc(var(--scrollbar-track-size) * 0.8);
+      }
+
+      &-direction-vertical {
+        width: calc(var(--scrollbar-track-size) * 0.8);
+      }
+    }
+
+    .@{scroll-prefix-cls}-thumb {
+      &-direction-horizontal {
+        .@{scroll-prefix-cls}-thumb-bar {
+          height: calc(var(--scrollbar-thumb-bar-size) * 0.8);
+          margin: calc((calc(var(--scrollbar-track-size) * 0.8) - calc(var(--scrollbar-thumb-bar-size) * 0.8)) / 2) 0;
+        }
+      }
+
+      &-direction-vertical {
+        .@{scroll-prefix-cls}-thumb-bar {
+          width: calc(var(--scrollbar-thumb-bar-size) * 0.8);
+          margin: 0 calc((calc(var(--scrollbar-track-size) * 0.8) - calc(var(--scrollbar-thumb-bar-size) * 0.8)) / 2);
+        }
+      }
+    }
+
+    &.@{scroll-prefix-cls}-type-track {
+      .@{scroll-prefix-cls}-track {
+        &-direction-horizontal {
+          height: calc(var(--scrollbar-track-size) * 0.8);
+        }
+
+        &-direction-vertical {
+          width: calc(var(--scrollbar-track-size) * 0.8);
+        }
+      }
+
+      &.@{scroll-prefix-cls}-both {
+        .@{scroll-prefix-cls}-track-direction-vertical::after {
+          width: calc(var(--scrollbar-track-size) * 0.8);
+          height: calc(var(--scrollbar-track-size) * 0.8);
+        }
+      }
+    }
+
+    &.@{scroll-prefix-cls}-type-track {
+      .@{scroll-prefix-cls}-container {
+        &:has(+ .@{scroll-prefix-cls}-track-direction-horizontal) {
+          padding-bottom: calc(var(--scrollbar-track-size) * 0.8);
+        }
+
+        &:has(+ .@{scroll-prefix-cls}-track-direction-vertical) {
+          padding-right: calc(var(--scrollbar-track-size) * 0.8);
+        }
+      }
+    }
+  }
 }

@@ -16,6 +16,7 @@ const THUMB_MIN_SIZE = 20;
 const TRACK_SIZE = 15;
 const props = withDefaults(defineProps<ScrollbarComponentProps>(), {
   type: 'embed',
+  size: 'default',
   hide: false,
   disableHorizontal: false,
   disableVertical: false,
@@ -24,6 +25,10 @@ const props = withDefaults(defineProps<ScrollbarComponentProps>(), {
 const emit = defineEmits<ScrollbarComponentEmits>();
 
 const prefixCls = getClassPrefix('scrollbar');
+
+const trackSize = computed(() => {
+  return props.size === 'small' ? TRACK_SIZE * 0.8 : TRACK_SIZE;
+});
 
 const containerRef = ref<HTMLElement>();
 const horizontalData = ref<ThumbData>();
@@ -60,11 +65,11 @@ const getContainerSize = () => {
       hasHorizontalScrollbar.value && hasVerticalScrollbar.value;
     const horizontalTrackWidth =
       props.type === 'embed' && isBoth.value
-        ? offsetWidth - TRACK_SIZE
+        ? offsetWidth - trackSize.value
         : offsetWidth;
     const verticalTrackHeight =
       props.type === 'embed' && isBoth.value
-        ? offsetHeight - TRACK_SIZE
+        ? offsetHeight - trackSize.value
         : offsetHeight;
 
     const horizontalThumbWidth = Math.round(
@@ -177,10 +182,10 @@ const style = computed(() => {
   const style: CSSProperties = {};
   if (props.type === 'track') {
     if (hasHorizontalScrollbar.value) {
-      style.paddingBottom = `${TRACK_SIZE}px`;
+      style.paddingBottom = `${trackSize.value}px`;
     }
     if (hasVerticalScrollbar.value) {
-      style.paddingRight = `${TRACK_SIZE}px`;
+      style.paddingRight = `${trackSize.value}px`;
     }
   }
   return [style, props.outerStyle];
@@ -189,6 +194,7 @@ const style = computed(() => {
 const cls = computed(() => [
   `${prefixCls}`,
   `${prefixCls}-type-${props.type}`,
+  `${prefixCls}-size-${props.size}`,
   {
     [`${prefixCls}-both`]: isBoth.value,
   },
@@ -257,6 +263,7 @@ defineExpose<ScrollbarInstance>({
       :data="horizontalData"
       direction="horizontal"
       :both="isBoth"
+      :size="props.size"
       @scroll="handleHorizontalScroll"
     />
     <thumb
@@ -265,6 +272,7 @@ defineExpose<ScrollbarInstance>({
       :data="verticalData"
       direction="vertical"
       :both="isBoth"
+      :size="props.size"
       @scroll="handleVerticalScroll"
     />
   </div>

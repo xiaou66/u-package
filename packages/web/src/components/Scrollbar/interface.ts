@@ -20,6 +20,11 @@ export interface ScrollbarProps {
    */
   type?: 'track' | 'embed';
   /**
+   * @zh 尺寸
+   * @en Size
+   */
+  size?: 'default' | 'small';
+  /**
    * @zh 外层的类名
    * @en Outer class
    */
@@ -59,6 +64,7 @@ export interface ThumbProps {
   direction?: 'horizontal' | 'vertical';
   alwaysShow?: boolean;
   both?: boolean;
+  size?: 'default' | 'small';
 }
 
 export interface ThumbEmits {
@@ -71,6 +77,11 @@ export interface ScrollbarComponentProps {
    * @en Type
    */
   type?: 'track' | 'embed';
+  /**
+   * @zh 尺寸
+   * @en Size
+   */
+  size?: 'default' | 'small';
   /**
    * @zh 外层的类名
    * @en Outer class

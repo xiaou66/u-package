@@ -3,6 +3,7 @@ import { ref } from 'vue';
 import { Scrollbar } from '@xiaou66/u-web-ui';
 
 const scrollbarRef = ref();
+const currentSize = ref<'default' | 'small'>('default');
 
 function handleScroll(ev: Event) {
   console.log('Scrollbar scrolled:', ev);
@@ -22,6 +23,10 @@ function scrollToLeft() {
 
 function scrollToRight() {
   scrollbarRef.value?.scrollLeft(500);
+}
+
+function toggleSize() {
+  currentSize.value = currentSize.value === 'default' ? 'small' : 'default';
 }
 </script>
 
@@ -92,6 +97,110 @@ function scrollToRight() {
             </div>
           </div>
         </Scrollbar>
+      </div>
+    </div>
+
+    <div class="demo-section">
+      <h2>滚动条尺寸</h2>
+      <p>支持 default 和 small 两种尺寸，small 尺寸整体缩小 20%</p>
+
+      <div class="size-controls">
+        <button
+          @click="toggleSize"
+          :class="{ active: currentSize === 'default' }"
+        >
+          Default 尺寸
+        </button>
+        <button
+          @click="toggleSize"
+          :class="{ active: currentSize === 'small' }"
+        >
+          Small 尺寸
+        </button>
+        <span class="current-size">当前尺寸: {{ currentSize }}</span>
+      </div>
+
+      <div class="size-demo">
+        <div class="size-demo-item">
+          <h3>嵌入式 ({{ currentSize }})</h3>
+          <div class="scrollbar-container">
+            <Scrollbar
+              :size="currentSize"
+              type="embed"
+              style="height: 200px;"
+              @scroll="handleScroll"
+            >
+              <div class="content">
+                <div v-for="i in 15" :key="i" class="content-item">
+                  <h4>{{ currentSize }} 尺寸内容项 {{ i }}</h4>
+                  <p>这是 {{ currentSize }} 尺寸的嵌入式滚动条演示。可以看到滚动条的大小变化。</p>
+                </div>
+              </div>
+            </Scrollbar>
+          </div>
+        </div>
+
+        <div class="size-demo-item">
+          <h3>轨道式 ({{ currentSize }})</h3>
+          <div class="scrollbar-container">
+            <Scrollbar
+              :size="currentSize"
+              type="track"
+              style="height: 200px;"
+              @scroll="handleScroll"
+            >
+              <div class="content">
+                <div v-for="i in 15" :key="i" class="content-item">
+                  <h4>{{ currentSize }} 尺寸内容项 {{ i }}</h4>
+                  <p>这是 {{ currentSize }} 尺寸的轨道式滚动条演示。可以看到滚动条轨道的大小变化。</p>
+                </div>
+              </div>
+            </Scrollbar>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-section">
+      <h2>尺寸对比</h2>
+      <p>同时展示两种尺寸的滚动条，便于对比</p>
+
+      <div class="comparison-demo">
+        <div class="comparison-item">
+          <h3>Default 尺寸</h3>
+          <div class="scrollbar-container">
+            <Scrollbar
+              size="default"
+              type="track"
+              style="height: 180px;"
+            >
+              <div class="content">
+                <div v-for="i in 12" :key="i" class="content-item">
+                  <h4>Default 内容项 {{ i }}</h4>
+                  <p>这是默认尺寸的滚动条，轨道宽度为 15px。</p>
+                </div>
+              </div>
+            </Scrollbar>
+          </div>
+        </div>
+
+        <div class="comparison-item">
+          <h3>Small 尺寸</h3>
+          <div class="scrollbar-container">
+            <Scrollbar
+              size="small"
+              type="track"
+              style="height: 180px;"
+            >
+              <div class="content">
+                <div v-for="i in 12" :key="i" class="content-item">
+                  <h4>Small 内容项 {{ i }}</h4>
+                  <p>这是小尺寸的滚动条，轨道宽度为 12px (80% 缩放)。</p>
+                </div>
+              </div>
+            </Scrollbar>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -171,6 +280,80 @@ function scrollToRight() {
     &:active {
       background: var(--u-bg-color-3-active);
     }
+  }
+}
+
+.size-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 16px;
+  background: var(--u-bg-color-2);
+  border-radius: var(--u-radius-default);
+
+  button {
+    padding: 8px 16px;
+    background: var(--u-bg-color-3);
+    border: 1px solid var(--u-color-neutral-3);
+    border-radius: var(--u-radius-small);
+    color: var(--u-text-color-primary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: var(--u-bg-color-3-hover);
+      color: var(--u-text-color-hover);
+    }
+
+    &.active {
+      background: var(--u-color-primary);
+      color: white;
+      border-color: var(--u-color-primary);
+    }
+  }
+
+  .current-size {
+    color: var(--u-text-color-secondary);
+    font-size: 14px;
+    margin-left: auto;
+  }
+}
+
+.size-demo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.size-demo-item {
+  h3 {
+    margin: 0 0 12px 0;
+    color: var(--u-text-color-primary);
+    font-size: 16px;
+  }
+}
+
+.comparison-demo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.comparison-item {
+  h3 {
+    margin: 0 0 12px 0;
+    color: var(--u-text-color-primary);
+    font-size: 16px;
+    text-align: center;
   }
 }
 </style>
