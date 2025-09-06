@@ -185,17 +185,49 @@ const handleBlur = (event: FocusEvent) => {
   emit('blur', event)
 }
 
+// 格式化时间输入（自动添加冒号）
+const formatTimeInput = (value: string): string => {
+  // 移除所有非数字字符
+  const numbers = value.replace(/\D/g, '')
+
+  if (numbers.length === 0) return ''
+  if (numbers.length <= 2) return numbers
+  if (numbers.length <= 4) {
+    // 自动添加冒号：12 -> 12:, 1234 -> 12:34
+    return numbers.slice(0, 2) + ':' + numbers.slice(2)
+  }
+
+  // 限制最多4位数字
+  return numbers.slice(0, 2) + ':' + numbers.slice(2, 4)
+}
+
 const handleInput = (event: Event) => {
   if (!props.editable) return
 
   const target = event.target as HTMLInputElement
-  console.log('handleInput called with value:', target.value)
-  // 直接更新 inputValue，这样筛选逻辑可以立即响应
-  inputValue.value = target.value
-  // 同时触发 modelValue 更新
-  emit('update:modelValue', target.value)
+  const rawValue = target.value
 
-  // 强制触发筛选逻辑的重新计算
+  // 格式化输入值
+  const formattedValue = formatTimeInput(rawValue)
+
+  console.log('handleInput called with raw value:', rawValue, 'formatted:', formattedValue)
+
+  // 更新内部状态
+  inputValue.value = formattedValue
+  // 触发 modelValue 更新
+  emit('update:modelValue', formattedValue)
+
+  // 如果格式化后的值与原值不同，需要在下一个 tick 更新输入框
+  if (formattedValue !== rawValue) {
+    nextTick(() => {
+      if (target.value !== formattedValue) {
+        target.value = formattedValue
+        // 设置光标位置到末尾
+        target.setSelectionRange(formattedValue.length, formattedValue.length)
+      }
+    })
+  }
+
   console.log('Current inputValue after update:', inputValue.value)
 }
 
