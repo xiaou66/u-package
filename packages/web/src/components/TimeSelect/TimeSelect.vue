@@ -365,6 +365,20 @@ const blur = () => {
   selectedPart.value = null
 }
 
+let focusinTime = 0;
+const handleFocusin = () => {
+  focusinTime = Date.now();
+  dropdownVisible.value = true;
+}
+const handleFocusout = () => {
+  const now = Date.now();
+  focusinTime = now;
+  setTimeout(() => {
+    if (now === focusinTime) {
+      dropdownVisible.value = false
+    }
+  }, 100);
+}
 defineExpose<TimeSelectExpose>({
   focus,
   blur,
@@ -375,8 +389,8 @@ defineExpose<TimeSelectExpose>({
   <div class="time-select"
        :class="{ 'time-select--disabled': props.disabled }">
     <div class="time-select__input-wrapper"
-         @focusin="dropdownVisible = true"
-         @focusout="dropdownVisible = false">
+         @focusin="handleFocusin"
+         @focusout="handleFocusout">
       <!-- 前缀图标 -->
       <div v-if="props.prefixIcon"
            class="time-select__prefix">
