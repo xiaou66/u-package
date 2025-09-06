@@ -11,7 +11,7 @@ import Components from 'unplugin-vue-components/vite'
 // https://vite.dev/config/
 export default defineConfig({
   server: {
-    port: 7000,
+    port: 7001,
   },
   plugins: [
     vue(),

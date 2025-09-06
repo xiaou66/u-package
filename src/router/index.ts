@@ -105,6 +105,16 @@ export const routes: MenuRouterItem[] = [
       icon: 'i-p-left',
       menu: true
     }
+  },
+  {
+    path: '/time-select',
+    name: 'time-select',
+    component: () => import('../views/TimeSelectDemo.vue'),
+    meta: {
+      title: 'TimeSelect 时间选择器',
+      icon: 'i-p-left',
+      menu: true
+    }
   }
 ];
 

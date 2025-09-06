@@ -7,3 +7,4 @@ export * from './Setting'
 export * from './switch'
 export * from './Scrollbar';
 export * from './container';
+export * from './TimeSelect';
