@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, watch, nextTick } from 'vue'
+import { ref, computed, nextTick } from 'vue'
 import type { TimeSelectProps, TimeSelectEmits, TimeSelectExpose } from './interface'
 
 // 定义组件选项
@@ -31,31 +31,40 @@ const emit = defineEmits<TimeSelectEmits>()
 // 响应式数据
 const inputRef = ref<HTMLInputElement>()
 const dropdownVisible = ref(false)
-const inputValue = ref('')
 const focused = ref(false)
 const justSelected = ref(false) // 标记是否刚刚选择了选项
 
-// 计算属性
-const displayValue = computed({
-  get() {
-    return props.modelValue ?? inputValue.value
-  },
-  set(value: string) {
-    inputValue.value = value
-    emit('update:modelValue', value)
-  }
+// 时间部分选择状态
+const selectedPart = ref<'hour' | 'minute' | null>(null)
+const hourRef = ref<HTMLDivElement>()
+const minuteRef = ref<HTMLDivElement>()
+
+// 计算小时和分钟的显示值
+const hourDisplay = computed(() => {
+  if (!modelValue.value) return '--'
+  const [hour] = modelValue.value.split(':')
+  return hour || '--'
 })
 
+const minuteDisplay = computed(() => {
+  if (!modelValue.value) return '--'
+  const [, minute] = modelValue.value.split(':')
+  return minute || '--'
+})
+
+
+const modelValue = defineModel<string>('modelValue', {})
+
 const showClearButton = computed(() => {
-  return props.clearable && !props.disabled && displayValue.value && (focused.value || dropdownVisible.value)
+  return props.clearable && !props.disabled && modelValue.value && (focused.value || dropdownVisible.value)
 })
 
 // 生成时间选项列表
 const timeOptions = computed(() => {
   const options: string[] = []
-  const startTime = parseTime(props.start)
-  const endTime = parseTime(props.end)
-  const stepMinutes = parseTime(props.step)
+  const startTime = parseTimeNumberObj(props.start)
+  const endTime = parseTimeNumberObj(props.end)
+  const stepMinutes = parseTimeNumberObj(props.step)
 
   if (!startTime || !endTime || !stepMinutes) return options
 
@@ -90,39 +99,29 @@ const timeOptions = computed(() => {
   return options
 })
 
-// 筛选后的时间选项（根据输入值筛选）
-const filteredTimeOptions = computed(() => {
-  // 使用 displayValue 来获取当前的输入值
-  const currentInput = displayValue.value || ''
-  console.log('filteredTimeOptions computed, currentInput:', currentInput)
-
-  // 如果没有输入值，返回所有选项
-  if (!currentInput.trim()) {
-    console.log('No input, returning all options:', timeOptions.value.length)
-    return timeOptions.value
-  }
-
-  // 根据输入值筛选选项
-  const filtered = timeOptions.value.filter(option =>
-    option.toLowerCase().includes(currentInput.toLowerCase())
-  )
-  console.log('Filtered options:', filtered)
-  return filtered
-})
-
 // 解析时间字符串为对象
-function parseTime(timeStr: string) {
+function parseTimeNumberObj(timeStr: string) {
   const match = timeStr.match(/^(\d{1,2}):(\d{2})$/)
   if (!match) return null
-
   return {
     hours: parseInt(match[1], 10),
     minutes: parseInt(match[2], 10)
   }
 }
+function parseTimeStrObj(timeStr: string = '') {
+  const match = timeStr.match(/^(\d{1,2}):(\d{1,2})$/)
+  if (!match) return null
+  return {
+    hours: match[1],
+    minutes: match[2],
+  }
+}
 
 // 格式化时间对象为字符串
-function formatTime(time: { hours: number; minutes: number }) {
+function formatTime(time: { hours: number | string; minutes: number | string } | null) {
+  if (!time) {
+    return ''
+  }
   const hours = time.hours.toString().padStart(2, '0')
   const minutes = time.minutes.toString().padStart(2, '0')
   return `${hours}:${minutes}`
@@ -132,20 +131,20 @@ function formatTime(time: { hours: number; minutes: number }) {
 function isTimeInRange(timeStr: string) {
   if (!props.minTime && !props.maxTime) return true
 
-  const time = parseTime(timeStr)
+  const time = parseTimeNumberObj(timeStr)
   if (!time) return false
 
   const timeMinutes = time.hours * 60 + time.minutes
 
   if (props.minTime) {
-    const minTime = parseTime(props.minTime)
+    const minTime = parseTimeNumberObj(props.minTime)
     if (minTime && timeMinutes < minTime.hours * 60 + minTime.minutes) {
       return false
     }
   }
 
   if (props.maxTime) {
-    const maxTime = parseTime(props.maxTime)
+    const maxTime = parseTimeNumberObj(props.maxTime)
     if (maxTime && timeMinutes > maxTime.hours * 60 + maxTime.minutes) {
       return false
     }
@@ -154,85 +153,171 @@ function isTimeInRange(timeStr: string) {
   return true
 }
 
-// 事件处理
-const handleFocus = (event: FocusEvent) => {
+
+// 选择小时部分
+const selectHourPart = () => {
+  selectedPart.value = 'hour'
+  nextTick(() => {
+    hourRef.value?.focus()
+  })
+}
+
+// 选择分钟部分
+const selectMinutePart = () => {
+  selectedPart.value = 'minute'
+  nextTick(() => {
+    minuteRef.value?.focus()
+  })
+}
+
+// 处理容器点击
+const handleContainerClick = () => {
   if (props.disabled) return
 
+  // 显示下拉框
+  dropdownVisible.value = true
   focused.value = true
 
-  // 如果刚刚选择了选项，不要立即显示下拉框
-  if (!justSelected.value) {
-    dropdownVisible.value = true
+  // 如果没有选中任何部分，默认选择小时
+  if (!selectedPart.value) {
+    selectHourPart()
+  }
+}
+
+// 处理小时输入
+const handleHourInput = (event: Event) => {
+  const target = event.target as HTMLDivElement
+  let value = target.textContent || ''
+
+  // 只允许数字
+  value = value.replace(/\D/g, '')
+  // 限制最大值为23
+  const numValue = parseInt(value)
+  if (numValue > 23) {
+    value = '23'
+  }
+
+  // 更新显示
+  target.textContent = value.padStart(2, '0')
+
+  // 更新模型值
+  updateTimeValue('hour', value)
+}
+
+// 处理分钟输入
+const handleMinuteInput = (event: Event) => {
+  const target = event.target as HTMLDivElement
+  let value = target.textContent || ''
+
+  // 只允许数字
+  value = value.replace(/\D/g, '')
+
+  // 限制最大值为59
+  const numValue = parseInt(value)
+  if (numValue > 59) {
+    value = '59'
+  }
+
+  // 更新显示
+  target.textContent = value.padStart(2, '0')
+
+  // 更新模型值
+  updateTimeValue('minute', value)
+}
+
+// 更新时间值
+const updateTimeValue = (part: 'hour' | 'minute', value: string) => {
+  const currentValue = modelValue.value || '00:00'
+  const [currentHour, currentMinute] = currentValue.split(':')
+
+  let newValue: string
+  if (part === 'hour') {
+    newValue = `${value}:${currentMinute || '00'}`
   } else {
-    // 重置标志
-    justSelected.value = false
+    newValue = `${currentHour || '00'}:${value}`
   }
-
-  emit('focus', event)
+  modelValue.value = newValue;
+  emit('change', newValue)
 }
 
-const handleBlur = (event: FocusEvent) => {
+// 小时焦点事件
+const handleHourFocus = () => {
+  selectedPart.value = 'hour'
+  focused.value = true
+  // 保持下拉框显示状态，不自动隐藏
+}
+
+const handleHourBlur = () => {
+  // 延迟处理失焦，允许其他部分获得焦点或下拉框点击
+  selectedPart.value = null;
   focused.value = false
+  autoFillTime();
+}
 
-  // 延迟隐藏下拉框，以便处理选项点击
-  setTimeout(() => {
-    // 只有在没有重新获得焦点的情况下才隐藏下拉框
-    if (!focused.value) {
-      dropdownVisible.value = false
+const autoFillTime = () => {
+  console.log('autoFillTime', modelValue.value)
+  modelValue.value = formatTime(parseTimeStrObj(modelValue.value || ''))
+  console.log('autoFillTime',formatTime(parseTimeStrObj(modelValue.value || '')), parseTimeStrObj(modelValue.value || ''))
+}
+
+// 分钟焦点事件
+const handleMinuteFocus = () => {
+  selectedPart.value = 'minute'
+  focused.value = true
+  // 保持下拉框显示状态，不自动隐藏
+}
+
+const handleMinuteBlur = () => {
+  // 延迟处理失焦，允许其他部分获得焦点或下拉框点击
+  selectedPart.value = null
+  focused.value = false;
+  autoFillTime();
+}
+
+// 小时键盘事件
+const handleHourKeyDown = (event: KeyboardEvent) => {
+  if (event.key === 'Tab') {
+    event.preventDefault()
+    selectMinutePart();
+  } else if (event.key === 'ArrowRight') {
+    event.preventDefault()
+    selectMinutePart()
+  } else if (event.key === 'Enter') {
+    event.preventDefault()
+    dropdownVisible.value = !dropdownVisible.value
+  } else if (event.key >= '0' && event.key <= '9') {
+    // 判断按下的是否是数字
+    const timeStrObj = parseTimeStrObj(modelValue.value);
+    console.log('timeStrObj?.hours.length', timeStrObj?.hours.length)
+    if (timeStrObj?.hours.length === 2) {
+      modelValue.value = `'':${timeStrObj.minutes}`
     }
-  }, 150)
-
-  emit('blur', event)
-}
-
-// 格式化时间输入（自动添加冒号）
-const formatTimeInput = (value: string): string => {
-  // 移除所有非数字字符
-  const numbers = value.replace(/\D/g, '')
-
-  if (numbers.length === 0) return ''
-  if (numbers.length <= 2) return numbers
-  if (numbers.length <= 4) {
-    // 自动添加冒号：12 -> 12:, 1234 -> 12:34
-    return numbers.slice(0, 2) + ':' + numbers.slice(2)
   }
-
-  // 限制最多4位数字
-  return numbers.slice(0, 2) + ':' + numbers.slice(2, 4)
 }
 
-const handleInput = (event: Event) => {
-  if (!props.editable) return
-
-  const target = event.target as HTMLInputElement
-  const rawValue = target.value
-
-  // 格式化输入值
-  const formattedValue = formatTimeInput(rawValue)
-
-  console.log('handleInput called with raw value:', rawValue, 'formatted:', formattedValue)
-
-  // 更新内部状态
-  inputValue.value = formattedValue
-  // 触发 modelValue 更新
-  emit('update:modelValue', formattedValue)
-
-  // 如果格式化后的值与原值不同，需要在下一个 tick 更新输入框
-  if (formattedValue !== rawValue) {
-    nextTick(() => {
-      if (target.value !== formattedValue) {
-        target.value = formattedValue
-        // 设置光标位置到末尾
-        target.setSelectionRange(formattedValue.length, formattedValue.length)
-      }
-    })
+// 分钟键盘事件
+const handleMinuteKeyDown = (event: KeyboardEvent) => {
+  if (event.key === 'Tab') {
+    event.preventDefault()
+    selectHourPart();
+  } else if (event.key === 'ArrowLeft') {
+    event.preventDefault()
+    selectHourPart()
+  } else if (event.key === 'Enter') {
+    event.preventDefault()
+    dropdownVisible.value = !dropdownVisible.value
+  } else if (event.key >= '0' && event.key <= '9') {
+    // 判断按下的是否是数字
+    const timeStrObj = parseTimeStrObj(modelValue.value);
+    if (timeStrObj?.minutes.length === 2) {
+      modelValue.value = `${timeStrObj.hours}:''`
+    }
   }
-
-  console.log('Current inputValue after update:', inputValue.value)
 }
+
 
 const handleClear = () => {
-  displayValue.value = ''
+  modelValue.value = '00:00'
   emit('change', '')
   emit('clear')
 
@@ -251,33 +336,33 @@ const handleClear = () => {
   })
 }
 
+
 const handleOptionClick = (option: string) => {
-  displayValue.value = option
+  modelValue.value = option
   emit('change', option)
   dropdownVisible.value = false
 
   // 设置标志，表示刚刚选择了选项
   justSelected.value = true
 
+  // 重置选择状态
+  selectedPart.value = null
+
   nextTick(() => {
     inputRef.value?.focus()
   })
 }
 
-// 监听 modelValue 变化
-watch(() => props.modelValue, (newValue) => {
-  if (newValue !== inputValue.value) {
-    inputValue.value = newValue || ''
-  }
-}, { immediate: true })
-
 // 暴露的方法
 const focus = () => {
-  inputRef.value?.focus()
+  // 默认聚焦到小时部分
+  selectHourPart()
 }
 
 const blur = () => {
-  inputRef.value?.blur()
+  hourRef.value?.blur()
+  minuteRef.value?.blur()
+  selectedPart.value = null
 }
 
 defineExpose<TimeSelectExpose>({
@@ -287,35 +372,54 @@ defineExpose<TimeSelectExpose>({
 </script>
 
 <template>
-  <div class="time-select" :class="{ 'time-select--disabled': disabled }">
-    <div class="time-select__input-wrapper">
+  <div class="time-select"
+       :class="{ 'time-select--disabled': props.disabled }">
+    <div class="time-select__input-wrapper"
+         @focusin="dropdownVisible = true"
+         @focusout="dropdownVisible = false">
       <!-- 前缀图标 -->
-      <div v-if="prefixIcon" class="time-select__prefix">
+      <div v-if="props.prefixIcon"
+           class="time-select__prefix">
         <svg class="time-select__icon" viewBox="0 0 24 24" fill="currentColor">
           <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/>
         </svg>
       </div>
 
-      <!-- 输入框 -->
-      <input
-        ref="inputRef"
-        v-model="displayValue"
-        type="text"
-        class="time-select__input"
+      <!-- 可编辑时间显示 -->
+      <div
+        class="time-select__input time-select__editable-container"
         :class="{
-          'time-select__input--small': size === 'small',
-          'time-select__input--large': size === 'large',
-          'time-select__input--disabled': disabled,
-          'time-select__input--readonly': !editable,
+          'time-select__input--small': props.size === 'small',
+          'time-select__input--large': props.size === 'large',
+          'time-select__input--disabled': props.disabled,
+          'time-select__input--readonly': !props.editable,
         }"
-        :placeholder="placeholder"
-        :disabled="disabled"
-        :readonly="!editable"
-        :name="name"
-        @focus="handleFocus"
-        @blur="handleBlur"
-        @input="handleInput"
-      />
+        @click="handleContainerClick"
+      >
+        <div
+          ref="hourRef"
+          class="time-select__time-part time-select__hour"
+          :class="{ 'time-select__time-part--selected': selectedPart === 'hour' }"
+          :contenteditable="props.editable && !props.disabled"
+          @input="handleHourInput"
+          @focus="handleHourFocus"
+          @blur="handleHourBlur"
+          @keydown="handleHourKeyDown"
+          @click.stop="selectHourPart"
+        >{{ hourDisplay }}</div>
+        <span class="time-select__separator">:</span>
+        <div
+          ref="minuteRef"
+          class="time-select__time-part time-select__minute"
+          :class="{ 'time-select__time-part--selected': selectedPart === 'minute' }"
+          :contenteditable="props.editable && !props.disabled"
+          @input="handleMinuteInput"
+          @focus="handleMinuteFocus"
+          @blur="handleMinuteBlur"
+          @keydown="handleMinuteKeyDown"
+          @click.stop="selectMinutePart"
+        >{{ minuteDisplay }}</div>
+      </div>
 
       <!-- 清除按钮 -->
       <div
@@ -333,19 +437,19 @@ defineExpose<TimeSelectExpose>({
     <!-- 下拉选项 -->
     <transition name="time-select-dropdown">
       <div
-        v-if="dropdownVisible && !disabled"
+        v-if="dropdownVisible && !props.disabled"
         class="time-select__dropdown"
         :class="{
-          'time-select__dropdown--dark': effect === 'dark',
+          'time-select__dropdown--dark': props.effect === 'dark',
         }"
       >
         <div class="time-select__options">
           <div
-            v-for="option in filteredTimeOptions"
+            v-for="option in timeOptions"
             :key="option"
             class="time-select__option"
             :class="{
-              'time-select__option--selected': option === displayValue,
+              'time-select__option--selected': option === modelValue,
             }"
             @click="handleOptionClick(option)"
           >

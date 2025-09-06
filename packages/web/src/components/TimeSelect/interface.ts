@@ -1,6 +1,4 @@
 export interface TimeSelectProps {
-  /** 选中项绑定值 */
-  modelValue?: string
   /** 禁用状态 */
   disabled?: boolean
   /** 文本框可输入 */
@@ -40,6 +38,8 @@ export interface TimeSelectProps {
 }
 
 export interface TimeSelectEmits {
+  /** v-model 更新事件 */
+  'update:modelValue': [value: string]
   /** 用户确认选定的值时触发 */
   change: [value: string]
   /** 在组件 Input 失去焦点时触发 */
@@ -48,8 +48,6 @@ export interface TimeSelectEmits {
   focus: [event: FocusEvent]
   /** 可清空的单选模式下用户点击清空按钮时触发 */
   clear: []
-  /** 更新 modelValue */
-  'update:modelValue': [value: string]
 }
 
 export interface TimeSelectExpose {

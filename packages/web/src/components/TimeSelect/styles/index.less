@@ -37,7 +37,7 @@
 
   &__input {
     flex: 1;
-    padding: 8px 12px;
+    padding: 6px 9px;
     border: none;
     outline: none;
     background: transparent;
@@ -49,12 +49,12 @@
     }
 
     &--small {
-      padding: 6px 10px;
-      font-size: 12px;
+      padding: 4px 8px;
+      font-size: 13px;
     }
 
     &--large {
-      padding: 10px 14px;
+      padding: 8px 10px;
       font-size: 16px;
     }
 
@@ -66,6 +66,52 @@
     &--readonly {
       cursor: pointer;
     }
+  }
+
+  &__editable-container {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    cursor: text;
+    caret-color: transparent;
+  }
+
+  &__time-part {
+    min-width: 20px;
+    padding: 1px 2px;
+    border-radius: 2px;
+    text-align: center;
+    outline: none;
+    cursor: text;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+    background: transparent;
+    border: 1px solid transparent;
+
+    &:focus {
+      //background-color: #f0f9ff;
+      border-color: #409eff;
+      color: #ffffff;
+    }
+
+    &--selected {
+      background-color: #409eff;
+    }
+
+    &[contenteditable="false"] {
+      cursor: not-allowed;
+      background-color: #f5f7fa;
+      color: #c0c4cc;
+    }
+  }
+
+  &__separator {
+    margin: 0 2px;
+    color: #909399;
+    user-select: none;
+    font-weight: normal;
   }
 
   &__clear {
