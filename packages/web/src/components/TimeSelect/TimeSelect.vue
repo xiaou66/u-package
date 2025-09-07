@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, nextTick } from 'vue'
 import type { TimeSelectProps, TimeSelectEmits, TimeSelectExpose } from './interface'
+import { Scrollbar, type ScrollbarInstance } from '../Scrollbar';
 
 // 定义组件选项
 defineOptions({
@@ -33,6 +34,7 @@ const timeSelectRef = ref<HTMLDivElement>();
 const inputRef = ref<HTMLInputElement>()
 const dropdownVisible = ref(false)
 const focused = ref(false)
+const scrollbarRef = ref<ScrollbarInstance>();
 const justSelected = ref(false) // 标记是否刚刚选择了选项
 
 // 时间部分选择状态
@@ -157,18 +159,14 @@ function isTimeInRange(timeStr: string) {
 
 // 选择小时部分
 const selectHourPart = () => {
-  selectedPart.value = 'hour'
-  nextTick(() => {
-    hourRef.value?.focus()
-  })
+  selectedPart.value = 'hour';
+  hourRef.value?.focus()
 }
 
 // 选择分钟部分
 const selectMinutePart = () => {
-  selectedPart.value = 'minute'
-  nextTick(() => {
-    minuteRef.value?.focus()
-  })
+  selectedPart.value = 'minute';
+  minuteRef.value?.focus()
 }
 
 // 处理容器点击
@@ -241,7 +239,6 @@ const updateTimeValue = (part: 'hour' | 'minute', value: string) => {
   emit('change', newValue)
 
   if (timeSelectRef.value) {
-    const optionsDom = timeSelectRef.value.querySelector('.time-select__options');
     const optionDomList: HTMLDivElement[] =
       Array.from(timeSelectRef.value.querySelectorAll('.time-select__option'));
     const timeStrObj = parseTimeStrObj(newValue);
@@ -254,8 +251,8 @@ const updateTimeValue = (part: 'hour' | 'minute', value: string) => {
       }
       return false;
     });
-    if (optionDom && optionsDom) {
-      optionsDom.scrollTop = optionDom.offsetTop;
+    if (scrollbarRef.value && optionDom) {
+      scrollbarRef.value.scrollTop(optionDom.offsetTop)
     }
   }
 }
@@ -388,14 +385,14 @@ const blur = () => {
 let focusinTime = 0;
 let focusinTimer: null | number = null;
 const handleFocusin = () => {
-  focusinTime = Date.now();
+  focusinTime++;
   dropdownVisible.value = true;
 }
 const handleFocusout = () => {
   if (focusinTimer) {
     clearTimeout(focusinTimer);
   }
-  const now = Date.now();
+  const now = focusinTime + 1;
   focusinTime = now;
   focusinTimer = setTimeout(() => {
     if (now === focusinTime) {
@@ -479,7 +476,9 @@ defineExpose<TimeSelectExpose>({
         class="time-select__dropdown"
         ref="timeSelectRef"
       >
-        <div class="time-select__options">
+        <Scrollbar ref="scrollbarRef"
+                   :size="props.size === 'small' ? 'small' : 'default'"
+                   class="time-select__options">
           <div
             v-for="option in timeOptions"
             :key="option"
@@ -492,7 +491,7 @@ defineExpose<TimeSelectExpose>({
           >
             {{ option }}
           </div>
-        </div>
+        </Scrollbar>
       </div>
     </transition>
   </div>
