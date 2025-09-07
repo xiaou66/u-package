@@ -48,6 +48,7 @@ const handleClear = () => {
           @change="handleChange"
           @focus="handleFocus"
           @blur="handleBlur"
+          border
         />
         <div class="result">选中的值: {{ basicValue || '未选择' }}</div>
       </div>
@@ -116,6 +117,7 @@ const handleClear = () => {
           <div class="size-item">
             <label>小尺寸:</label>
             <TimeSelect
+              border
               v-model="smallValue"
               size="small"
               placeholder="小尺寸"

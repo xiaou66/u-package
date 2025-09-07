@@ -13,8 +13,6 @@ export interface TimeSelectProps {
   placeholder?: string
   /** 原生属性 */
   name?: string
-  /** Tooltip 主题 */
-  effect?: 'dark' | 'light'
   /** 自定义前缀图标 */
   prefixIcon?: string
   /** 自定义清除图标 */
@@ -34,7 +32,11 @@ export interface TimeSelectProps {
   /** 组件的空值配置 */
   emptyValues?: any[]
   /** 清空选项的值 */
-  valueOnClear?: string | number | boolean | Function
+  valueOnClear?: string | number | boolean | Function;
+  /**
+   * 是否有边框
+   */
+  border?: boolean;
 }
 
 export interface TimeSelectEmits {

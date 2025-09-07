@@ -19,9 +19,9 @@ const props = withDefaults(defineProps<TimeSelectProps>(), {
   effect: 'light',
   prefixIcon: 'clock',
   clearIcon: 'circle-close',
-  start: '09:00',
-  end: '18:00',
-  step: '00:30',
+  start: '00:00',
+  end: '23:30',
+  step: '00:15',
   format: 'HH:mm',
 })
 
@@ -29,6 +29,7 @@ const props = withDefaults(defineProps<TimeSelectProps>(), {
 const emit = defineEmits<TimeSelectEmits>()
 
 // 响应式数据
+const timeSelectRef = ref<HTMLDivElement>();
 const inputRef = ref<HTMLInputElement>()
 const dropdownVisible = ref(false)
 const focused = ref(false)
@@ -238,6 +239,25 @@ const updateTimeValue = (part: 'hour' | 'minute', value: string) => {
   }
   modelValue.value = newValue;
   emit('change', newValue)
+
+  if (timeSelectRef.value) {
+    const optionsDom = timeSelectRef.value.querySelector('.time-select__options');
+    const optionDomList: HTMLDivElement[] =
+      Array.from(timeSelectRef.value.querySelectorAll('.time-select__option'));
+    const timeStrObj = parseTimeStrObj(newValue);
+    const optionDom = optionDomList.find(item => {
+      const value = item.getAttribute('data-value');
+      if (value) {
+        if (timeStrObj?.hours && value.split(':')[0] === timeStrObj.hours.padStart(2, '0')) {
+          return true;
+        }
+      }
+      return false;
+    });
+    if (optionDom && optionsDom) {
+      optionsDom.scrollTop = optionDom.offsetTop;
+    }
+  }
 }
 
 // 小时焦点事件
@@ -366,14 +386,18 @@ const blur = () => {
 }
 
 let focusinTime = 0;
+let focusinTimer: null | number = null;
 const handleFocusin = () => {
   focusinTime = Date.now();
   dropdownVisible.value = true;
 }
 const handleFocusout = () => {
+  if (focusinTimer) {
+    clearTimeout(focusinTimer);
+  }
   const now = Date.now();
   focusinTime = now;
-  setTimeout(() => {
+  focusinTimer = setTimeout(() => {
     if (now === focusinTime) {
       dropdownVisible.value = false
     }
@@ -387,7 +411,7 @@ defineExpose<TimeSelectExpose>({
 
 <template>
   <div class="time-select"
-       :class="{ 'time-select--disabled': props.disabled }">
+       :class="{ 'time-select--disabled': props.disabled, 'time-select--border': props.border }">
     <div class="time-select__input-wrapper"
          @focusin="handleFocusin"
          @focusout="handleFocusout">
@@ -453,9 +477,7 @@ defineExpose<TimeSelectExpose>({
       <div
         v-if="dropdownVisible && !props.disabled"
         class="time-select__dropdown"
-        :class="{
-          'time-select__dropdown--dark': props.effect === 'dark',
-        }"
+        ref="timeSelectRef"
       >
         <div class="time-select__options">
           <div
@@ -463,8 +485,9 @@ defineExpose<TimeSelectExpose>({
             :key="option"
             class="time-select__option"
             :class="{
-              'time-select__option--selected': option === modelValue,
+              'time-select__option--selected': option === formatTime(parseTimeStrObj(modelValue)),
             }"
+            :data-value="option"
             @click="handleOptionClick(option)"
           >
             {{ option }}

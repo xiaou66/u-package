@@ -2,6 +2,14 @@
   position: relative;
   display: inline-block;
   width: 100%;
+  &--border {
+    border: 1px solid #dcdfe6;
+    border-radius: 4px;
+    &:focus-within {
+      border-color: #409eff;
+      box-shadow: 0 0 0 2px rgba(64, 158, 255, 0.2);
+    }
+  }
 
   &--disabled {
     cursor: not-allowed;
@@ -12,18 +20,14 @@
     position: relative;
     display: flex;
     align-items: center;
-    border: 1px solid #dcdfe6;
     border-radius: 4px;
-    background-color: #fff;
-    transition: border-color 0.2s cubic-bezier(0.645, 0.045, 0.355, 1);
-
+    transition: border-color 0.2s cubic-bezier(0.645, 0.045, 0.355, 1),
+                background-color 0.2s linear;
     &:hover {
-      border-color: #c0c4cc;
+      background-color: var(--u-color-fill-2);
     }
-
     &:focus-within {
-      border-color: #409eff;
-      box-shadow: 0 0 0 2px rgba(64, 158, 255, 0.2);
+      background-color: var(--u-color-fill-1);
     }
   }
 
@@ -146,12 +150,6 @@
     box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
     max-height: 200px;
     overflow: hidden;
-
-    &--dark {
-      background: #303133;
-      border-color: #4c4d4f;
-      color: #fff;
-    }
   }
 
   &__options {
@@ -177,38 +175,22 @@
   }
 
   &__option {
+    margin: 4px;
+    border-radius: var(--u-radius-small);
     padding: 8px 12px;
     cursor: pointer;
     font-size: 14px;
     color: #606266;
-    transition: background-color 0.2s;
-
+    transition: background-color 250ms linear;
     &:hover {
       background-color: #f5f7fa;
     }
 
     &--selected {
-      background-color: #409eff;
-      color: #fff;
-
+      color: #ffffff;
+      background-color: rgba(var(--blue-5));
       &:hover {
-        background-color: #66b1ff;
-      }
-    }
-
-    .time-select__dropdown--dark & {
-      color: #fff;
-
-      &:hover {
-        background-color: #4c4d4f;
-      }
-
-      &--selected {
-        background-color: #409eff;
-
-        &:hover {
-          background-color: #66b1ff;
-        }
+        background-color: rgba(var(--blue-6));
       }
     }
   }
