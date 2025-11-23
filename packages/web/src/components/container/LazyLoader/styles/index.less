@@ -1,0 +1,13 @@
+/* Safari 浏览器特定样式 - 使用 WebKit 独有的 CSS 属性检测 */
+@supports (-webkit-appearance: none) and (not (-moz-appearance: none)) {
+  .u-web-lazy-loader-placeholder {
+    display: inline-block;
+  }
+}
+
+/* 备用方案：使用 Safari 独有的触摸回调属性 */
+@supports (-webkit-touch-callout: none) {
+  .u-web-lazy-loader-placeholder {
+    display: inline-block;
+  }
+}

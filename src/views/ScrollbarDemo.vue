@@ -33,7 +33,7 @@ function toggleSize() {
 <template>
   <div class="demo-container">
     <h1>Scrollbar 滚动条组件演示</h1>
-
+    <t-input></t-input>
     <div class="demo-section">
       <h2>基础用法 - 嵌入式滚动条</h2>
       <p>默认的嵌入式滚动条，鼠标悬停时显示</p>

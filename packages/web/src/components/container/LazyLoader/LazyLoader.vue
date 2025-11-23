@@ -43,7 +43,7 @@ watch(box, (newBox) => {
 <template>
   <slot v-if="load" name="default"></slot>
   <div v-else ref="box"
+        class="u-web-lazy-loader-placeholder"
         :style="{ height: h, width: w }">
   </div>
 </template>
-
