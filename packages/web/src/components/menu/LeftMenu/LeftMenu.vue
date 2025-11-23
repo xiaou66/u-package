@@ -68,59 +68,108 @@ defineExpose<LeftMenuInstance>({
 </script>
 
 <template>
-  <t-menu :value="route.name"
-          v-model:collapsed="collapsed"
-          :width="['180px', size === 'small' ? '42px' : '52px']"
-          :class="[
-            { 'u-web-left-menu-small': size === 'small' }
-          ]">
-    <template v-if="!hideOperations"
-              #operations>
-      <t-button variant="text" shape="square"
-                @click="changeCollapsed">
-        <template #icon><t-icon name="view-list" /></template>
-      </t-button>
+  <el-menu
+    :default-active="String(route.name)"
+    :collapse="collapsed"
+    :collapse-transition="false"
+    :class="[
+      'u-web-left-menu',
+      { 'u-web-left-menu-small': size === 'small' }
+    ]">
+
+    <!-- Logo 插槽 -->
+    <template v-if="$slots.logo">
+      <div class="u-web-left-menu-logo">
+        <slot name="logo"></slot>
+      </div>
     </template>
-    <template v-if="$slots.logo" #logo>
-      <slot name="logo"></slot>
-    </template>
+
+    <!-- 操作按钮 -->
+    <div v-if="!hideOperations" class="u-web-left-menu-operations">
+<!--      <el-button-->
+<!--        type="text"-->
+<!--        :icon="collapsed ? Expand : Fold"-->
+<!--        @click="changeCollapsed">-->
+<!--      </el-button>-->
+    </div>
 
     <!-- 渲染菜单项 -->
     <template v-for="(menuItem) in menuRouterList" :key="String(menuItem.name)">
       <!-- 有子菜单的情况 -->
-      <t-submenu
+      <el-sub-menu
         v-if="getValidChildren(menuItem).length > 0"
-        :value="String(menuItem.name)">
-        <template #icon>
-          <t-icon :class="menuItem.meta.icon"></t-icon>
-        </template>
+        :index="String(menuItem.name)">
         <template #title>
-          {{ menuItem.meta.title }}
+          <el-icon :class="menuItem.meta.icon"></el-icon>
+          <span>{{ menuItem.meta.title }}</span>
         </template>
 
         <!-- 渲染子菜单项 -->
-        <t-menu-item
+        <el-menu-item
           v-for="childItem in getValidChildren(menuItem)"
           :key="String(childItem.name)"
-          :value="String(childItem.name)"
+          :index="String(childItem.name)"
           @click="go(childItem)">
-          <template #icon>
-            <t-icon :class="childItem.meta.icon" size="small"></t-icon>
-          </template>
-          {{ childItem.meta.title }}
-        </t-menu-item>
-      </t-submenu>
+          <el-icon :class="childItem.meta.icon"></el-icon>
+          <span>{{ childItem.meta.title }}</span>
+        </el-menu-item>
+      </el-sub-menu>
 
       <!-- 没有子菜单的普通菜单项 -->
-      <t-menu-item
+      <el-menu-item
         v-else
-        :value="String(menuItem.name)"
+        :index="String(menuItem.name)"
         @click="go(menuItem)">
-        <template #icon>
-          <t-icon :class="menuItem.meta.icon"></t-icon>
-        </template>
-        {{ menuItem.meta.title }}
-      </t-menu-item>
+        <el-icon :class="menuItem.meta.icon"></el-icon>
+        <span>{{ menuItem.meta.title }}</span>
+      </el-menu-item>
     </template>
-  </t-menu>
+  </el-menu>
 </template>
+
+<style scoped>
+.u-web-left-menu {
+  border-right: none;
+}
+
+.u-web-left-menu:not(.el-menu--collapse) {
+  width: 180px;
+}
+
+.u-web-left-menu-small:not(.el-menu--collapse) {
+  width: 200px;
+}
+
+.u-web-left-menu-logo {
+  padding: 16px;
+  text-align: center;
+  border-bottom: 1px solid var(--el-border-color-light);
+}
+
+.u-web-left-menu-operations {
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--el-border-color-light);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.u-web-left-menu .el-menu-item,
+.u-web-left-menu .el-sub-menu__title {
+  height: 48px;
+  line-height: 48px;
+}
+
+.u-web-left-menu-small .el-menu-item,
+.u-web-left-menu-small .el-sub-menu__title {
+  height: 40px;
+  line-height: 40px;
+}
+
+.u-web-left-menu .el-icon {
+  margin-right: 8px;
+}
+
+.u-web-left-menu.el-menu--collapse .el-icon {
+  margin-right: 0;
+}
+</style>
