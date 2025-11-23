@@ -1,6 +1,6 @@
 {
   "name": "@xiaou66/u-web-ui",
-  "version": "0.0.83",
+  "version": "1.0.0",
   "description": "web-ui",
   "main": "./dist/index.es.js",
   "module": "./dist/index.es.js",
@@ -30,6 +30,7 @@
     "@vueuse/core": "^13.5.0",
     "less": "^4.4.0",
     "tdesign-vue-next": "^1.15.1",
+    "element-plus": "^2.11.8",
     "typescript": "~5.8.0",
     "unocss": "^66.3.3",
     "unplugin-auto-import": "^19.3.0",

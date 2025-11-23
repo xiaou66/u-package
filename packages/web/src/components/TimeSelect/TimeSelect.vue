@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, nextTick } from 'vue'
-import type { TimeSelectProps, TimeSelectEmits, TimeSelectExpose } from './interface'
+import type { TimeSelectProps, TimeSelectEmits, TimeSelectExpose } from '@'
 import { Scrollbar, type ScrollbarInstance } from '../Scrollbar';
 
 // 定义组件选项

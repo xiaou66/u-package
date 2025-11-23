@@ -42,6 +42,7 @@
     "@vue/tsconfig": "^0.7.0",
     "@vueuse/core": "^13.5.0",
     "@xiaou66/u-web-ui": "workspace:*",
+    "element-plus": "^2.11.8",
     "es-toolkit": "^1.39.7",
     "eslint": "^9.29.0",
     "eslint-plugin-oxlint": "~1.1.0",
