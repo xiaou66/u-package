@@ -25,8 +25,8 @@ const submenuStyle = reactive({
 // 从父组件注入事件处理器
 const parentHandleSelect = inject('handleSelect', null) as any
 
-let showTimer: number | null = null
-let hideTimer: number | null = null
+let showTimer: number | null | any = null
+let hideTimer: number | null | any = null
 let isMouseInTrigger = false
 let isMouseInSubmenu = false
 

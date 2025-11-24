@@ -383,7 +383,7 @@ const blur = () => {
 }
 
 let focusinTime = 0;
-let focusinTimer: null | number = null;
+let focusinTimer: null | number | any = null;
 const handleFocusin = () => {
   focusinTime++;
   dropdownVisible.value = true;
