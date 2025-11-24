@@ -5,7 +5,7 @@ import vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
 import vueDevTools from 'vite-plugin-vue-devtools'
 import AutoImport from 'unplugin-auto-import/vite'
-import { TDesignResolver, ElementPlusResolver } from 'unplugin-vue-components/resolvers'
+import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
 import Components from 'unplugin-vue-components/vite'
 // https://vite.dev/config/
 export default defineConfig({
@@ -17,14 +17,10 @@ export default defineConfig({
     vueJsx(),
     vueDevTools(),
     AutoImport({
-      resolvers: [TDesignResolver({
-        library: 'vue-next'
-      }), ElementPlusResolver()],
+      resolvers: [ElementPlusResolver()],
     }),
     Components({
-      resolvers: [TDesignResolver({
-        library: 'vue-next'
-      }), ElementPlusResolver()],
+      resolvers: [ElementPlusResolver()],
     }),
   ],
   resolve: {

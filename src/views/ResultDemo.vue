@@ -1,9 +1,9 @@
 <template>
   <div class="p-6 space-y-8">
-    <t-select size="small" multiple filterable>
-      <t-option :value="1" label="11">测试1</t-option>
-      <t-option :value="2" label="22">测试2</t-option>
-    </t-select>
+    <el-select size="small" multiple filterable>
+      <el-option :value="1" label="11">测试1</el-option>
+      <el-option :value="2" label="22">测试2</el-option>
+    </el-select>
     <h1 class="text-2xl font-bold mb-6">Result 组件演示</h1>
 
     <!-- 基础状态 -->
@@ -19,7 +19,7 @@
             subtitle="您的操作已经成功完成"
           >
             <template #extra>
-              <t-button theme="primary">返回首页</t-button>
+              <el-button type="primary">返回首页</el-button>
             </template>
           </Result>
         </div>
@@ -32,7 +32,7 @@
             subtitle="这是一条信息提示"
           >
             <template #extra>
-              <t-button>了解更多</t-button>
+              <el-button>了解更多</el-button>
             </template>
           </Result>
         </div>
@@ -45,7 +45,7 @@
             subtitle="请注意相关风险"
           >
             <template #extra>
-              <t-button theme="warning">继续操作</t-button>
+              <el-button type="warning">继续操作</el-button>
             </template>
           </Result>
         </div>
@@ -58,7 +58,7 @@
             subtitle="操作失败，请重试"
           >
             <template #extra>
-              <t-button theme="danger">重试</t-button>
+              <el-button type="danger">重试</el-button>
             </template>
           </Result>
         </div>
@@ -78,10 +78,10 @@
             subtitle="抱歉，您没有权限访问此页面"
           >
             <template #extra>
-              <t-space>
-                <t-button>返回首页</t-button>
-                <t-button theme="primary">申请权限</t-button>
-              </t-space>
+              <el-space>
+                <el-button>返回首页</el-button>
+                <el-button type="primary">申请权限</el-button>
+              </el-space>
             </template>
           </Result>
         </div>
@@ -94,10 +94,10 @@
             subtitle="抱歉，您访问的页面不存在"
           >
             <template #extra>
-              <t-space>
-                <t-button>返回首页</t-button>
-                <t-button theme="primary">重新搜索</t-button>
-              </t-space>
+              <el-space>
+                <el-button>返回首页</el-button>
+                <el-button type="primary">重新搜索</el-button>
+              </el-space>
             </template>
           </Result>
         </div>
@@ -110,10 +110,10 @@
             subtitle="服务器出现错误，请稍后重试"
           >
             <template #extra>
-              <t-space>
-                <t-button>返回首页</t-button>
-                <t-button theme="primary">刷新页面</t-button>
-              </t-space>
+              <el-space>
+                <el-button>返回首页</el-button>
+                <el-button type="primary">刷新页面</el-button>
+              </el-space>
             </template>
           </Result>
         </div>
@@ -135,7 +135,7 @@
             <span class="i-p-loading text-6xl text-blue-500" />
           </template>
           <template #extra>
-            <t-button theme="primary">确定</t-button>
+            <el-button type="primary">确定</el-button>
           </template>
         </Result>
       </div>

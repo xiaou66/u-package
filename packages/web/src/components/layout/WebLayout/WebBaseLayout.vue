@@ -14,20 +14,17 @@ defineSlots<{
 </script>
 
 <template>
-  <t-layout class="h-screen">
-    <t-header v-if="$slots.header">
+  <el-container class="h-screen">
+    <el-header v-if="$slots.header">
       <slot name="header"></slot>
-    </t-header>
-    <t-layout class="min-h-0">
-      <t-aside width="auto">
+    </el-header>
+    <el-container class="min-h-0">
+      <el-aside v-if="$slots.left" width="auto">
         <slot name="left"></slot>
-      </t-aside>
-      <t-layout class="min-h-0"
-                :class="[getClassPrefix('main-content')]">
-        <t-content class="xl:p-4 ut:p-2 p-1 h-full overflow-hidden">
-          <slot name="default"></slot>
-        </t-content>
-      </t-layout>
-    </t-layout>
-  </t-layout>
+      </el-aside>
+      <el-main class="xl:p-4 ut:p-2 p-1 h-full overflow-hidden">
+        <slot name="default"></slot>
+      </el-main>
+    </el-container>
+  </el-container>
 </template>

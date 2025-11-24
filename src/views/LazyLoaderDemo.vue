@@ -7,12 +7,12 @@
 
     <!-- 控制面板 -->
     <div class="controls">
-      <t-button @click="addItems(10)" theme="primary">添加 10 个</t-button>
-      <t-button @click="addItems(50)" theme="primary">添加 50 个</t-button>
-      <t-button @click="addItems(100)" theme="primary">添加 100 个</t-button>
-      <t-button @click="clearAll" theme="danger">清空</t-button>
-      <t-button @click="showStats" theme="default">显示统计</t-button>
-      <t-button @click="autoScroll" theme="success">自动滚动</t-button>
+      <el-button @click="addItems(10)" type="primary">添加 10 个</el-button>
+      <el-button @click="addItems(50)" type="primary">添加 50 个</el-button>
+      <el-button @click="addItems(100)" type="primary">添加 100 个</el-button>
+      <el-button @click="clearAll" type="danger">清空</el-button>
+      <el-button @click="showStats" type="default">显示统计</el-button>
+      <el-button @click="autoScroll" type="success">自动滚动</el-button>
     </div>
 
     <!-- 统计信息 -->
@@ -40,9 +40,9 @@
     </div>
 
     <!-- 性能提示 -->
-    <t-alert v-if="items.length > 200" theme="warning" title="性能提示">
+    <el-alert v-if="items.length > 200" type="warning" title="性能提示" show-icon :closable="false">
       当前项目数量较多 ({{ items.length }})，请观察性能表现。优化版本应该能很好地处理大量组件。
-    </t-alert>
+    </el-alert>
 
     <!-- 加载日志 -->
     <div class="log-section">

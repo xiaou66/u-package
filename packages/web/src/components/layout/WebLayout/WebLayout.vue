@@ -12,14 +12,22 @@ defineSlots<WebLayoutSlot>()
 <template>
   <WebBaseLayout>
     <template #header>
-      <t-head-menu value="item1" height="60px">
-        <template v-if="$slots.logo" #logo>
-          <slot name="logo"></slot>
+      <el-menu
+        mode="horizontal"
+        :default-active="'item1'"
+        :ellipsis="false"
+        class="w-full"
+      >
+        <template v-if="$slots.logo">
+          <el-menu-item index="0" class="w-auto">
+            <slot name="logo"></slot>
+          </el-menu-item>
         </template>
-        <template v-if="$slots.operations" #operations>
+        <div class="flex-grow"></div>
+        <template v-if="$slots.operations">
           <slot name="operations"></slot>
         </template>
-      </t-head-menu>
+      </el-menu>
     </template>
     <template #left>
       <slot name="left">

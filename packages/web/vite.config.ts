@@ -5,7 +5,7 @@ import vueJsx from '@vitejs/plugin-vue-jsx'
 import UnoCSS from 'unocss/vite'
 import AutoImport from 'unplugin-auto-import/vite';
 import Components from 'unplugin-vue-components/vite';
-import { TDesignResolver, ElementPlusResolver } from 'unplugin-vue-components/resolvers';
+import { ElementPlusResolver } from 'unplugin-vue-components/resolvers';
 import {fileURLToPath, URL} from "node:url";
 
 
@@ -20,7 +20,7 @@ export default defineConfig({
     sourcemap: false,
     outDir: 'dist',
     rollupOptions: {
-      external: ['vue', 'vue-router', 'tdesign-vue-next', '@vueuse/core', 'element-plus', 'element-plus/es', 'element-plus/dist'],
+      external: ['vue', 'vue-router', '@vueuse/core', 'element-plus', 'element-plus/es', 'element-plus/dist'],
       output: {
         globals: {
           vue: 'Vue'
@@ -49,14 +49,10 @@ export default defineConfig({
       logLevel: 'info'
     }),
     AutoImport({
-      resolvers: [TDesignResolver({
-        library: 'vue-next'
-      }), ElementPlusResolver()],
+      resolvers: [ElementPlusResolver()],
     }),
     Components({
-      resolvers: [TDesignResolver({
-        library: 'vue-next'
-      }), ElementPlusResolver()],
+      resolvers: [ElementPlusResolver()],
     }),
   ],
   resolve: {

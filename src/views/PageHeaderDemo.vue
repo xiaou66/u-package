@@ -53,7 +53,7 @@ const handleBack = () => {
 <!--        size="large"-->
 <!--      >-->
 <!--        <template #extra>-->
-<!--          <t-button>帮助</t-button>-->
+<!--          <el-button>帮助</el-button>-->
 <!--        </template>-->
 <!--      </PageHeader>-->
 <!--    </div>-->
@@ -64,12 +64,12 @@ const handleBack = () => {
       size="small"
     >
       <template #extra>
-        <t-button>帮助</t-button>
+        <el-button>帮助</el-button>
       </template>
     </PageHeader>
       <div style="width: 1200px"></div>
     </div>
-    <t-divider class="u-web-divider-mini">111</t-divider>
+    <el-divider class="u-web-divider-mini">111</el-divider>
   </div>
 </template>
 
