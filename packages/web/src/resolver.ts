@@ -140,8 +140,14 @@ export function XiaouResolver(options: XiaouResolverOptions = {}): ComponentReso
         return
       }
 
+      // 返回组件解析信息
+      // 对于带前缀的组件，需要使用 PascalCase 格式的组件名
+      const resolvedName = prefix && name.startsWith(prefix)
+        ? componentName.charAt(0).toUpperCase() + componentName.slice(1)
+        : componentName
+
       return {
-        name: componentName,
+        name: resolvedName,
         from: packageName,
       }
     }

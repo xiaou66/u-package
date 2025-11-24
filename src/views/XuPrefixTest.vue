@@ -165,6 +165,7 @@
 <script setup lang="ts">
 // 测试响应式数据
 import { ref } from 'vue'
+import {Scrollbar, WebLayout} from "@xiaou66/u-web-ui";
 
 const switchValue = ref(false)
 

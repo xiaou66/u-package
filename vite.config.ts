@@ -28,9 +28,11 @@ export default defineConfig({
         // 新增 Xiaou 组件库解析器
         XiaouResolver({
           prefix: 'xu-',              // 使用 xu- 前缀
-          importStyle: false,         // 禁用样式按需导入，改为手动导入
         })
       ],
+      dts: true,
+      include: [/\.vue$/, /\.vue\?vue/, /\.tsx$/],
+      exclude: [/[\\/]node_modules[\\/]/, /[\\/]dist[\\/]/],
     }),
   ],
   resolve: {
