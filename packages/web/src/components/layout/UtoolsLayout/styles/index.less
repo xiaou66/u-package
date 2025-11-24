@@ -1,38 +1,10 @@
-/* 覆盖 TDesign 菜单折叠状态下的 logo 左边距 */
 .utools {
   height: 100%;
-  .t-default-menu.t-is-collapsed .t-menu__logo > * {
-    margin-left: 0;
+  .el-main {
+    --el-main-padding: 0;
   }
-  .t-menu__logo > * {
-    margin-left: 0;
-  }
-  .t-is-collapsed {
-    .t-menu__logo .title {
-      display: none;
-    }
-    .t-menu__logo:not(:empty) {
-      --at-apply: justify-center;
-      border-bottom: none;
-    }
-  }
-  .t-menu__logo {
-    padding: 0px 8px;
-  }
-  .u-web-left-menu-small .t-default-menu__inner .t-menu{
-    padding: 8px 3px;
-  }
-  .t-default-menu__inner .t-menu {
-    padding: 12px 6px;
-  }
-  .t-default-menu {
-    background: var(--u-bg-color);
-    .t-menu__item.t-is-active:not(.t-is-opened) {
-      background: var(--u-bg-color-2);
-    }
-    .t-menu__item:hover:not(.t-is-active):not(.t-is-disabled) {
-      background: var(--u-bg-color-2);
-    }
+  .el-aside {
+    overflow: unset;
   }
 }
 .u-web-utools-left-menu {

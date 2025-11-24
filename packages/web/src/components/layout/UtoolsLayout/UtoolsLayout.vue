@@ -39,7 +39,6 @@ const collapsed = ref(true)
           <LeftMenu ref="leftMenuRef"
             v-bind="{ loadRouter, refreshEventListener, size }"
             v-model:collapsed="collapsed"
-            hideOperations
           >
             <template #logo>
               <div class="flex items-center w-full overflow-hidden">
