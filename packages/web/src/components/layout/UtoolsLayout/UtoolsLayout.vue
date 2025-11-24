@@ -42,12 +42,15 @@ const collapsed = ref(true)
             hideOperations
           >
             <template #logo>
-              <div class="w-8 h-auto overflow-hidden">
-                <img class="logo w-full h-full rounded-full"
-                     :src="avatar"
-                     alt="logo" />
+              <div class="flex items-center w-full overflow-hidden">
+                <div class="h-auto overflow-hidden flex flex-shrink-0"
+                     :style="{ width: size === 'small' ? '28px' : '36px' }">
+                  <img class="logo w-full h-full rounded-full flex-shrink-0"
+                       :src="avatar"
+                       alt="logo" />
+                </div>
+                <div class="title pl-4 whitespace-nowrap">{{ title }}</div>
               </div>
-              <div class="title pl-5">{{ title }}</div>
             </template>
           </LeftMenu>
         </div>

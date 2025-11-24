@@ -68,108 +68,118 @@ defineExpose<LeftMenuInstance>({
 </script>
 
 <template>
-  <el-menu
-    :default-active="String(route.name)"
-    :collapse="collapsed"
-    :collapse-transition="false"
-    :class="[
-      'u-web-left-menu',
-      { 'u-web-left-menu-small': size === 'small' }
-    ]">
-
+  <div class="left-menu horizontal-collapse-transition"
+       :class="{
+        'collapsed-width': collapsed,
+        'collapsed-width-small': collapsed && size === 'small'
+       }"
+       style="transition: width 300ms linear">
     <!-- Logo 插槽 -->
     <template v-if="$slots.logo">
-      <div class="u-web-left-menu-logo">
+      <div class="u-web-left-menu-logo"
+           :class="{'u-web-left-menu-logo-small': size === 'small'}">
         <slot name="logo"></slot>
       </div>
     </template>
+    <el-menu
+      :default-active="String(route.name)"
+      :collapse="collapsed"
+      :popper-class="size === 'small' ? 'u-web-left-menu u-web-left-menu-small' : 'u-web-left-menu'"
+      :class="[
+      'u-web-left-menu',
+      { 'u-web-left-menu-small': size === 'small' }
+    ]">
+      <!-- 渲染菜单项 -->
+      <template v-for="(menuItem) in menuRouterList" :key="String(menuItem.name)">
+        <!-- 有子菜单的情况 -->
+        <el-sub-menu
+          v-if="getValidChildren(menuItem).length > 0"
+          :index="String(menuItem.name)">
+          <template #title>
+            <el-icon :class="menuItem.meta.icon"></el-icon>
+            <span>{{ menuItem.meta.title }}</span>
+          </template>
 
-    <!-- 操作按钮 -->
-    <div v-if="!hideOperations" class="u-web-left-menu-operations">
-<!--      <el-button-->
-<!--        type="text"-->
-<!--        :icon="collapsed ? Expand : Fold"-->
-<!--        @click="changeCollapsed">-->
-<!--      </el-button>-->
-    </div>
+          <!-- 渲染子菜单项 -->
+          <el-menu-item
+            v-for="childItem in getValidChildren(menuItem)"
+            :key="String(childItem.name)"
+            :index="String(childItem.name)"
+            @click="go(childItem)">
+            <el-icon :class="childItem.meta.icon"></el-icon>
+            <span>{{ childItem.meta.title }}</span>
+          </el-menu-item>
+        </el-sub-menu>
 
-    <!-- 渲染菜单项 -->
-    <template v-for="(menuItem) in menuRouterList" :key="String(menuItem.name)">
-      <!-- 有子菜单的情况 -->
-      <el-sub-menu
-        v-if="getValidChildren(menuItem).length > 0"
-        :index="String(menuItem.name)">
-        <template #title>
+        <!-- 没有子菜单的普通菜单项 -->
+        <el-menu-item
+          v-else
+          :index="String(menuItem.name)"
+          @click="go(menuItem)">
           <el-icon :class="menuItem.meta.icon"></el-icon>
           <span>{{ menuItem.meta.title }}</span>
-        </template>
-
-        <!-- 渲染子菜单项 -->
-        <el-menu-item
-          v-for="childItem in getValidChildren(menuItem)"
-          :key="String(childItem.name)"
-          :index="String(childItem.name)"
-          @click="go(childItem)">
-          <el-icon :class="childItem.meta.icon"></el-icon>
-          <span>{{ childItem.meta.title }}</span>
         </el-menu-item>
-      </el-sub-menu>
-
-      <!-- 没有子菜单的普通菜单项 -->
-      <el-menu-item
-        v-else
-        :index="String(menuItem.name)"
-        @click="go(menuItem)">
-        <el-icon :class="menuItem.meta.icon"></el-icon>
-        <span>{{ menuItem.meta.title }}</span>
-      </el-menu-item>
-    </template>
-  </el-menu>
+      </template>
+    </el-menu>
+  </div>
 </template>
 
-<style scoped>
-.u-web-left-menu {
-  border-right: none;
+<style lang="less">
+
+.left-menu {
+  --u-left-width: 200px;
+  width: var(--u-left-width);
 }
 
-.u-web-left-menu:not(.el-menu--collapse) {
-  width: 180px;
+.horizontal-collapse-transition {
+  transition:
+    var(--el-transition-duration) width ease-in-out,
+    var(--el-transition-duration) padding-left ease-in-out,
+    var(--el-transition-duration) padding-right ease-in-out;
 }
 
-.u-web-left-menu-small:not(.el-menu--collapse) {
-  width: 200px;
+
+.collapsed-width {
+  width: 56px;
+}
+.collapsed-width-small {
+  width: 44px;
 }
 
 .u-web-left-menu-logo {
-  padding: 16px;
+  padding: 12px;
   text-align: center;
-  border-bottom: 1px solid var(--el-border-color-light);
+  &-small {
+    padding: 7px;
+  }
 }
 
-.u-web-left-menu-operations {
-  padding: 8px 16px;
-  border-bottom: 1px solid var(--el-border-color-light);
-  display: flex;
-  justify-content: flex-end;
+.u-web-left-menu {
+  border-right: none;
+  --el-menu-item-height: 40px;
+  --el-menu-sub-item-height: 40px;
+  --el-menu-base-level-padding: 16px;
+  --el-menu-active-color: #ffffff;
+  padding: 0 4px;
+  .el-sub-menu__title, .el-menu-item {
+    padding: 0 var(--el-menu-base-level-padding) 0 calc(var(--el-menu-base-level-padding) - 4px);
+    margin-bottom: 2px;
+  }
+  .el-menu-item {
+    border-radius: 4px;
+  }
+  .el-menu-item.is-active {
+    background-color: var(--u-text-color-brand);
+  }
+  .el-sub-menu.is-active .el-sub-menu__title {
+    color: var(--u-text-color-brand);
+  }
 }
+.u-web-left-menu-small {
+  --el-menu-item-height: 32px;
+  --el-menu-sub-item-height: 32px;
+  --el-menu-base-level-padding: 12px;
+  padding: 0 2px;
 
-.u-web-left-menu .el-menu-item,
-.u-web-left-menu .el-sub-menu__title {
-  height: 48px;
-  line-height: 48px;
-}
-
-.u-web-left-menu-small .el-menu-item,
-.u-web-left-menu-small .el-sub-menu__title {
-  height: 40px;
-  line-height: 40px;
-}
-
-.u-web-left-menu .el-icon {
-  margin-right: 8px;
-}
-
-.u-web-left-menu.el-menu--collapse .el-icon {
-  margin-right: 0;
 }
 </style>

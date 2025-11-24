@@ -9,7 +9,7 @@ export const settingRouters: MenuRouterItem[] = [
     component: () => import('@/views/SettingDemo.vue'),
     meta: {
       title: 'setting-group',
-      icon: 'i-p-left',
+      icon: 'i-p-info',
       menu: true
     }
   }
@@ -21,7 +21,7 @@ export const routes: MenuRouterItem[] = [
     component: () => import('@/views/SettingDemo.vue'),
     meta: {
       title: 'setting 组件',
-      icon: 'i-p-left',
+      icon: 'i-p-info',
       menu: true
     },
     children: settingRouters
@@ -32,7 +32,7 @@ export const routes: MenuRouterItem[] = [
     component: () => import('@/views/PageHeaderDemo.vue'),
     meta: {
       title: 'PageHeader 组件',
-      icon: 'i-p-left',
+      icon: 'i-p-info',
       menu: true
     }
   },
