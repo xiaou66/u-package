@@ -32,8 +32,7 @@ export default defineConfig({
     rolldownOptions: {
       external: ['vue', 'vue-router', '@vueuse/core', 'element-plus', 'element-plus/es', 'element-plus/dist'],
       output: {
-        // 为每个入口生成 chunk
-        manualChunks: undefined,
+        // 移除注释
         globals: {
           vue: 'Vue'
         }
@@ -52,10 +51,11 @@ export default defineConfig({
         'src/**/*.test.ts',
         '*.config.*',
         'src/**/styles/index.ts',
-        'src/**/*.less'
+        'src/**/*.less',
+        'src/**/*.vue' // 排除 Vue 单文件的详细类型生成
       ],
       staticImport: true,
-      rollupTypes: false,
+      rollupTypes: true, // 启用类型文件合并
       tsconfigPath: './tsconfig.app.json',
       copyDtsFiles: false,
       logLevel: 'info'

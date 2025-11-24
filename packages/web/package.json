@@ -9,7 +9,10 @@
     "access": "public"
   },
   "files": [
-    "dist"
+    "dist/*.js",
+    "dist/*.css",
+    "dist/*.d.ts",
+    "dist/package.json"
   ],
   "scripts": {
     "build": "vite build",
