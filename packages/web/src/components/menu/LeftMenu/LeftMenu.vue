@@ -141,9 +141,9 @@ defineExpose<LeftMenuInstance>({
 
 .collapsed-width {
   width: 56px;
-}
-.collapsed-width-small {
-  width: 44px;
+  &-small {
+    width: 44px;
+  }
 }
 
 .u-web-left-menu-logo {
