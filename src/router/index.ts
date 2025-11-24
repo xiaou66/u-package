@@ -115,6 +115,16 @@ export const routes: MenuRouterItem[] = [
       icon: 'i-p-left',
       menu: true
     }
+  },
+  {
+    path: '/xu-prefix-test',
+    name: 'xu-prefix-test',
+    component: () => import('../views/XuPrefixTest.vue'),
+    meta: {
+      title: 'XU 前缀测试',
+      icon: 'i-p-star',
+      menu: true
+    }
   }
 ];
 
