@@ -31,9 +31,9 @@
   --el-menu-item-height: 40px;
   --el-menu-sub-item-height: 40px;
   --el-menu-base-level-padding: 16px;
-  --el-menu-active-color: #ffffff;
+  --el-menu-active-color: rgb(var(--u-blue-6));
   --el-menu-bg-color: transparent;
-  --el-menu-hover-bg-color: rgba(var(--u-brand), 0.8);
+  --el-menu-hover-bg-color: var(--u-color-fill-3);
 
   padding: 0 4px;
 
@@ -41,14 +41,11 @@
     padding: 0 var(--el-menu-base-level-padding) 0 calc(var(--el-menu-base-level-padding) - 4px);
     margin-bottom: 2px;
     border-radius: 4px;
-    &:hover {
-      color: #ffffff;
-    }
   }
 
 
   .el-menu-item.is-active {
-    background-color: var(--u-text-color-brand);
+    background-color: var(--u-color-fill-3);
   }
 
   .el-sub-menu.is-active .el-sub-menu__title {
