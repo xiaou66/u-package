@@ -54,104 +54,11 @@
       "require": "./dist/index.cjs.js",
       "default": "./dist/index.es.js"
     },
-    "./dist/style.css": "./dist/style.css",
-    "./dist/u-web-ui.css": "./dist/u-web-ui.css",
-    "./components/BackTop": {
-      "types": "./dist/components/BackTop/index.d.ts",
-      "import": "./dist/components/BackTop/index.es.js",
-      "default": "./dist/components/BackTop/index.es.js"
+    "./resolver": {
+      "types": "./dist/resolver.d.ts",
+      "import": "./dist/resolver.es.js",
+      "default": "./dist/resolver.es.js"
     },
-    "./components/PageHeader": {
-      "types": "./dist/components/PageHeader/index.d.ts",
-      "import": "./dist/components/PageHeader/index.es.js",
-      "default": "./dist/components/PageHeader/index.es.js"
-    },
-    "./components/Result": {
-      "types": "./dist/components/Result/index.d.ts",
-      "import": "./dist/components/Result/index.es.js",
-      "default": "./dist/components/Result/index.es.js"
-    },
-    "./components/Scrollbar": {
-      "types": "./dist/components/Scrollbar/index.d.ts",
-      "import": "./dist/components/Scrollbar/index.es.js",
-      "default": "./dist/components/Scrollbar/index.es.js"
-    },
-    "./components/TimeSelect": {
-      "types": "./dist/components/TimeSelect/index.d.ts",
-      "import": "./dist/components/TimeSelect/index.es.js",
-      "default": "./dist/components/TimeSelect/index.es.js"
-    },
-    "./components/layout/WebLayout": {
-      "types": "./dist/components/layout/WebLayout/index.d.ts",
-      "import": "./dist/components/layout/WebLayout/index.es.js",
-      "default": "./dist/components/layout/WebLayout/index.es.js"
-    },
-    "./components/layout/UtoolsLayout": {
-      "types": "./dist/components/layout/UtoolsLayout/index.d.ts",
-      "import": "./dist/components/layout/UtoolsLayout/index.es.js",
-      "default": "./dist/components/layout/UtoolsLayout/index.es.js"
-    },
-    "./components/layout/SplitPanel": {
-      "types": "./dist/components/layout/SplitPanel/index.d.ts",
-      "import": "./dist/components/layout/SplitPanel/index.es.js",
-      "default": "./dist/components/layout/SplitPanel/index.es.js"
-    },
-    "./components/menu/LeftMenu": {
-      "types": "./dist/components/menu/LeftMenu/index.d.ts",
-      "import": "./dist/components/menu/LeftMenu/index.es.js",
-      "default": "./dist/components/menu/LeftMenu/index.es.js"
-    },
-    "./components/menu/ContextMenu": {
-      "types": "./dist/components/menu/ContextMenu/index.d.ts",
-      "import": "./dist/components/menu/ContextMenu/index.es.js",
-      "default": "./dist/components/menu/ContextMenu/index.es.js"
-    },
-    "./components/Setting": {
-      "types": "./dist/components/Setting/index.d.ts",
-      "import": "./dist/components/Setting/index.es.js",
-      "default": "./dist/components/Setting/index.es.js"
-    },
-    "./components/Setting/SettingItem": {
-      "types": "./dist/components/Setting/SettingItem/index.d.ts",
-      "import": "./dist/components/Setting/SettingItem/index.es.js",
-      "default": "./dist/components/Setting/SettingItem/index.es.js"
-    },
-    "./components/Setting/SettingGroup": {
-      "types": "./dist/components/Setting/SettingGroup/index.d.ts",
-      "import": "./dist/components/Setting/SettingGroup/index.es.js",
-      "default": "./dist/components/Setting/SettingGroup/index.es.js"
-    },
-    "./components/Setting/SettingDivision": {
-      "types": "./dist/components/Setting/SettingDivision/index.d.ts",
-      "import": "./dist/components/Setting/SettingDivision/index.es.js",
-      "default": "./dist/components/Setting/SettingDivision/index.es.js"
-    },
-    "./components/switch/SwitchPlus": {
-      "types": "./dist/components/switch/SwitchPlus/index.d.ts",
-      "import": "./dist/components/switch/SwitchPlus/index.es.js",
-      "default": "./dist/components/switch/SwitchPlus/index.es.js"
-    },
-    "./components/container/LazyLoader": {
-      "types": "./dist/components/container/LazyLoader/index.d.ts",
-      "import": "./dist/components/container/LazyLoader/index.es.js",
-      "default": "./dist/components/container/LazyLoader/index.es.js"
-    },
-    "./components/BackTop/styles": "./dist/components/BackTop/styles.css",
-    "./components/PageHeader/styles": "./dist/components/PageHeader/styles.css",
-    "./components/Result/styles": "./dist/components/Result/styles.css",
-    "./components/Scrollbar/styles": "./dist/components/Scrollbar/styles.css",
-    "./components/TimeSelect/styles": "./dist/components/TimeSelect/styles.css",
-    "./components/layout/WebLayout/styles": "./dist/components/layout/WebLayout/styles.css",
-    "./components/layout/UtoolsLayout/styles": "./dist/components/layout/UtoolsLayout/styles.css",
-    "./components/layout/SplitPanel/styles": "./dist/components/layout/SplitPanel/styles.css",
-    "./components/menu/ContextMenu/styles": "./dist/components/menu/ContextMenu/styles.css",
-    "./components/Setting/SettingItem/styles": "./dist/components/Setting/SettingItem/styles.css",
-    "./components/Setting/SettingGroup/styles": "./dist/components/Setting/SettingGroup/styles.css",
-    "./components/Setting/SettingDivision/styles": "./dist/components/Setting/SettingDivision/styles.css",
-    "./components/switch/SwitchPlus/styles": "./dist/components/switch/SwitchPlus/styles.css",
-    "./components/container/LazyLoader/styles": "./dist/components/container/LazyLoader/styles.css",
-    "./dist/style.css": "./dist/style.css",
-    "./dist/u-web-ui.css": "./dist/u-web-ui.css",
-    "./package.json": "./package.json"
+    "./dist/u-web-ui.css": "./dist/u-web-ui.css"
   }
 }

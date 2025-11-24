@@ -17,6 +17,7 @@ export default defineConfig({
       entry: {
         // 主入口 - 全量导出（保持向下兼容）
         index: 'src/index.ts',
+        resolver: 'src/resolver.ts',
       },
       formats: ['es'],
       fileName: (format, entryName) => {

@@ -5,7 +5,7 @@ import vueDevTools from 'vite-plugin-vue-devtools'
 import AutoImport from 'unplugin-auto-import/vite'
 import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
 import Components from 'unplugin-vue-components/vite'
-import { XiaouResolver } from './packages/web/src/resolver'
+import { XiaouResolver } from '@xiaou66/u-web-ui/resolver'
 import { resolve } from 'path'
 import {fileURLToPath} from "node:url";
 
@@ -30,9 +30,6 @@ export default defineConfig({
           prefix: 'xu-',              // 使用 xu- 前缀
         })
       ],
-      dts: true,
-      include: [/\.vue$/, /\.vue\?vue/, /\.tsx$/],
-      exclude: [/[\\/]node_modules[\\/]/, /[\\/]dist[\\/]/],
     }),
   ],
   resolve: {

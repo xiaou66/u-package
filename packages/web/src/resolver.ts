@@ -8,13 +8,6 @@ export interface XiaouResolverOptions {
   prefix?: string
 
   /**
-   * 是否自动导入样式
-   * @default false
-   * @deprecated 已移除按需导入样式，请手动导入全局样式 '@xiaou66/u-web-ui/dist/u-web-ui.css'
-   */
-  importStyle?: boolean | 'css' | 'less' | 'scss'
-
-  /**
    * 包名称
    * @default '@xiaou66/u-web-ui'
    */
@@ -120,7 +113,6 @@ const COMPONENT_MAP: Record<string, { path: string }> = {
 export function XiaouResolver(options: XiaouResolverOptions = {}): ComponentResolver {
   const {
     prefix = '',
-    importStyle = false,
     packageName = '@xiaou66/u-web-ui',
     componentsDir = 'components'
   } = options
