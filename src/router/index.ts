@@ -77,16 +77,6 @@ export const routes: MenuRouterItem[] = [
     }
   },
   {
-    path: '/result',
-    name: 'result',
-    component: () => import('../views/ResultDemo.vue'),
-    meta: {
-      title: 'Result 结果页',
-      icon: 'i-p-left',
-      menu: true
-    }
-  },
-  {
     path: '/scrollbar',
     name: 'scrollbar',
     component: () => import('../views/ScrollbarDemo.vue'),
