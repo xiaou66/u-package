@@ -12,8 +12,8 @@ import Thumb from './thumb.vue';
 import { getClassPrefix, isObject } from '@utils';
 import type { ThumbData, ScrollbarComponentProps, ScrollbarComponentEmits, ScrollbarInstance } from './interface'
 
-const THUMB_MIN_SIZE = 20;
-const TRACK_SIZE = 15;
+const SCROLLBAR_THUMB_MIN_SIZE = 20;
+const SCROLLBAR_TRACK_SIZE = 15;
 const props = withDefaults(defineProps<ScrollbarComponentProps>(), {
   type: 'embed',
   size: 'default',
@@ -27,7 +27,7 @@ const emit = defineEmits<ScrollbarComponentEmits>();
 const prefixCls = getClassPrefix('scrollbar');
 
 const trackSize = computed(() => {
-  return props.size === 'small' ? TRACK_SIZE * 0.8 : TRACK_SIZE;
+  return props.size === 'small' ? SCROLLBAR_TRACK_SIZE * 0.8 : SCROLLBAR_TRACK_SIZE;
 });
 
 const containerRef = ref<HTMLElement>();
@@ -76,7 +76,7 @@ const getContainerSize = () => {
       horizontalTrackWidth /
       Math.min(
         scrollWidth / clientWidth,
-        horizontalTrackWidth / THUMB_MIN_SIZE
+        horizontalTrackWidth / SCROLLBAR_THUMB_MIN_SIZE
       )
     );
     const maxHorizontalOffset = horizontalTrackWidth - horizontalThumbWidth;
@@ -86,7 +86,7 @@ const getContainerSize = () => {
       verticalTrackHeight /
       Math.min(
         scrollHeight / clientHeight,
-        verticalTrackHeight / THUMB_MIN_SIZE
+        verticalTrackHeight / SCROLLBAR_THUMB_MIN_SIZE
       )
     );
     const maxVerticalOffset = verticalTrackHeight - verticalThumbHeight;
