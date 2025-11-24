@@ -84,14 +84,14 @@ html[theme-mode="dark"] {
 
 
   // 文本颜色
+  --u-brand: 0, 60, 171;
   --u-text-color: #ffffff;
   --u-text-color-tips: #8A939F;
   --u-text-color-primary: #ffffff;      // 色彩-文字-主要
   --u-text-color-secondary: rgba(255, 255, 255, 0.55);    // 色彩-文字-次要
   --u-text-color-placeholder: rgba(255, 255, 255, 0.35);  // 色彩-文字-占位符/说明
-  --u-text-color-disabled: #003cab;    // 色彩-文字-禁用
-  --u-text-color-anti: #fff;                      // 色彩-文字-反色
-  --u-text-color-brand: #003cab;           // 色彩-文字-品牌
-  --u-text-color-link: #003cab;            // 色彩-文字-链接
+  --u-text-color-disabled: rgb(var(--u-brand));    // 色彩-文字-禁用
+  --u-text-color-brand: rgb(var(--u-brand));           // 色彩-文字-品牌
+  --u-text-color-link: rgb(var(--u-brand));            // 色彩-文字-链接
   --u-text-color-danger: rgb(var(--red-6)); // 色彩-文字-危险
 }

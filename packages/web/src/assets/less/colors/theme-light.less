@@ -107,16 +107,16 @@
 
   --u-select-hover: rgb(0, 82, 217, 0.6);
   // 文本颜色
+  --u-brand: 0, 82, 217;
   --u-text-color: rgba(0, 0, 0, 0.9);
   --u-text-color-tips: #8A939F;
   --u-text-color-3: rgb(134, 144, 156);
-  --u-text-color-hover: rgb(0, 82, 217);
+  --u-text-color-hover: rgb(var(--u-brand));
   --u-text-color-primary: rgba(0, 0, 0, 0.9);      // 色彩-文字-主要
   --u-text-color-secondary: rgba(0, 0, 0, 0.6);    // 色彩-文字-次要
   --u-text-color-placeholder: rgba(0, 0, 0, 0.4);  // 色彩-文字-占位符/说明
   --u-text-color-disabled: rgba(0, 0, 0, 0.26);    // 色彩-文字-禁用
-  --u-text-color-anti: #fff;                      // 色彩-文字-反色
-  --u-text-color-brand: #0052d9;           // 色彩-文字-品牌
+  --u-text-color-brand: rgb(var(--u-brand));           // 色彩-文字-品牌
   --u-text-color-link: #003cab;            // 色彩-文字-链接
   --u-text-color-danger: rgb(var(--red-6)); // 色彩-文字-危险
 }
