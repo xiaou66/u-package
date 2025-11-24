@@ -35,20 +35,17 @@ const hasBack = computed(() => {
           :class="buildClassPrefix('header')">
       <slot v-if="hasBack || $slots.prefix"
             name="prefix">
-        <t-button :class="buildClassPrefix('header', 'back')"
-                  shape="square"
-                  variant="text"
-                  @click="$emit('back')">
-          <template #icon>
-            <t-icon  class="i-p-left"></t-icon>
-          </template>
-        </t-button>
+        <el-button :class="buildClassPrefix('header', 'back')"
+                   :icon="'i-p-left'"
+                   @click="$emit('back')"
+                   link>
+        </el-button>
       </slot>
       <div :class="buildClassPrefix('title')">
         <slot name="title">{{ title }}</slot>
       </div>
-      <t-divider :class="buildClassPrefix('divider')"
-                 layout="vertical"></t-divider>
+      <el-divider :class="buildClassPrefix('divider')"
+                  direction="vertical"></el-divider>
       <div :class="buildClassPrefix('subtitle')">
         <slot name="subtitle">{{ subtitle }}</slot>
       </div>
