@@ -33,6 +33,17 @@ export interface ContextMenuProps {
    * - 可选 default: 默认大小 | small: 小尺寸 | mini: 迷你尺寸
    */
   size?: ContextMenuSize;
+  /**
+   * 到达边界偏移量，当计算到达边界时偏移的像素，可以对出现元素被遮挡进行微调
+   * - 默认: { x: 0, y: 0 }
+   */
+  boundaryOffset?: ContextMenuOffset;
+  /**
+   * 禁用
+   * - 默认: false
+   * - 可选: true/false
+   */
+  disabled?: boolean;
 }
 
 export interface ContextMenuInstance {

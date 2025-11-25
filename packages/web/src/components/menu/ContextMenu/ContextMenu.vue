@@ -9,6 +9,8 @@ const props = withDefaults(defineProps<ContextMenuProps>(), {
   hideOnSelect: true,
   trigger: 'context-menu',
   size: 'default',
+  disabled: false,
+  boundaryOffset: () => ({ x: 0, y: 0 })
 })
 
 const emit = defineEmits<ContextMenuEmits>()
@@ -36,6 +38,10 @@ function bindTriggerEvent() {
 }
 
 const handleContextMenu = (event: MouseEvent) => {
+  if (props.disabled) {
+    return;
+  }
+
   event.preventDefault()
   event.stopPropagation()
 
@@ -65,12 +71,12 @@ const adjustMenuPosition = (x: number, y: number) => {
 
   // 如果菜单超出右边界，向左调整
   if (x + menuRect.width > windowWidth) {
-    adjustedX = windowWidth - menuRect.width - 4
+    adjustedX = windowWidth - menuRect.width - 4 - (props.boundaryOffset.x || 0)
   }
 
   // 如果菜单超出下边界，向上调整
   if (y + menuRect.height > windowHeight) {
-    adjustedY = windowHeight - menuRect.height - 4
+    adjustedY = windowHeight - menuRect.height - 4 - (props.boundaryOffset.y || 0)
   }
 
   // 确保不超出左边界和上边界
