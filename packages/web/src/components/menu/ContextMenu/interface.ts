@@ -41,9 +41,9 @@ export interface ContextMenuProps {
   /**
    * 禁用
    * - 默认: false
-   * - 可选: true/false
+   * - 可选: true/false/一个推断函数
    */
-  disabled?: boolean;
+  disabled?: boolean | (() => boolean);
 }
 
 export interface ContextMenuInstance {

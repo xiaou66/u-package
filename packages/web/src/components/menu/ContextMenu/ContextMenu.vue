@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, reactive, nextTick, onMounted, onUnmounted, provide } from 'vue'
-import { getBuildCurrentClassPrefix } from '@utils'
+import { getBuildCurrentClassPrefix, isFunction } from '@utils'
 
 import type { ContextMenuProps, ContextMenuEmits, TriggerEvent, ContextMenuInstance } from './interface'
 import type { JSX } from "vue/jsx-runtime";
@@ -38,7 +38,7 @@ function bindTriggerEvent() {
 }
 
 const handleContextMenu = (event: MouseEvent) => {
-  if (props.disabled) {
+  if (props.disabled || (isFunction(props.disabled) && props.disabled())) {
     return;
   }
 
