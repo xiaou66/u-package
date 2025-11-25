@@ -25,6 +25,18 @@ export interface ContextMenuProps {
   size?: ContextMenuSize;
 }
 
+export interface ContextMenuInstance {
+  /**
+   * 关闭右键菜单
+   */
+  close: () => void;
+  /**
+   * 打开右键菜单
+   * @param event 鼠标事件用于计算菜单位置
+   */
+  openContextMenu: (event: MouseEvent) => void;
+}
+
 /**
  * `ContextMenu` 对外触发的事件
  */

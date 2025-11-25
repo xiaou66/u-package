@@ -2,7 +2,7 @@
 import { ref, reactive, nextTick, onMounted, onUnmounted, provide } from 'vue'
 import { getBuildCurrentClassPrefix } from '@utils'
 
-import type { ContextMenuProps, ContextMenuEmits, TriggerEvent } from './interface'
+import type { ContextMenuProps, ContextMenuEmits, TriggerEvent, ContextMenuInstance } from './interface'
 import type { JSX } from "vue/jsx-runtime";
 
 const props = withDefaults(defineProps<ContextMenuProps>(), {
@@ -149,6 +149,11 @@ onUnmounted(() => {
   document.removeEventListener('mousedown', handleClickOutside) // 移除mousedown监听
   document.removeEventListener('keydown', handleEscape)
   document.removeEventListener('contextmenu', handleGlobalContextMenu)
+})
+
+defineExpose<ContextMenuInstance>({
+  close: closeMenu,
+  openContextMenu: handleContextMenu,
 })
 </script>
 <template>
