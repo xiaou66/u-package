@@ -49,6 +49,7 @@ const handleContextMenu = (event: MouseEvent) => {
   nextTick(() => {
     adjustMenuPosition(event.clientX, event.clientY)
   })
+  emit('open')
 }
 
 const adjustMenuPosition = (x: number, y: number) => {
@@ -82,12 +83,14 @@ const adjustMenuPosition = (x: number, y: number) => {
 
 const handleMaskClick = () => {
   visible.value = false
+  emit('close')
 }
 
 const handleSelect = (value: any, event: Event) => {
   emit('select', value, event)
   if (props.hideOnSelect) {
     visible.value = false
+    emit('close')
   }
 }
 
@@ -107,12 +110,14 @@ const handleClickOutside = (event: MouseEvent) => {
 
   if (!isClickInsideMenu && !isClickInsideTrigger) {
     visible.value = false
+    emit('close')
   }
 }
 
 const handleEscape = (event: KeyboardEvent) => {
   if (event.key === 'Escape' && visible.value) {
     visible.value = false
+    emit('close')
   }
 }
 
@@ -131,6 +136,7 @@ const handleGlobalContextMenu = (event: MouseEvent) => {
 // 提供给子组件使用的方法
 const closeMenu = () => {
   visible.value = false
+  emit('close')
 }
 
 // 提供上下文给子组件

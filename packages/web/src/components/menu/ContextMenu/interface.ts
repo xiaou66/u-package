@@ -2,6 +2,16 @@ export type TriggerEvent =  'click' | 'context-menu';
 export type ContextMenuSize = 'default' | 'small' | 'mini';
 
 /**
+ * 菜单位置偏移量配置
+ */
+export interface ContextMenuOffset {
+  /** X轴偏移量，正数向右，负数向左 */
+  x?: number;
+  /** Y轴偏移量，正数向下，负数向上 */
+  y?: number;
+}
+
+/**
  * `ContextMenu` 组件的 Props
  */
 export interface ContextMenuProps {
@@ -48,6 +58,18 @@ export interface ContextMenuEmits {
    * @param event 触发该选择的原生事件对象
    */
   (e: 'select', value: any, event: Event): void;
+
+  /**
+   * 打开面板事件
+   * @param e
+   */
+  (e: 'open'): void;
+
+  /**
+   * 关闭面板事件
+   * @param e
+   */
+  (e: 'close'): void;
 }
 
 /**
