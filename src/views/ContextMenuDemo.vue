@@ -343,19 +343,6 @@ export default defineComponent({
       <h3>选择结果：</h3>
       <p>{{ selectedValue }}</p>
     </div>
-
-    <ContextMenu>
-      <div>112</div>
-      <template #content>
-        <div id="screenShotContextMenu"
-             class="contextMenu">
-          <div class="btn">
-            <div class="i-u-scale"></div>
-            <div>缩放</div>
-          </div>
-        </div>
-      </template>
-    </ContextMenu>
   </div>
 </template>
 
