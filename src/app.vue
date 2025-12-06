@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {onMounted} from 'vue'
-import { UtoolsLayout } from '@xiaou66/u-web-ui'
+import { UtoolsLayout, WebLayout } from '@xiaou66/u-web-ui'
 import { routes } from './router'
 onMounted(() => {
   // document.documentElement.setAttribute("theme-mode", "dark");
@@ -12,8 +12,9 @@ function handleLoadRouter() {
 </script>
 
 <template>
-  <UtoolsLayout :load-router="handleLoadRouter"
-                size="small"></UtoolsLayout>
+  <WebLayout :load-router="handleLoadRouter"></WebLayout>
+<!--  <UtoolsLayout :load-router="handleLoadRouter"-->
+<!--                size="small"></UtoolsLayout>-->
 </template>
 
 <style lang="less">

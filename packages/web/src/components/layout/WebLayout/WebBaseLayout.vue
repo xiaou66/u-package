@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import {getClassPrefix} from "@utils";
 // 定义插槽类型，提供智能提示
-
 defineSlots<{
   /** 头部插槽 - 用于显示页面头部内容 */
   header?(): any
@@ -22,9 +20,17 @@ defineSlots<{
       <el-aside v-if="$slots.left" width="auto">
         <slot name="left"></slot>
       </el-aside>
-      <el-main class="xl:p-4 ut:p-2 p-1 h-full overflow-hidden">
+      <el-main class="h-full overflow-hidden">
         <slot name="default"></slot>
       </el-main>
     </el-container>
   </el-container>
 </template>
+<style lang="less">
+.el-main {
+  --el-main-padding: 0;
+}
+.el-header {
+  --el-header-padding: 0;
+}
+</style>
