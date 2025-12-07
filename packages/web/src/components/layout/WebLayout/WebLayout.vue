@@ -11,23 +11,9 @@ defineSlots<WebLayoutSlot>()
 
 <template>
   <WebBaseLayout>
-    <template #header>
-      <el-menu
-        mode="horizontal"
-        :default-active="'item1'"
-        :ellipsis="false"
-        class="w-full"
-      >
-        <template v-if="$slots.logo">
-          <el-menu-item index="0" class="w-auto">
-            <slot name="logo"></slot>
-          </el-menu-item>
-        </template>
-        <div class="flex-grow"></div>
-        <template v-if="$slots.operations">
-          <slot name="operations"></slot>
-        </template>
-      </el-menu>
+    <template v-if="$slots.header" #header>
+      <slot name="header">
+      </slot>
     </template>
     <template #left>
       <slot name="left">
