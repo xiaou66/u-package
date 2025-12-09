@@ -27,7 +27,8 @@ defineSlots<WebLayoutSlot>()
     </slot>
   </WebBaseLayout>
 </template>
-
-<style scoped lang="less">
-
+<style lang="less">
+.u-web-left-menu {
+  --el-menu-hover-bg-color: var(--u-color-fill-2)
+}
 </style>

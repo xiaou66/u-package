@@ -36,17 +36,22 @@ const collapsed = ref(true)
               :class="collapsed ? 'i-p-expandLeft' : 'i-p-expandRight'"
             />
           </div>
-          <LeftMenu ref="leftMenuRef"
+          <LeftMenu
+            ref="leftMenuRef"
             v-bind="{ loadRouter, refreshEventListener, size }"
             v-model:collapsed="collapsed"
           >
             <template #logo>
               <div class="flex items-center w-full overflow-hidden">
-                <div class="h-auto overflow-hidden flex flex-shrink-0"
-                     :style="{ width: size === 'small' ? '28px' : '36px' }">
-                  <img class="logo w-full h-full rounded-full flex-shrink-0"
-                       :src="avatar"
-                       alt="logo" />
+                <div
+                  class="h-auto overflow-hidden flex flex-shrink-0"
+                  :style="{ width: size === 'small' ? '28px' : '36px' }"
+                >
+                  <img
+                    class="logo w-full h-full rounded-full flex-shrink-0"
+                    :src="avatar"
+                    alt="logo"
+                  />
                 </div>
                 <div class="title pl-4 whitespace-nowrap">{{ title }}</div>
               </div>
@@ -57,8 +62,7 @@ const collapsed = ref(true)
       <template #default>
         <div :class="getClassPrefix('utools', 'content-wrapper')">
           <div class="flex justify-end h-full pr-3 w-full">
-            <slot name="header-tips">
-            </slot>
+            <slot name="header-tips"> </slot>
           </div>
           <div class="content">
             <div class="content-inner">
