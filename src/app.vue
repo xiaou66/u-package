@@ -3,8 +3,8 @@ import { onMounted } from 'vue'
 import { UtoolsLayout, WebLayout } from '@xiaou66/u-web-ui'
 import { routes } from './router'
 onMounted(() => {
-  document.documentElement.setAttribute('class', 'dark')
-  document.documentElement.setAttribute('theme-mode', 'dark')
+  // document.documentElement.setAttribute('class', 'dark')
+  // document.documentElement.setAttribute('theme-mode', 'dark')
 })
 
 function handleLoadRouter() {

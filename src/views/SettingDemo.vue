@@ -17,29 +17,44 @@ function toggleValue() {
 }
 
 const value2 = ref('1')
+const value3 = ref(1)
 </script>
 
 <template>
-  <div style="padding: 20px;">
+  <div style="padding: 20px">
     <h3>SwitchEnable 测试</h3>
     <p>当前值: {{ value }}</p>
 
-    <br><br>
+    <br /><br />
     <el-button @click="toggleValue">手动切换值</el-button>
 
-    <br><br>
+    <br /><br />
+    <el-radio-group
+      class="u-radio-group"
+      style="margin-right: 10px"
+      v-model:model-value="value3"
+      size="small"
+    >
+      <el-radio-button :value="1" disabled>11</el-radio-button>
+      <el-radio-button :value="2">22</el-radio-button>
+    </el-radio-group>
+    <el-radio-group class="u-radio-group" style="margin-right: 10px" v-model:model-value="value3">
+      <el-radio-button :value="1">11</el-radio-button>
+      <el-radio-button :value="2">22</el-radio-button>
+    </el-radio-group>
+    <el-radio-group class="u-radio-group" v-model:model-value="value3" size="large">
+      <el-radio-button :value="1">11</el-radio-button>
+      <el-radio-button :value="2">22</el-radio-button>
+    </el-radio-group>
     <SettingGroup title="我是设置分组">
-      <SettingItem title="我是设置" desc="我是设置描述" size="small"
-                   background="transparent">
+      <SettingItem title="我是设置" desc="我是设置描述" size="small" background="transparent">
         <el-input class="u-t-input"></el-input>
       </SettingItem>
       <SettingItem title="我是设置" desc="我是设置描述" size="small">
         <el-input class="u-t-input"></el-input>
       </SettingItem>
     </SettingGroup>
-    <el-radio-group class="u-web-radio-group"
-                   v-model="value2"
-                   size="default">
+    <el-radio-group class="u-web-radio-group" v-model="value2" size="default">
       <el-radio-button value="1">utools 截图</el-radio-button>
       <el-radio-button value="2">222</el-radio-button>
     </el-radio-group>
@@ -52,5 +67,4 @@ const value2 = ref('1')
 </template>
 
 <style lang="less">
-
 </style>
