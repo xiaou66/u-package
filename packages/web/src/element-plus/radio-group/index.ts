@@ -1,2 +1,3 @@
 import './style'
-export {}
+export {};
+

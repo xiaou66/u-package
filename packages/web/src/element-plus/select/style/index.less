@@ -1,0 +1,18 @@
+.u-select-popper {
+  --u-select-item-size: 36px;
+  &__small {
+    --u-select-item-size: 32px;
+  }
+  &__mini {
+    --u-select-item-size: 28px;
+  }
+  padding: 4px;
+  .el-select-dropdown__list {
+    padding: 0;
+  }
+  .el-select-dropdown__item {
+    border-radius: var(--u-radius-small);
+    line-height: var(--u-select-item-size);
+    height: var(--u-select-item-size);
+  }
+}

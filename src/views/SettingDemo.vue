@@ -29,23 +29,18 @@ const value3 = ref(1)
     <el-button @click="toggleValue">手动切换值</el-button>
 
     <br /><br />
-    <el-radio-group
-      class="u-radio-group"
-      style="margin-right: 10px"
-      v-model:model-value="value3"
-      size="small"
-    >
-      <el-radio-button :value="1" disabled>11</el-radio-button>
-      <el-radio-button :value="2">22</el-radio-button>
-    </el-radio-group>
-    <el-radio-group class="u-radio-group" style="margin-right: 10px" v-model:model-value="value3">
-      <el-radio-button :value="1">11</el-radio-button>
-      <el-radio-button :value="2">22</el-radio-button>
-    </el-radio-group>
-    <el-radio-group class="u-radio-group" v-model:model-value="value3" size="large">
-      <el-radio-button :value="1">11</el-radio-button>
-      <el-radio-button :value="2">22</el-radio-button>
-    </el-radio-group>
+    <div style="background: #ffffff">
+      <el-select
+        v-model="value3"
+        popper-class="u-select-popper u-select-popper__small"
+        :show-arrow="false"
+        :offset="4"
+      >
+        <el-option :value="1">1</el-option>
+        <el-option :value="2">2</el-option>
+        <el-option :value="3">3</el-option>
+      </el-select>
+    </div>
     <SettingGroup title="我是设置分组">
       <SettingItem title="我是设置" desc="我是设置描述" size="small" background="transparent">
         <el-input class="u-t-input"></el-input>
@@ -67,4 +62,5 @@ const value3 = ref(1)
 </template>
 
 <style lang="less">
+
 </style>
