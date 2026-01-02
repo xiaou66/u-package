@@ -106,6 +106,10 @@ const selectedPart = ref<'hour' | 'minute' | null>(null)
 const hourRef = ref<HTMLDivElement>()
 const minuteRef = ref<HTMLDivElement>()
 
+// 输入缓冲区，用于实现从左到右的正常输入顺序
+let hourInputBuffer = ''
+let minuteInputBuffer = ''
+
 // 计算小时和分钟的显示值
 const hourDisplay = computed(() => {
   if (!modelValue.value) return '--'
@@ -252,43 +256,87 @@ const handleContainerClick = () => {
 
 // 处理小时输入
 const handleHourInput = (event: Event) => {
+  event.preventDefault()
   const target = event.target as HTMLDivElement
-  let value = target.textContent || ''
+  const inputData = (event as InputEvent).data || ''
 
-  // 只允许数字
-  value = value.replace(/\D/g, '')
-  // 限制最大值为23
-  const numValue = parseInt(value)
-  if (numValue > 23) {
-    value = '23'
+  // 只处理数字输入
+  if (!/^\d$/.test(inputData)) {
+    // 恢复原来的显示值
+    target.textContent = hourDisplay.value
+    return
   }
 
-  // 更新显示
-  target.textContent = value.padStart(2, '0')
+  // 累积输入
+  hourInputBuffer += inputData
 
-  // 更新模型值
-  updateTimeValue('hour', value)
+  // 如果输入了两位数字，截取最后两位
+  if (hourInputBuffer.length > 2) {
+    hourInputBuffer = hourInputBuffer.slice(-2)
+  }
+
+  // 验证并限制最大值为23
+  let numValue = parseInt(hourInputBuffer)
+  if (numValue > 23) {
+    // 如果超过23，只保留最后输入的数字
+    hourInputBuffer = inputData
+    numValue = parseInt(inputData)
+  }
+
+  // 更新显示和模型值
+  const formattedValue = hourInputBuffer.padStart(2, '0')
+  target.textContent = formattedValue
+  updateTimeValue('hour', formattedValue)
+
+  // 如果输入了两位数字，自动切换到分钟
+  if (hourInputBuffer.length === 2) {
+    nextTick(() => {
+      selectMinutePart()
+    })
+  }
 }
 
 // 处理分钟输入
 const handleMinuteInput = (event: Event) => {
+  event.preventDefault()
   const target = event.target as HTMLDivElement
-  let value = target.textContent || ''
+  const inputData = (event as InputEvent).data || ''
 
-  // 只允许数字
-  value = value.replace(/\D/g, '')
-
-  // 限制最大值为59
-  const numValue = parseInt(value)
-  if (numValue > 59) {
-    value = '59'
+  // 只处理数字输入
+  if (!/^\d$/.test(inputData)) {
+    // 恢复原来的显示值
+    target.textContent = minuteDisplay.value
+    return
   }
 
-  // 更新显示
-  target.textContent = value.padStart(2, '0')
+  // 累积输入
+  minuteInputBuffer += inputData
 
-  // 更新模型值
-  updateTimeValue('minute', value)
+  // 如果输入了两位数字，截取最后两位
+  if (minuteInputBuffer.length > 2) {
+    minuteInputBuffer = minuteInputBuffer.slice(-2)
+  }
+
+  // 验证并限制最大值为59
+  let numValue = parseInt(minuteInputBuffer)
+  if (numValue > 59) {
+    // 如果超过59，只保留最后输入的数字
+    minuteInputBuffer = inputData
+    numValue = parseInt(inputData)
+  }
+
+  // 更新显示和模型值
+  const formattedValue = minuteInputBuffer.padStart(2, '0')
+  target.textContent = formattedValue
+  updateTimeValue('minute', formattedValue)
+
+  // 如果输入了两位数字，完成输入并关闭下拉框
+  if (minuteInputBuffer.length === 2) {
+    nextTick(() => {
+      dropdownVisible.value = false
+      minuteRef.value?.blur()
+    })
+  }
 }
 
 // 更新时间值
@@ -329,6 +377,8 @@ const updateTimeValue = (part: 'hour' | 'minute', value: string) => {
 const handleHourFocus = () => {
   selectedPart.value = 'hour'
   focused.value = true
+  // 重置输入缓冲区
+  hourInputBuffer = ''
   // 保持下拉框显示状态，不自动隐藏
 }
 
@@ -353,6 +403,8 @@ const autoFillTime = () => {
 const handleMinuteFocus = () => {
   selectedPart.value = 'minute'
   focused.value = true
+  // 重置输入缓冲区
+  minuteInputBuffer = ''
   // 保持下拉框显示状态，不自动隐藏
 }
 
@@ -374,14 +426,8 @@ const handleHourKeyDown = (event: KeyboardEvent) => {
   } else if (event.key === 'Enter') {
     event.preventDefault()
     dropdownVisible.value = !dropdownVisible.value
-  } else if (event.key >= '0' && event.key <= '9') {
-    // 判断按下的是否是数字
-    const timeStrObj = parseTimeStrObj(modelValue.value)
-    console.log('timeStrObj?.hours.length', timeStrObj?.hours.length)
-    if (timeStrObj?.hours.length === 2) {
-      modelValue.value = `'':${timeStrObj.minutes}`
-    }
   }
+  // 数字输入交由 handleHourInput 处理
 }
 
 // 分钟键盘事件
@@ -395,13 +441,8 @@ const handleMinuteKeyDown = (event: KeyboardEvent) => {
   } else if (event.key === 'Enter') {
     event.preventDefault()
     dropdownVisible.value = !dropdownVisible.value
-  } else if (event.key >= '0' && event.key <= '9') {
-    // 判断按下的是否是数字
-    const timeStrObj = parseTimeStrObj(modelValue.value)
-    if (timeStrObj?.minutes.length === 2) {
-      modelValue.value = `${timeStrObj.hours}:''`
-    }
   }
+  // 数字输入交由 handleMinuteInput 处理
 }
 
 const handleClear = () => {
