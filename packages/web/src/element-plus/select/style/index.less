@@ -16,3 +16,12 @@
     height: var(--u-select-item-size);
   }
 }
+
+.u-select__transparent {
+  .el-select__wrapper {
+    box-shadow: none;
+    &.is-focused {
+      box-shadow: 0 0 0 1px var(--el-color-primary);
+    }
+  }
+}
