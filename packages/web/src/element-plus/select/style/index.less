@@ -19,6 +19,9 @@
     line-height: var(--u-select-item-size);
     height: var(--u-select-item-size);
   }
+}
+
+.u-select {
   // 选择项样式
   .el-select__selected-item {
     display: flex;
@@ -28,7 +31,8 @@
 
 .u-select__transparent {
   .el-select__wrapper {
-    background-color: transparent;
+    box-shadow: none;
+    background-color: var(--color-fill-2);
     &.is-hovering:not(.is-focused) {
       box-shadow: none;
       background-color: var(--color-fill-3);
