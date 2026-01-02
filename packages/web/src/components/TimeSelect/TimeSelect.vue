@@ -446,22 +446,17 @@ const handleMinuteKeyDown = (event: KeyboardEvent) => {
 }
 
 const handleClear = () => {
-  modelValue.value = '00:00'
+  modelValue.value = ''
   emit('change', '')
   emit('clear')
 
-  // 清除时隐藏下拉框
-  dropdownVisible.value = false
+  // 重置输入缓冲区
+  hourInputBuffer = ''
+  minuteInputBuffer = ''
 
-  // 延迟聚焦，确保清除操作完成后再聚焦
+  // 保持下拉框显示状态，聚焦到小时部分
   nextTick(() => {
-    inputRef.value?.focus()
-    // 聚焦后显示下拉框
-    setTimeout(() => {
-      if (focused.value) {
-        dropdownVisible.value = true
-      }
-    }, 50)
+    selectHourPart()
   })
 }
 
