@@ -21,8 +21,6 @@
     display: flex;
     align-items: center;
     border-radius: 4px;
-    transition: border-color 0.2s cubic-bezier(0.645, 0.045, 0.355, 1),
-                background-color 0.2s linear;
     &:hover {
       background-color: var(--u-color-fill-2);
     }
@@ -82,7 +80,7 @@
     text-align: center;
     outline: none;
     cursor: text;
-    transition: all 0.2s ease;
+    //transition: all 0.2s ease;
     font-family: inherit;
     font-size: inherit;
     color: inherit;
@@ -157,7 +155,6 @@
     cursor: pointer;
     font-size: 14px;
     color: var(--u-text-color);
-    transition: background-color 250ms linear;
     &:hover {
       color: #ffffff;
       background-color: rgba(var(--blue-6));
@@ -170,22 +167,4 @@
       }
     }
   }
-}
-
-// 下拉动画
-.time-select-dropdown-enter-active,
-.time-select-dropdown-leave-active {
-  transition: all 0.2s ease;
-}
-
-.time-select-dropdown-enter-from,
-.time-select-dropdown-leave-to {
-  opacity: 0;
-  transform: translateY(-10px);
-}
-
-.time-select-dropdown-enter-to,
-.time-select-dropdown-leave-from {
-  opacity: 1;
-  transform: translateY(0);
 }

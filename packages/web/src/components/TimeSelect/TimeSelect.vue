@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { ref, computed, nextTick } from 'vue'
+import { ref, computed, nextTick, watch, onBeforeUnmount, type CSSProperties } from 'vue'
 import type { TimeSelectProps, TimeSelectEmits, TimeSelectExpose } from '@'
-import { Scrollbar, type ScrollbarInstance } from '../Scrollbar';
+import { Scrollbar, type ScrollbarInstance } from '../Scrollbar'
 
 // 定义组件选项
 defineOptions({
@@ -24,18 +24,82 @@ const props = withDefaults(defineProps<TimeSelectProps>(), {
   end: '23:30',
   step: '00:15',
   format: 'HH:mm',
+  teleport: true,
 })
 
 // 定义 emits
 const emit = defineEmits<TimeSelectEmits>()
 
 // 响应式数据
-const timeSelectRef = ref<HTMLDivElement>();
+const timeSelectRef = ref<HTMLDivElement>()
 const inputRef = ref<HTMLInputElement>()
+const inputWrapperRef = ref<HTMLDivElement>()
 const dropdownVisible = ref(false)
 const focused = ref(false)
-const scrollbarRef = ref<ScrollbarInstance>();
+const scrollbarRef = ref<ScrollbarInstance>()
 const justSelected = ref(false) // 标记是否刚刚选择了选项
+
+// 下拉菜单位置（用于 teleport 模式）
+const dropdownStyle = ref<CSSProperties>({
+  top: '0px',
+  left: '0px',
+  width: '0px',
+  position: 'fixed',
+})
+
+// 计算下拉菜单位置
+const updateDropdownPosition = () => {
+  if (!props.teleport || !inputWrapperRef.value) return
+  const rect = inputWrapperRef.value.getBoundingClientRect()
+  dropdownStyle.value = {
+    top: `${rect.bottom + 4}px`,
+    left: `${rect.left}px`,
+    width: `${rect.width}px`,
+    position: 'fixed' as const,
+  }
+}
+
+// 监听下拉框显示状态，更新位置
+watch(dropdownVisible, (visible) => {
+  if (visible && props.teleport) {
+    nextTick(updateDropdownPosition)
+  }
+})
+
+// 监听滚动和窗口大小变化，更新位置
+let scrollHandler: (() => void) | null = null
+let resizeHandler: (() => void) | null = null
+
+watch(dropdownVisible, (visible) => {
+  if (visible && props.teleport) {
+    scrollHandler = () => {
+      if (dropdownVisible.value) {
+        updateDropdownPosition()
+      }
+    }
+    resizeHandler = scrollHandler
+    window.addEventListener('scroll', scrollHandler, true)
+    window.addEventListener('resize', resizeHandler)
+  } else {
+    if (scrollHandler) {
+      window.removeEventListener('scroll', scrollHandler, true)
+      scrollHandler = null
+    }
+    if (resizeHandler) {
+      window.removeEventListener('resize', resizeHandler)
+      resizeHandler = null
+    }
+  }
+})
+
+onBeforeUnmount(() => {
+  if (scrollHandler) {
+    window.removeEventListener('scroll', scrollHandler, true)
+  }
+  if (resizeHandler) {
+    window.removeEventListener('resize', resizeHandler)
+  }
+})
 
 // 时间部分选择状态
 const selectedPart = ref<'hour' | 'minute' | null>(null)
@@ -55,11 +119,15 @@ const minuteDisplay = computed(() => {
   return minute || '--'
 })
 
-
 const modelValue = defineModel<string>('modelValue', {})
 
 const showClearButton = computed(() => {
-  return props.clearable && !props.disabled && modelValue.value && (focused.value || dropdownVisible.value)
+  return (
+    props.clearable &&
+    !props.disabled &&
+    modelValue.value &&
+    (focused.value || dropdownVisible.value)
+  )
 })
 
 // 生成时间选项列表
@@ -108,7 +176,7 @@ function parseTimeNumberObj(timeStr: string) {
   if (!match) return null
   return {
     hours: parseInt(match[1], 10),
-    minutes: parseInt(match[2], 10)
+    minutes: parseInt(match[2], 10),
   }
 }
 function parseTimeStrObj(timeStr: string = '') {
@@ -156,16 +224,15 @@ function isTimeInRange(timeStr: string) {
   return true
 }
 
-
 // 选择小时部分
 const selectHourPart = () => {
-  selectedPart.value = 'hour';
+  selectedPart.value = 'hour'
   hourRef.value?.focus()
 }
 
 // 选择分钟部分
 const selectMinutePart = () => {
-  selectedPart.value = 'minute';
+  selectedPart.value = 'minute'
   minuteRef.value?.focus()
 }
 
@@ -235,22 +302,23 @@ const updateTimeValue = (part: 'hour' | 'minute', value: string) => {
   } else {
     newValue = `${currentHour || '00'}:${value}`
   }
-  modelValue.value = newValue;
+  modelValue.value = newValue
   emit('change', newValue)
 
   if (timeSelectRef.value) {
-    const optionDomList: HTMLDivElement[] =
-      Array.from(timeSelectRef.value.querySelectorAll('.time-select__option'));
-    const timeStrObj = parseTimeStrObj(newValue);
-    const optionDom = optionDomList.find(item => {
-      const value = item.getAttribute('data-value');
+    const optionDomList: HTMLDivElement[] = Array.from(
+      timeSelectRef.value.querySelectorAll('.time-select__option'),
+    )
+    const timeStrObj = parseTimeStrObj(newValue)
+    const optionDom = optionDomList.find((item) => {
+      const value = item.getAttribute('data-value')
       if (value) {
         if (timeStrObj?.hours && value.split(':')[0] === timeStrObj.hours.padStart(2, '0')) {
-          return true;
+          return true
         }
       }
-      return false;
-    });
+      return false
+    })
     if (scrollbarRef.value && optionDom) {
       scrollbarRef.value.scrollTop(optionDom.offsetTop)
     }
@@ -266,15 +334,19 @@ const handleHourFocus = () => {
 
 const handleHourBlur = () => {
   // 延迟处理失焦，允许其他部分获得焦点或下拉框点击
-  selectedPart.value = null;
+  selectedPart.value = null
   focused.value = false
-  autoFillTime();
+  autoFillTime()
 }
 
 const autoFillTime = () => {
   console.log('autoFillTime', modelValue.value)
   modelValue.value = formatTime(parseTimeStrObj(modelValue.value || ''))
-  console.log('autoFillTime',formatTime(parseTimeStrObj(modelValue.value || '')), parseTimeStrObj(modelValue.value || ''))
+  console.log(
+    'autoFillTime',
+    formatTime(parseTimeStrObj(modelValue.value || '')),
+    parseTimeStrObj(modelValue.value || ''),
+  )
 }
 
 // 分钟焦点事件
@@ -287,15 +359,15 @@ const handleMinuteFocus = () => {
 const handleMinuteBlur = () => {
   // 延迟处理失焦，允许其他部分获得焦点或下拉框点击
   selectedPart.value = null
-  focused.value = false;
-  autoFillTime();
+  focused.value = false
+  autoFillTime()
 }
 
 // 小时键盘事件
 const handleHourKeyDown = (event: KeyboardEvent) => {
   if (event.key === 'Tab') {
     event.preventDefault()
-    selectMinutePart();
+    selectMinutePart()
   } else if (event.key === 'ArrowRight') {
     event.preventDefault()
     selectMinutePart()
@@ -304,7 +376,7 @@ const handleHourKeyDown = (event: KeyboardEvent) => {
     dropdownVisible.value = !dropdownVisible.value
   } else if (event.key >= '0' && event.key <= '9') {
     // 判断按下的是否是数字
-    const timeStrObj = parseTimeStrObj(modelValue.value);
+    const timeStrObj = parseTimeStrObj(modelValue.value)
     console.log('timeStrObj?.hours.length', timeStrObj?.hours.length)
     if (timeStrObj?.hours.length === 2) {
       modelValue.value = `'':${timeStrObj.minutes}`
@@ -316,7 +388,7 @@ const handleHourKeyDown = (event: KeyboardEvent) => {
 const handleMinuteKeyDown = (event: KeyboardEvent) => {
   if (event.key === 'Tab') {
     event.preventDefault()
-    selectHourPart();
+    selectHourPart()
   } else if (event.key === 'ArrowLeft') {
     event.preventDefault()
     selectHourPart()
@@ -325,13 +397,12 @@ const handleMinuteKeyDown = (event: KeyboardEvent) => {
     dropdownVisible.value = !dropdownVisible.value
   } else if (event.key >= '0' && event.key <= '9') {
     // 判断按下的是否是数字
-    const timeStrObj = parseTimeStrObj(modelValue.value);
+    const timeStrObj = parseTimeStrObj(modelValue.value)
     if (timeStrObj?.minutes.length === 2) {
       modelValue.value = `${timeStrObj.hours}:''`
     }
   }
 }
-
 
 const handleClear = () => {
   modelValue.value = '00:00'
@@ -352,7 +423,6 @@ const handleClear = () => {
     }, 50)
   })
 }
-
 
 const handleOptionClick = (option: string) => {
   modelValue.value = option
@@ -382,23 +452,23 @@ const blur = () => {
   selectedPart.value = null
 }
 
-let focusinTime = 0;
-let focusinTimer: null | number | any = null;
+let focusinTime = 0
+let focusinTimer: null | number | any = null
 const handleFocusin = () => {
-  focusinTime++;
-  dropdownVisible.value = true;
+  focusinTime++
+  dropdownVisible.value = true
 }
 const handleFocusout = () => {
   if (focusinTimer) {
-    clearTimeout(focusinTimer);
+    clearTimeout(focusinTimer)
   }
-  const now = focusinTime + 1;
-  focusinTime = now;
+  const now = focusinTime + 1
+  focusinTime = now
   focusinTimer = setTimeout(() => {
     if (now === focusinTime) {
       dropdownVisible.value = false
     }
-  }, 100);
+  }, 100)
 }
 defineExpose<TimeSelectExpose>({
   focus,
@@ -407,16 +477,22 @@ defineExpose<TimeSelectExpose>({
 </script>
 
 <template>
-  <div class="time-select"
-       :class="{ 'time-select--disabled': props.disabled, 'time-select--border': props.border }">
-    <div class="time-select__input-wrapper"
-         @focusin="handleFocusin"
-         @focusout="handleFocusout">
+  <div
+    class="time-select"
+    :class="{ 'time-select--disabled': props.disabled, 'time-select--border': props.border }"
+  >
+    <div
+      ref="inputWrapperRef"
+      class="time-select__input-wrapper"
+      @focusin="handleFocusin"
+      @focusout="handleFocusout"
+    >
       <!-- 前缀图标 -->
-      <div v-if="props.prefixIcon"
-           class="time-select__prefix">
+      <div v-if="props.prefixIcon" class="time-select__prefix">
         <svg class="time-select__icon" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/>
+          <path
+            d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"
+          />
         </svg>
       </div>
 
@@ -441,7 +517,9 @@ defineExpose<TimeSelectExpose>({
           @blur="handleHourBlur"
           @keydown="handleHourKeyDown"
           @click.stop="selectHourPart"
-        >{{ hourDisplay }}</div>
+        >
+          {{ hourDisplay }}
+        </div>
         <span class="time-select__separator">:</span>
         <div
           ref="minuteRef"
@@ -453,7 +531,9 @@ defineExpose<TimeSelectExpose>({
           @blur="handleMinuteBlur"
           @keydown="handleMinuteKeyDown"
           @click.stop="selectMinutePart"
-        >{{ minuteDisplay }}</div>
+        >
+          {{ minuteDisplay }}
+        </div>
       </div>
 
       <!-- 清除按钮 -->
@@ -464,35 +544,43 @@ defineExpose<TimeSelectExpose>({
         @click.prevent="handleClear"
       >
         <svg class="time-select__icon" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11H7v-2h10v2z"/>
+          <path
+            d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11H7v-2h10v2z"
+          />
         </svg>
       </div>
     </div>
 
     <!-- 下拉选项 -->
-    <transition name="time-select-dropdown">
-      <div
-        v-if="dropdownVisible && !props.disabled"
-        class="time-select__dropdown"
-        ref="timeSelectRef"
-      >
-        <Scrollbar ref="scrollbarRef"
-                   :size="props.size === 'small' ? 'small' : 'default'"
-                   class="time-select__options">
-          <div
-            v-for="option in timeOptions"
-            :key="option"
-            class="time-select__option"
-            :class="{
-              'time-select__option--selected': option === formatTime(parseTimeStrObj(modelValue)),
-            }"
-            :data-value="option"
-            @click="handleOptionClick(option)"
+    <Teleport to="body" :disabled="!props.teleport">
+      <transition name="time-select-dropdown">
+        <div
+          v-if="dropdownVisible && !props.disabled"
+          class="time-select__dropdown"
+          :class="{ 'time-select__dropdown--teleport': props.teleport }"
+          :style="props.teleport ? dropdownStyle : undefined"
+          ref="timeSelectRef"
+        >
+          <Scrollbar
+            ref="scrollbarRef"
+            :size="props.size === 'small' ? 'small' : 'default'"
+            class="time-select__options"
           >
-            {{ option }}
-          </div>
-        </Scrollbar>
-      </div>
-    </transition>
+            <div
+              v-for="option in timeOptions"
+              :key="option"
+              class="time-select__option"
+              :class="{
+                'time-select__option--selected': option === formatTime(parseTimeStrObj(modelValue)),
+              }"
+              :data-value="option"
+              @click="handleOptionClick(option)"
+            >
+              {{ option }}
+            </div>
+          </Scrollbar>
+        </div>
+      </transition>
+    </Teleport>
   </div>
 </template>

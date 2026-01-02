@@ -32,11 +32,16 @@ export interface TimeSelectProps {
   /** 组件的空值配置 */
   emptyValues?: any[]
   /** 清空选项的值 */
-  valueOnClear?: string | number | boolean | Function;
+  valueOnClear?: string | number | boolean | Function
   /**
    * 是否有边框
    */
-  border?: boolean;
+  border?: boolean
+  /**
+   * 下拉菜单是否 teleport 到 body，解决在弹窗中下拉被截断的问题
+   * @default true
+   */
+  teleport?: boolean
 }
 
 export interface TimeSelectEmits {
