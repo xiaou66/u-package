@@ -7,21 +7,35 @@
     --u-select-item-size: 28px;
   }
   padding: 4px;
+  // 下拉容器样式
   .el-select-dropdown__list {
     padding: 0;
   }
+  // 下拉样式
   .el-select-dropdown__item {
+    display: flex;
+    align-items: center;
     border-radius: var(--u-radius-small);
     line-height: var(--u-select-item-size);
     height: var(--u-select-item-size);
+  }
+  // 选择项样式
+  .el-select__selected-item {
+    display: flex;
+    align-items: center;
   }
 }
 
 .u-select__transparent {
   .el-select__wrapper {
-    box-shadow: none;
+    background-color: transparent;
+    &.is-hovering:not(.is-focused) {
+      box-shadow: none;
+      background-color: var(--color-fill-3);
+    }
     &.is-focused {
       box-shadow: 0 0 0 1px var(--el-color-primary);
+      background-color: var(--color-fill-1);
     }
   }
 }
