@@ -62,6 +62,7 @@ const handleBack = () => {
       title="设置页面"
       subtitle="subtitle"
       size="small"
+      @back="() => {}"
     >
       <template #extra>
         <el-button>帮助</el-button>

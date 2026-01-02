@@ -9,49 +9,43 @@ const props = withDefaults(defineProps<PageHeaderProps>(), {
   size: 'default',
 })
 
-const buildClassPrefix = getBuildCurrentClassPrefix('page-header');
+const buildClassPrefix = getBuildCurrentClassPrefix('page-header')
 
 const pageHeaderClassList = computed(() => {
-  const classList: string[] = [buildClassPrefix()];
+  const classList: string[] = [buildClassPrefix()]
   if (props.size !== 'default') {
-    classList.push(buildClassPrefix(props.size));
+    classList.push(buildClassPrefix(props.size))
   }
-  return classList;
-});
+  return classList
+})
 
-defineSlots<PageHeaderSlots>();
+defineSlots<PageHeaderSlots>()
 
-defineEmits<PageHeaderEmits>();
+defineEmits<PageHeaderEmits>()
 
 const hasBack = computed(() => {
   return isEventExist('onBack')
-});
-
+})
 </script>
 
 <template>
   <div :class="pageHeaderClassList">
-    <div  class="flex items-center"
-          :class="buildClassPrefix('header')">
-      <slot v-if="hasBack || $slots.prefix"
-            name="prefix">
-        <el-button :class="buildClassPrefix('header', 'back')"
-                   :icon="'i-p-left'"
-                   @click="$emit('back')"
-                   link>
+    <div class="flex items-center" :class="buildClassPrefix('header')">
+      <slot v-if="hasBack || $slots.prefix" name="prefix">
+        <el-button :class="buildClassPrefix('header', 'back')" @click="$emit('back')" link>
+          <!-- safelist: i-u-left -->
+          <i class="i-u-left"></i>
         </el-button>
       </slot>
       <div :class="buildClassPrefix('title')">
         <slot name="title">{{ title }}</slot>
       </div>
-      <el-divider :class="buildClassPrefix('divider')"
-                  direction="vertical"></el-divider>
+      <el-divider :class="buildClassPrefix('divider')" direction="vertical"></el-divider>
       <div :class="buildClassPrefix('subtitle')">
         <slot name="subtitle">{{ subtitle }}</slot>
       </div>
     </div>
-    <div v-if="$slots.extra"
-         :class="buildClassPrefix('extra')">
+    <div v-if="$slots.extra" :class="buildClassPrefix('extra')">
       <slot name="extra"></slot>
     </div>
   </div>
