@@ -23,27 +23,42 @@
 }
 
 .u-select {
+  .el-select__wrapper {
+    --el-border-color: transparent;
+    --el-select-disabled-border: transparent;
+    transition: background-color 230ms linear;
+    background-color: var(--el-fill-color-light);
+    &:hover {
+      background: var(--u-color-fill-2);
+      --el-border-color: transparent;
+    }
+    &.is-hovering:not(.is-focused) {
+      box-shadow: none;
+    }
+    &.is-focused {
+      background-color: var(--u-color-fill-1);
+    }
+  }
+
   // 选择项样式
   .el-select__selected-item {
     display: flex;
     align-items: center;
   }
-  .el-select__wrapper {
-    padding-left: 4px;
-  }
-}
 
-.u-select__transparent {
   .el-select__wrapper {
-    box-shadow: none;
-    background-color: transparent;
-    &.is-hovering:not(.is-focused) {
-      box-shadow: none;
-      background-color: var(--color-fill-2);
-    }
-    &.is-focused {
-      box-shadow: 0 0 0 1px var(--el-color-primary);
-      background-color: var(--color-fill-1);
+    padding-left: 8px;
+  }
+  &__tag {
+    padding-left: 14px;
+  }
+
+  &.u-select__transparent {
+    .el-select__wrapper {
+      background-color: transparent;
+      &.is-hovering:not(.is-focused) {
+        background-color: var(--u-color-fill-2);
+      }
     }
   }
 }

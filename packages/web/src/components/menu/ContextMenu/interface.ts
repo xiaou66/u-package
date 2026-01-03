@@ -1,14 +1,14 @@
-export type TriggerEvent =  'click' | 'context-menu';
-export type ContextMenuSize = 'default' | 'small' | 'mini';
+export type TriggerEvent = 'click' | 'context-menu'
+export type ContextMenuSize = 'default' | 'small' | 'mini'
 
 /**
  * 菜单位置偏移量配置
  */
 export interface ContextMenuOffset {
   /** X轴偏移量，正数向右，负数向左 */
-  x?: number;
+  x?: number
   /** Y轴偏移量，正数向下，负数向上 */
-  y?: number;
+  y?: number
 }
 
 /**
@@ -20,42 +20,42 @@ export interface ContextMenuProps {
    * - 默认：`true`
    * - 设为 `false` 可用于需要在一次打开中进行多次交互的场景。
    */
-  hideOnSelect?: boolean;
+  hideOnSelect?: boolean
   /**
    * 触发菜单方式
    * - 默认：context-menu
    * - 可选 click: 点击 | context-menu: 右键菜单
    */
-  trigger?: TriggerEvent | TriggerEvent[];
+  trigger?: TriggerEvent | TriggerEvent[]
   /**
    * 菜单大小
    * - 默认：default
    * - 可选 default: 默认大小 | small: 小尺寸 | mini: 迷你尺寸
    */
-  size?: ContextMenuSize;
+  size?: ContextMenuSize
   /**
    * 到达边界偏移量，当计算到达边界时偏移的像素，可以对出现元素被遮挡进行微调
    * - 默认: { x: 0, y: 0 }
    */
-  boundaryOffset?: ContextMenuOffset;
+  boundaryOffset?: ContextMenuOffset
   /**
    * 禁用
    * - 默认: false
    * - 可选: true/false/一个推断函数
    */
-  disabled?: boolean | (() => boolean);
+  disabled?: boolean | (() => boolean)
 }
 
 export interface ContextMenuInstance {
   /**
    * 关闭右键菜单
    */
-  close: () => void;
+  close: () => void
   /**
    * 打开右键菜单
    * @param event 鼠标事件用于计算菜单位置
    */
-  openContextMenu: (event: MouseEvent) => void;
+  openContextMenu: (event: MouseEvent) => void
 }
 
 /**
@@ -68,19 +68,19 @@ export interface ContextMenuEmits {
    * @param value 该菜单项的值（来自 `ContextMenuItemProps.value`）
    * @param event 触发该选择的原生事件对象
    */
-  (e: 'select', value: any, event: Event): void;
+  (e: 'select', value: any, event: Event): void
 
   /**
    * 打开面板事件
    * @param e
    */
-  (e: 'open'): void;
+  (e: 'open'): void
 
   /**
    * 关闭面板事件
    * @param e
    */
-  (e: 'close'): void;
+  (e: 'close'): void
 }
 
 /**
@@ -88,21 +88,21 @@ export interface ContextMenuEmits {
  */
 export interface ContextMenuItemProps {
   /** 菜单项显示文案 */
-  label?: string;
+  label?: string
   /** 菜单项值，将在 `select` 事件中原样透传 */
-  value?: string | number;
+  value?: string | number
   /** 是否禁用该项，禁用后不响应点击，默认 `false` */
-  disabled?: boolean;
+  disabled?: boolean
 
   /**
    * 菜单项主题，可选 `default` | `danger`
    */
-  theme?: 'default' | 'danger';
+  theme?: 'default' | 'danger'
   /**
    * 图标类名或标识（与样式体系配合使用）。
    * 将作为类名挂载在图标容器上。
    */
-  icon?: string;
+  icon?: string
 }
 
 /**
@@ -116,7 +116,7 @@ export interface ContextMenuItemEmits {
    * @param value 该菜单项的值
    * @param event 原生事件对象
    */
-  (e: 'click', value: string | number | undefined, event: Event): void;
+  (e: 'click', value: string | number | undefined, event: Event): void
 }
 
 /**
@@ -124,7 +124,7 @@ export interface ContextMenuItemEmits {
  */
 export interface ContextMenuGroupProps {
   /** 分组标题，可选，存在时显示在组首 */
-  title?: string;
+  title?: string
 }
 
 /**
@@ -132,11 +132,11 @@ export interface ContextMenuGroupProps {
  */
 export interface ContextMenuSubmenuProps {
   /** 子菜单触发器显示文案 */
-  label: string;
+  label: string
   /** 是否禁用子菜单触发，默认 `false` */
-  disabled?: boolean;
+  disabled?: boolean
   /** 子菜单触发器图标类名或标识 */
-  icon?: string;
+  icon?: string
 }
 
 /**
@@ -150,5 +150,5 @@ export interface ContextMenuSubmenuEmits {
    * @param value 子菜单项值
    * @param event 原生事件对象
    */
-  (e: 'select', value: any, event: Event): void;
+  (e: 'select', value: any, event: Event): void
 }
