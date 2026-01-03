@@ -33,7 +33,7 @@ const collapsed = ref(true)
           >
             <div
               class="w-5 h-5 font-bold"
-              :class="collapsed ? 'i-p-expandLeft' : 'i-p-expandRight'"
+              :class="collapsed ? 'i-p-expand-left' : 'i-p-expand-right'"
             />
           </div>
           <LeftMenu

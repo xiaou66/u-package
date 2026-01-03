@@ -9,7 +9,7 @@ import transformerDirectives from '@unocss/transformer-directives'
 // 图标目录路径
 const iconDir = fileURLToPath(new URL('./src/assets/icon', import.meta.url))
 
-// 动态生成图标 safelist: 读取目录下所有 svg 文件，转换为 i-u-[文件名] 格式
+// 动态生成图标 safelist: 读取目录下所有 svg 文件，转换为 i-p-[文件名] 格式
 function generateIconSafelist(): string[] {
   try {
     const files = readdirSync(iconDir)
@@ -21,7 +21,7 @@ function generateIconSafelist(): string[] {
           .replace('.svg', '')
           .replace(/([a-z])([A-Z])/g, '$1-$2')
           .toLowerCase()
-        return `i-u-${name}`
+        return `i-p-${name}`
       })
   } catch (e) {
     console.warn('无法读取图标目录:', e)
@@ -49,8 +49,8 @@ export default defineConfig({
     // 图标预设
     presetIcons({
       collections: {
-        // 自定义图标集合 (使用 i-u-* 格式)
-        u: FileSystemIconLoader(iconDir, (svg) => {
+        // 自定义图标集合 (使用 i-p-* 格式)
+        p: FileSystemIconLoader(iconDir, (svg) => {
           const newSvg = svg
             .replace(/(<svg.*?fill=)"(?!none)(.*?)"/, '$1"currentColor"')
             .replace(/(<svg.*?stroke=)"(?!none)(.*?)"/, '$1"currentColor"')
