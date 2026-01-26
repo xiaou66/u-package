@@ -18,6 +18,7 @@ function toggleValue() {
 
 const value2 = ref('1')
 const value3 = ref(1)
+const value4 = ref([])
 </script>
 
 <template>
@@ -25,6 +26,16 @@ const value3 = ref(1)
     <h3>SwitchEnable 测试</h3>
     <p>当前值: {{ value }}</p>
 
+    <el-select v-model:model-value="value4" collapse-tags
+               collapse-tags-tooltip
+               multiple
+               :max-collapse-tags="1"
+               class="u-select u-select__tag"
+               popper-class="u-select-popper"
+               style="width: 100%" allow-create filterable>
+      <el-option :value="1">11</el-option>
+      <el-option :value="2">22</el-option>
+    </el-select>
     <br /><br />
     <el-button @click="toggleValue">手动切换值</el-button>
 

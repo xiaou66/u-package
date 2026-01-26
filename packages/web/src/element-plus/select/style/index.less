@@ -28,6 +28,7 @@
     --el-select-disabled-border: transparent;
     transition: background-color 230ms linear;
     background-color: var(--el-fill-color-light);
+
     &:hover {
       background: var(--u-color-fill-2);
       --el-border-color: transparent;
@@ -35,8 +36,18 @@
     &.is-hovering:not(.is-focused) {
       box-shadow: none;
     }
+
+    // 标签颜色
+    .el-select__selection .el-tag {
+      background: var(--color-bg-1);
+    }
+    // 当下拉选择器获取焦点
     &.is-focused {
-      background-color: var(--u-color-fill-1);
+      background-color: var(--color-bg-1);
+      // 标签颜色
+      .el-select__selection .el-tag {
+        background: var(--u-color-fill-2);
+      }
     }
   }
 
@@ -49,8 +60,12 @@
   .el-select__wrapper {
     padding-left: 8px;
   }
+
+  // 下拉列表存在 tag 情况
   &__tag {
-    padding-left: 14px;
+    .el-select__wrapper {
+      padding-left: 14px;
+    }
   }
 
   &.u-select__transparent {
