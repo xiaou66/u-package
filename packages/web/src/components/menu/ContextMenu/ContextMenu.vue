@@ -182,7 +182,7 @@ defineExpose<ContextMenuInstance>({
       <div
         v-if="visible"
         ref="menuRef"
-        :class="[buildClassPrefix('menu'), buildClassPrefix(`menu-${props.size}`)]"
+        :class="[buildClassPrefix(), buildClassPrefix('menu'), buildClassPrefix(`menu-${props.size}`)]"
         :style="menuStyle"
         @contextmenu.prevent
       >
