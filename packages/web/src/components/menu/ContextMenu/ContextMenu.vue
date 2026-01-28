@@ -2,15 +2,20 @@
 import { ref, reactive, nextTick, onMounted, onUnmounted, provide } from 'vue'
 import { getBuildCurrentClassPrefix, isFunction } from '@utils'
 
-import type { ContextMenuProps, ContextMenuEmits, TriggerEvent, ContextMenuInstance } from './interface'
-import type { JSX } from "vue/jsx-runtime";
+import type {
+  ContextMenuProps,
+  ContextMenuEmits,
+  TriggerEvent,
+  ContextMenuInstance,
+} from './interface'
+import type { JSX } from 'vue/jsx-runtime'
 
 const props = withDefaults(defineProps<ContextMenuProps>(), {
   hideOnSelect: true,
   trigger: 'context-menu',
   size: 'default',
   disabled: false,
-  boundaryOffset: () => ({ x: 0, y: 0 })
+  boundaryOffset: () => ({ x: 0, y: 0 }),
 })
 
 const emit = defineEmits<ContextMenuEmits>()
@@ -25,21 +30,21 @@ const menuStyle = reactive({
 })
 
 function bindTriggerEvent() {
-  const triggerList: TriggerEvent[] = Array.isArray(props.trigger) ? props.trigger : [props.trigger];
-  const events: JSX.IntrinsicElements['div'] = {};
+  const triggerList: TriggerEvent[] = Array.isArray(props.trigger) ? props.trigger : [props.trigger]
+  const events: JSX.IntrinsicElements['div'] = {}
   if (triggerList.includes('click')) {
-    events.onClick = handleContextMenu;
+    events.onClick = handleContextMenu
   }
 
   if (triggerList.includes('context-menu')) {
-    events.onContextmenu = handleContextMenu;
+    events.onContextmenu = handleContextMenu
   }
-  return events;
+  return events
 }
 
 const handleContextMenu = (event: MouseEvent) => {
   if (props.disabled || (isFunction(props.disabled) && props.disabled())) {
-    return;
+    return
   }
 
   event.preventDefault()
@@ -169,11 +174,7 @@ defineExpose<ContextMenuInstance>({
 })
 </script>
 <template>
-  <div
-    ref="triggerRef"
-    :class="buildClassPrefix('trigger')"
-    v-bind="{ ...bindTriggerEvent() }"
-  >
+  <div ref="triggerRef" :class="buildClassPrefix('trigger')" v-bind="{ ...bindTriggerEvent() }">
     <slot />
   </div>
 
@@ -182,7 +183,11 @@ defineExpose<ContextMenuInstance>({
       <div
         v-if="visible"
         ref="menuRef"
-        :class="[buildClassPrefix(), buildClassPrefix('menu'), buildClassPrefix(`menu-${props.size}`)]"
+        :class="[
+          buildClassPrefix(),
+          buildClassPrefix('menu'),
+          buildClassPrefix(`menu-${props.size}`),
+        ]"
         :style="menuStyle"
         @contextmenu.prevent
       >
@@ -195,7 +200,7 @@ defineExpose<ContextMenuInstance>({
   <Teleport to="body">
     <div
       v-if="visible"
-      :class="buildClassPrefix('mask')"
+      :class="[buildClassPrefix(), buildClassPrefix('mask')]"
       @click="handleMaskClick"
       @contextmenu.prevent="handleMaskClick"
     />
