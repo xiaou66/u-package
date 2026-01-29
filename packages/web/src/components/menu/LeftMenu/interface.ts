@@ -20,9 +20,15 @@ export interface LeftMenuInstance {
  * 菜单项
  */
 export interface MenuItem {
+  id?: string;
   title: string;
   icon: string;
   menu?: boolean;
+  /**
+   * 单击事件
+   * @param e 事件
+   */
+  onClick?: (item: MenuRouterItem) => void;
 }
 export type MenuRouterItem = ((RouteRecord | RouteRecordRaw) & { meta: MenuItem });
 export type LoadRouterType = () => MenuRouterItem[];

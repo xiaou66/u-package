@@ -47,7 +47,11 @@ onMounted(() => {
 })
 
 function go(item: MenuRouterItem) {
-  router.push({ name: item.name });
+  if (item.meta.onClick) {
+    item.meta.onClick(item);
+  } else {
+    router.push({ name: item.name });
+  }
 }
 
 // 获取有效的子菜单项（过滤出带有 meta.menu 的子路由）
@@ -115,9 +119,10 @@ defineExpose<LeftMenuInstance>({
         <el-menu-item
           v-else
           :index="String(menuItem.name)"
+          :id="menuItem.meta?.id || ''"
           @click="go(menuItem)">
-          <el-icon :class="menuItem.meta.icon"></el-icon>
-          <span>{{ menuItem.meta.title }}</span>
+          <el-icon class="icon" :class="menuItem.meta.icon"></el-icon>
+          <span class="title">{{ menuItem.meta.title }}</span>
         </el-menu-item>
       </template>
     </el-menu>

@@ -21,4 +21,13 @@ function handleLoadRouter() {
 body {
   overflow: hidden;
 }
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+  will-change: transform;
+}
+
 </style>

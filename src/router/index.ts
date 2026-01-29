@@ -115,6 +115,30 @@ export const routes: MenuRouterItem[] = [
       icon: 'i-p-star',
       menu: true
     }
+  },
+  {
+    path: '/syncData',
+    name: 'syncData',
+    component: () => import('../views/XuPrefixTest.vue'),
+    meta: {
+      id: 'left-menu-sync-data',
+      title: 'XU 前缀测试',
+      icon: 'i-p-left',
+      menu: true,
+      onClick(item) {
+        const element = document.getElementById('left-menu-sync-data');
+        if (element) {
+          const icon = element.querySelector('.icon');
+          if (icon) {
+            icon.classList.add('spin')
+          }
+          setTimeout(() => {
+            icon?.classList.remove('spin')
+          }, 1000)
+        }
+        console.log('left-menu-sync-data', item)
+      },
+    }
   }
 ];
 
