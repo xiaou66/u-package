@@ -7,3 +7,4 @@ export * from './message-box';
 export * from './collapse';
 export * from './input';
 export * from './message'
+export * from './tabs';

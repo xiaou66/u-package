@@ -141,4 +141,10 @@ export interface ScrollbarInstance {
    * @param {number} left
    */
   scrollLeft: (left: number) => void;
+  /**
+   * @zh 重新计算滚动条可见性和尺寸
+   * @en Recalculate scrollbar visibility and thumb metrics
+   * @public
+   */
+  update: () => void;
 }

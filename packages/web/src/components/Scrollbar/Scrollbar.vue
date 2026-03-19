@@ -240,11 +240,21 @@ const scrollLeft = (left: number) => {
   });
 };
 
+/**
+ * @zh 手动触发滚动条尺寸重算
+ * @en Manually recompute scrollbar metrics
+ * @public
+ */
+const update = () => {
+  getContainerSize();
+};
+
 // 暴露公共方法
 defineExpose<ScrollbarInstance>({
   scrollTo,
   scrollTop,
   scrollLeft,
+  update,
 });
 </script>
 <template>
