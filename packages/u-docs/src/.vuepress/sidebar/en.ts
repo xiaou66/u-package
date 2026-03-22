@@ -1,26 +1,31 @@
 import { sidebar } from "vuepress-theme-hope";
 
 export const enSidebar = sidebar({
-  "/": [
-    "",
-    "portfolio",
+  "/packages/u-styles/": [
     {
-      text: "Demo",
-      icon: "laptop-code",
-      prefix: "demo/",
-      link: "demo/",
-      children: "structure",
-    },
-    {
-      text: "Docs",
+      text: "Overview",
       icon: "book",
-      prefix: "guide/",
-      children: "structure",
+      link: "/packages/u-styles/",
     },
     {
-      text: "Slides",
-      icon: "person-chalkboard",
-      link: "https://ecosystem.vuejs.press/plugins/markdown/revealjs/demo.html",
+      text: "Usage",
+      icon: "code",
+      link: "/packages/u-styles/usage/",
+    },
+    {
+      text: "CSS Variables",
+      icon: "hashtag",
+      link: "/packages/u-styles/css-variables/",
+    },
+    {
+      text: "Architecture",
+      icon: "diagram-project",
+      link: "/packages/u-styles/architecture/",
+    },
+    {
+      text: "Maintenance",
+      icon: "gears",
+      link: "/packages/u-styles/maintenance/",
     },
   ],
 });

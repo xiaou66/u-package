@@ -1,26 +1,31 @@
 import { sidebar } from "vuepress-theme-hope";
 
 export const zhSidebar = sidebar({
-  "/zh/": [
-    "",
-    "portfolio",
+  "/zh/packages/u-styles/": [
     {
-      text: "案例",
-      icon: "laptop-code",
-      prefix: "demo/",
-      link: "demo/",
-      children: "structure",
-    },
-    {
-      text: "文档",
+      text: "概览",
       icon: "book",
-      prefix: "guide/",
-      children: "structure",
+      link: "/zh/packages/u-styles/",
     },
     {
-      text: "幻灯片",
-      icon: "person-chalkboard",
-      link: "https://ecosystem.vuejs.press/zh/plugins/markdown/revealjs/demo.html",
+      text: "使用说明",
+      icon: "code",
+      link: "/zh/packages/u-styles/usage/",
+    },
+    {
+      text: "CSS 变量",
+      icon: "hashtag",
+      link: "/zh/packages/u-styles/css-variables/",
+    },
+    {
+      text: "架构设计",
+      icon: "diagram-project",
+      link: "/zh/packages/u-styles/architecture/",
+    },
+    {
+      text: "维护更新",
+      icon: "gears",
+      link: "/zh/packages/u-styles/maintenance/",
     },
   ],
 });
