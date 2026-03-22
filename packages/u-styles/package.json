@@ -1,0 +1,51 @@
+{
+  "name": "@xiaou66/u-styles",
+  "version": "0.0.1",
+  "description": "Shared style tokens (TS-first) and theme assets",
+  "main": "./dist/index.es.js",
+  "module": "./dist/index.es.js",
+  "types": "./dist/index.d.ts",
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist/**/*"
+  ],
+  "scripts": {
+    "build": "vite build && pnpm run build:tokens",
+    "build:tokens": "tsx \"./scripts/build-tokens.ts\"",
+    "dev": "vite",
+    "test:unit": "vitest run --config \"./vitest.config.ts\"",
+    "prepare": "pnpm run build",
+    "publish": "npm publish"
+  },
+  "author": "xiaou",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^22.15.32",
+    "typescript": "~5.8.0",
+    "vite": "npm:rolldown-vite@latest",
+    "vite-plugin-dts": "^4.5.4",
+    "tsx": "^4.20.5"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.es.js",
+      "default": "./dist/index.es.js"
+    },
+    "./tokens": {
+      "types": "./dist/tokens.d.ts",
+      "import": "./dist/tokens.es.js",
+      "default": "./dist/tokens.es.js"
+    },
+    "./runtime": {
+      "types": "./dist/runtime.d.ts",
+      "import": "./dist/runtime.es.js",
+      "default": "./dist/runtime.es.js"
+    },
+    "./theme.css": "./dist/theme.css",
+    "./theme.less": "./dist/theme.less",
+    "./package.json": "./package.json"
+  }
+}
