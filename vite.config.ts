@@ -13,6 +13,7 @@ import {fileURLToPath} from "node:url";
 export default defineConfig({
   server: {
     port: 7001,
+    host: '0.0.0.0',
   },
   plugins: [
     vue(),
