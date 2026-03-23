@@ -39,7 +39,7 @@
       "import": "./dist/index.es.js",
       "default": "./dist/index.es.js"
     },
-    "./style.css": "./dist/u-element.css",
+    "./style.css": "./dist/u-element-plus.css",
     "./collapse": {
       "types": "./dist/collapse/index.d.ts",
       "import": "./dist/collapse/index.es.js",

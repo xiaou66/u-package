@@ -67,5 +67,10 @@
     "vue-component-type-helpers": "^3.0.4",
     "vue-router": "^4.5.1",
     "vue-tsc": "^2.2.10"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
   }
 }
