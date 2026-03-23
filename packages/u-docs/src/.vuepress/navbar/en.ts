@@ -11,6 +11,11 @@ export const enNavbar = navbar([
         icon: "palette",
         link: "/packages/u-styles/",
       },
+      {
+        text: "u-element",
+        icon: "grid-2",
+        link: "/packages/u-element/",
+      },
     ],
   },
 ]);

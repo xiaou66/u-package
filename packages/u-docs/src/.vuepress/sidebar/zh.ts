@@ -28,4 +28,56 @@ export const zhSidebar = sidebar({
       link: "/zh/packages/u-styles/maintenance/",
     },
   ],
+  "/zh/packages/u-element/": [
+    {
+      text: "Select",
+      icon: "filter",
+      link: "/zh/packages/u-element/select/",
+    },
+    {
+      text: "Input",
+      icon: "keyboard",
+      link: "/zh/packages/u-element/input/",
+    },
+    {
+      text: "Dropdown",
+      icon: "angles-down",
+      link: "/zh/packages/u-element/dropdown/",
+    },
+    {
+      text: "Collapse",
+      icon: "layer-group",
+      link: "/zh/packages/u-element/collapse/",
+    },
+    {
+      text: "Drawer",
+      icon: "table-columns",
+      link: "/zh/packages/u-element/drawer/",
+    },
+    {
+      text: "Popover",
+      icon: "comment-dots",
+      link: "/zh/packages/u-element/popover/",
+    },
+    {
+      text: "Message",
+      icon: "message",
+      link: "/zh/packages/u-element/message/",
+    },
+    {
+      text: "Message Box",
+      icon: "rectangle-list",
+      link: "/zh/packages/u-element/message-box/",
+    },
+    {
+      text: "Radio Group",
+      icon: "toggle-on",
+      link: "/zh/packages/u-element/radio-group/",
+    },
+    {
+      text: "Tabs",
+      icon: "table-list",
+      link: "/zh/packages/u-element/tabs/",
+    },
+  ],
 });

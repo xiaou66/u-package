@@ -1,0 +1,20 @@
+html:not([theme-mode^="dark"]) {
+  .u-tabs {
+    .el-tabs__item {
+      &:hover, &.is-active {
+        color: var(--u-text-color-brand);
+      }
+    }
+    .el-tabs__active-bar {
+      background-color: var(--u-text-color-brand);
+    }
+  }
+}
+
+.u-tabs {
+  padding: 6px 15px;
+
+  .el-tabs__nav-wrap:after {
+    background-color: transparent;
+  }
+}

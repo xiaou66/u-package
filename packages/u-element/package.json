@@ -1,0 +1,95 @@
+{
+  "name": "@xiaou66/u-element",
+  "version": "0.0.1",
+  "description": "Lightweight Element Plus style extensions",
+  "type": "module",
+  "main": "./dist/index.es.js",
+  "module": "./dist/index.es.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist/**/*"
+  ],
+  "scripts": {
+    "build": "vite build && node ./scripts/postbuild-component-styles.mjs",
+    "dev": "vite",
+    "test:unit": "vitest run --config \"./vitest.config.ts\"",
+    "prepare": "pnpm run build"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.17",
+    "element-plus": "^2.13.0"
+  },
+  "dependencies": {
+    "@xiaou66/u-styles": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.32",
+    "element-plus": "^2.13.0",
+    "jsdom": "^26.1.0",
+    "less": "^4.4.0",
+    "typescript": "~5.8.0",
+    "vite": "npm:rolldown-vite@latest",
+    "vite-plugin-dts": "^4.5.4",
+    "vitest": "^3.2.4",
+    "vue": "^3.5.17"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.es.js",
+      "default": "./dist/index.es.js"
+    },
+    "./style.css": "./dist/u-element.css",
+    "./collapse": {
+      "types": "./dist/collapse/index.d.ts",
+      "import": "./dist/collapse/index.es.js",
+      "default": "./dist/collapse/index.es.js"
+    },
+    "./drawer": {
+      "types": "./dist/drawer/index.d.ts",
+      "import": "./dist/drawer/index.es.js",
+      "default": "./dist/drawer/index.es.js"
+    },
+    "./dropdown": {
+      "types": "./dist/dropdown/index.d.ts",
+      "import": "./dist/dropdown/index.es.js",
+      "default": "./dist/dropdown/index.es.js"
+    },
+    "./input": {
+      "types": "./dist/input/index.d.ts",
+      "import": "./dist/input/index.es.js",
+      "default": "./dist/input/index.es.js"
+    },
+    "./message": {
+      "types": "./dist/message/index.d.ts",
+      "import": "./dist/message/index.es.js",
+      "default": "./dist/message/index.es.js"
+    },
+    "./message-box": {
+      "types": "./dist/message-box/index.d.ts",
+      "import": "./dist/message-box/index.es.js",
+      "default": "./dist/message-box/index.es.js"
+    },
+    "./popover": {
+      "types": "./dist/popover/index.d.ts",
+      "import": "./dist/popover/index.es.js",
+      "default": "./dist/popover/index.es.js"
+    },
+    "./radio-group": {
+      "types": "./dist/radio-group/index.d.ts",
+      "import": "./dist/radio-group/index.es.js",
+      "default": "./dist/radio-group/index.es.js"
+    },
+    "./select": {
+      "types": "./dist/select/index.d.ts",
+      "import": "./dist/select/index.es.js",
+      "default": "./dist/select/index.es.js"
+    },
+    "./tabs": {
+      "types": "./dist/tabs/index.d.ts",
+      "import": "./dist/tabs/index.es.js",
+      "default": "./dist/tabs/index.es.js"
+    },
+    "./package.json": "./package.json"
+  }
+}

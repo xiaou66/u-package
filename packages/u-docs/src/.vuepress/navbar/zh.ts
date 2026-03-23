@@ -11,6 +11,11 @@ export const zhNavbar = navbar([
         icon: "palette",
         link: "/zh/packages/u-styles/",
       },
+      {
+        text: "u-element",
+        icon: "grid-2",
+        link: "/zh/packages/u-element/",
+      },
     ],
   },
 ]);

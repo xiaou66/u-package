@@ -1,0 +1,17 @@
+.is-message-box {
+  position: relative;
+}
+
+.top-message-box {
+  position: fixed !important;
+  top: 100px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  margin: 0 !important;
+}
+
+/* 或者覆盖外层 wrapper 的 flex 对齐 */
+.el-overlay.is-message-box:has(.top-message-box) {
+  align-items: flex-start !important;
+  padding-top: 100px;
+}

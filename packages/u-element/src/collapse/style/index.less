@@ -1,0 +1,28 @@
+.el-collapse.u-collapse {
+  border: none;
+  background-color: transparent;
+  .el-collapse-item {
+    border-radius: var(--u-radius-default);
+    border: 2px solid var(--u-color-neutral-2);
+    &:hover {
+      //background-color: #ffffff;
+      border: 2px solid var(--u-color-neutral-3);
+      .action {
+        opacity: 1;
+      }
+    }
+  }
+  .el-collapse-item__header {
+    padding: 0 13px 0 13px;
+    border-bottom: none;
+    background-color: transparent;
+  }
+  .el-collapse-item__wrap {
+    background: transparent;
+    border-bottom: none;
+  }
+  .el-collapse-item__content {
+    padding: 0 6px 6px 14px;
+    color: var(--u-text-color);
+  }
+}
