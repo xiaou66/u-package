@@ -96,7 +96,7 @@ Then consume variables in styles:
 
 Notes:
 - The generated CSS includes light values under `:root`.
-- Dark values are activated with `html[theme-mode="dark"]`.
+- Dark values are activated with `html[theme-mode="dark"]` or `html.dark`.
 - Legacy aliases are included for migration compatibility.
 
 ## Less Usage

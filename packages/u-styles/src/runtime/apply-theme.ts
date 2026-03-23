@@ -9,9 +9,10 @@ export function applyTheme(mode: ThemeMode, options: ApplyThemeOptions = {}) {
 
   if (mode === 'dark') {
     target.setAttribute('theme-mode', 'dark')
+    target.classList.add('dark')
     return
   }
 
   target.removeAttribute('theme-mode')
+  target.classList.remove('dark')
 }
-

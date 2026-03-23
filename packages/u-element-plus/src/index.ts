@@ -1,3 +1,4 @@
+import '@xiaou66/u-styles/dist/theme.css'
 export * from './radio-group'
 export * from './select'
 export * from './drawer'

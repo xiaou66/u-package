@@ -6,7 +6,7 @@ describe('buildThemeCss', () => {
     const css = buildThemeCss()
 
     expect(css).toContain(':root {')
-    expect(css).toContain('html[theme-mode="dark"] {')
+    expect(css).toContain('html[theme-mode="dark"], html.dark {')
 
     // primitives (light)
     expect(css).toContain('--red-1: 255, 236, 232;')
@@ -29,4 +29,3 @@ describe('buildThemeCss', () => {
     expect(css).not.toContain('--u-shadow-lg: var(--u-shadow-lg);')
   })
 })
-

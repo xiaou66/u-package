@@ -60,6 +60,8 @@ function buildLegacyAliasLines() {
   return lines
 }
 
+const DARK_THEME_SELECTOR = 'html[theme-mode="dark"], html.dark'
+
 export function buildThemeCss() {
   const lightLines: string[] = []
   lightLines.push(...buildPaletteLines('light'))
@@ -76,6 +78,5 @@ export function buildThemeCss() {
   darkLines.push(serializeVar('--u-bg-1', '0, 0, 0'))
   darkLines.push(...buildThemeLines(darkTheme))
 
-  return [serializeBlock(':root', lightLines), serializeBlock('html[theme-mode="dark"]', darkLines)].join('\n')
+  return [serializeBlock(':root', lightLines), serializeBlock(DARK_THEME_SELECTOR, darkLines)].join('\n')
 }
-

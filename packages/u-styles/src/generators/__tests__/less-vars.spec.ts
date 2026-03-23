@@ -6,8 +6,7 @@ describe('buildThemeLess', () => {
     const less = buildThemeLess()
 
     expect(less).toContain(':root {')
-    expect(less).toContain('html[theme-mode="dark"] {')
+    expect(less).toContain('html[theme-mode="dark"], html.dark {')
     expect(less).toContain('--u-text-color-primary: var(--u-text-primary);')
   })
 })
-

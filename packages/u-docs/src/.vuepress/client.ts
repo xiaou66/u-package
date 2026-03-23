@@ -1,6 +1,7 @@
 import { defineClientConfig } from "vuepress/client";
 import ElementPlus from "element-plus";
 import "element-plus/dist/index.css";
+import "element-plus/theme-chalk/dark/css-vars.css";
 
 import CssVariableTable from "./components/CssVariableTable.vue";
 import UElementCollapseDemo from "./components/UElementCollapseDemo.vue";
@@ -14,7 +15,28 @@ import UElementRadioGroupDemo from "./components/UElementRadioGroupDemo.vue";
 import UElementSelectDemo from "./components/UElementSelectDemo.vue";
 import UElementTabsDemo from "./components/UElementTabsDemo.vue";
 
+const syncElementPlusDarkClass = (): void => {
+  if (typeof document === "undefined") return;
+
+  const root = document.documentElement;
+
+  const applyThemeClass = (): void => {
+    root.classList.toggle("dark", root.getAttribute("data-theme") === "dark");
+  };
+
+  applyThemeClass();
+
+  const observer = new MutationObserver(applyThemeClass);
+  observer.observe(root, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
+};
+
 export default defineClientConfig({
+  setup() {
+    syncElementPlusDarkClass();
+  },
   enhance({ app }) {
     app.use(ElementPlus);
     app.component("CssVariableTable", CssVariableTable);
