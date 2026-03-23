@@ -1,7 +1,8 @@
-# Demo (Legacy Page)
+﻿# Demo (Legacy Page)
 
-This page is kept only for backward links.
+This route is kept for backward links only.
 
-The active demo is now embedded in:
+Use the current package docs instead:
 
-- [Select](/zh/packages/u-element/select/)
+- [u-element-plus Demo](/packages/u-element-plus/demo/)
+- [Select](/zh/packages/u-element-plus/select/)

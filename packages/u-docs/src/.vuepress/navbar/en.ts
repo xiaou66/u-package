@@ -12,9 +12,9 @@ export const enNavbar = navbar([
         link: "/packages/u-styles/",
       },
       {
-        text: "u-element",
+        text: "u-element-plus",
         icon: "grid-2",
-        link: "/packages/u-element/",
+        link: "/packages/u-element-plus/",
       },
     ],
   },

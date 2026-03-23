@@ -1,5 +1,5 @@
-<script setup lang="ts">
-import "@xiaou66/u-element/radio-group";
+﻿<script setup lang="ts">
+import "@xiaou66/u-element-plus/radio-group";
 
 import { ref } from "vue";
 
@@ -77,3 +77,4 @@ const value = ref("daily");
   font-weight: 600;
 }
 </style>
+

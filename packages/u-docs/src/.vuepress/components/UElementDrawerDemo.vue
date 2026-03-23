@@ -1,5 +1,5 @@
-<script setup lang="ts">
-import "@xiaou66/u-element/drawer";
+﻿<script setup lang="ts">
+import "@xiaou66/u-element-plus/drawer";
 
 import { ref } from "vue";
 
@@ -85,3 +85,4 @@ const visible = ref(true);
   color: var(--vp-c-text-1);
 }
 </style>
+

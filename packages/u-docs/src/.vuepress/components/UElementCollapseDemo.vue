@@ -1,5 +1,5 @@
-<script setup lang="ts">
-import "@xiaou66/u-element/collapse";
+﻿<script setup lang="ts">
+import "@xiaou66/u-element-plus/collapse";
 
 type DemoMode = "base" | "action";
 
@@ -109,3 +109,4 @@ const props = withDefaults(
   opacity: 1;
 }
 </style>
+

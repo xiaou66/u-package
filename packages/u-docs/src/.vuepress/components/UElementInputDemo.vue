@@ -1,5 +1,5 @@
-<script setup lang="ts">
-import "@xiaou66/u-element/input";
+﻿<script setup lang="ts">
+import "@xiaou66/u-element-plus/input";
 
 import { ref } from "vue";
 
@@ -106,3 +106,4 @@ const transparentValue = ref("表头筛选");
   font-weight: 600;
 }
 </style>
+

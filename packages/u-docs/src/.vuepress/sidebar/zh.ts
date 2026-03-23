@@ -28,56 +28,56 @@ export const zhSidebar = sidebar({
       link: "/zh/packages/u-styles/maintenance/",
     },
   ],
-  "/zh/packages/u-element/": [
+  "/zh/packages/u-element-plus/": [
     {
       text: "Select",
       icon: "filter",
-      link: "/zh/packages/u-element/select/",
+      link: "/zh/packages/u-element-plus/select/",
     },
     {
       text: "Input",
       icon: "keyboard",
-      link: "/zh/packages/u-element/input/",
+      link: "/zh/packages/u-element-plus/input/",
     },
     {
       text: "Dropdown",
       icon: "angles-down",
-      link: "/zh/packages/u-element/dropdown/",
+      link: "/zh/packages/u-element-plus/dropdown/",
     },
     {
       text: "Collapse",
       icon: "layer-group",
-      link: "/zh/packages/u-element/collapse/",
+      link: "/zh/packages/u-element-plus/collapse/",
     },
     {
       text: "Drawer",
       icon: "table-columns",
-      link: "/zh/packages/u-element/drawer/",
+      link: "/zh/packages/u-element-plus/drawer/",
     },
     {
       text: "Popover",
       icon: "comment-dots",
-      link: "/zh/packages/u-element/popover/",
+      link: "/zh/packages/u-element-plus/popover/",
     },
     {
       text: "Message",
       icon: "message",
-      link: "/zh/packages/u-element/message/",
+      link: "/zh/packages/u-element-plus/message/",
     },
     {
       text: "Message Box",
       icon: "rectangle-list",
-      link: "/zh/packages/u-element/message-box/",
+      link: "/zh/packages/u-element-plus/message-box/",
     },
     {
       text: "Radio Group",
       icon: "toggle-on",
-      link: "/zh/packages/u-element/radio-group/",
+      link: "/zh/packages/u-element-plus/radio-group/",
     },
     {
       text: "Tabs",
       icon: "table-list",
-      link: "/zh/packages/u-element/tabs/",
+      link: "/zh/packages/u-element-plus/tabs/",
     },
   ],
 });

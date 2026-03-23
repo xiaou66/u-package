@@ -1,5 +1,5 @@
-<script setup lang="ts">
-import "@xiaou66/u-element/message-box";
+﻿<script setup lang="ts">
+import "@xiaou66/u-element-plus/message-box";
 
 import { ElMessageBox } from "element-plus";
 
@@ -69,3 +69,4 @@ const openMessageBox = async () => {
   line-height: 1.4;
 }
 </style>
+

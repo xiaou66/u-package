@@ -1,5 +1,5 @@
-<script setup lang="ts">
-import "@xiaou66/u-element/select";
+﻿<script setup lang="ts">
+import "@xiaou66/u-element-plus/select";
 
 import { ref } from "vue";
 
@@ -151,3 +151,4 @@ const transparentValue = ref("input");
   font-weight: 600;
 }
 </style>
+

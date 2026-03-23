@@ -1,5 +1,5 @@
-<script setup lang="ts">
-import "@xiaou66/u-element/popover";
+﻿<script setup lang="ts">
+import "@xiaou66/u-element-plus/popover";
 
 </script>
 
@@ -108,3 +108,4 @@ import "@xiaou66/u-element/popover";
   line-height: 1.6;
 }
 </style>
+

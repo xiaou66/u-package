@@ -1,5 +1,5 @@
-<script setup lang="ts">
-import "@xiaou66/u-element/message";
+﻿<script setup lang="ts">
+import "@xiaou66/u-element-plus/message";
 
 import { ElMessage } from "element-plus";
 import { h } from "vue";
@@ -118,3 +118,4 @@ const showActionMessage = () => {
   background: transparent;
 }
 </style>
+

@@ -1,5 +1,5 @@
-<script setup lang="ts">
-import "@xiaou66/u-element/tabs";
+﻿<script setup lang="ts">
+import "@xiaou66/u-element-plus/tabs";
 
 import { ref } from "vue";
 
@@ -79,3 +79,4 @@ const active = ref("overview");
   line-height: 1.7;
 }
 </style>
+

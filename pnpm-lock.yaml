@@ -141,9 +141,9 @@ importers:
       '@vuepress/bundler-vite':
         specifier: 2.0.0-rc.26
         version: 2.0.0-rc.26(@types/node@24.12.0)(jiti@2.4.2)(less@4.4.0)(lightningcss@1.30.2)(sass-embedded@1.98.0)(sass@1.98.0)(tsx@4.21.0)(typescript@5.8.3)
-      '@xiaou66/u-element':
+      '@xiaou66/u-element-plus':
         specifier: workspace:*
-        version: link:../u-element
+        version: link:../u-element-plus
       element-plus:
         specifier: ^2.13.6
         version: 2.13.6(typescript@5.8.3)(vue@3.5.30(typescript@5.8.3))
@@ -160,7 +160,7 @@ importers:
         specifier: 2.0.0-rc.103
         version: 2.0.0-rc.103(@vuepress/bundler-vite@2.0.0-rc.26(@types/node@24.12.0)(jiti@2.4.2)(less@4.4.0)(lightningcss@1.30.2)(sass-embedded@1.98.0)(sass@1.98.0)(tsx@4.21.0)(typescript@5.8.3))(markdown-it@14.1.1)(sass-embedded@1.98.0)(sass@1.98.0)(typescript@5.8.3)(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.26(@types/node@24.12.0)(jiti@2.4.2)(less@4.4.0)(lightningcss@1.30.2)(sass-embedded@1.98.0)(sass@1.98.0)(tsx@4.21.0)(typescript@5.8.3))(typescript@5.8.3)(vue@3.5.30(typescript@5.8.3)))
 
-  packages/u-element:
+  packages/u-element-plus:
     dependencies:
       '@xiaou66/u-styles':
         specifier: workspace:*
@@ -171,7 +171,7 @@ importers:
         version: 22.16.5
       element-plus:
         specifier: ^2.13.0
-        version: 2.13.0(vue@3.5.30(typescript@5.8.3))
+        version: 2.13.6(typescript@5.8.3)(vue@3.5.30(typescript@5.8.3))
       jsdom:
         specifier: ^26.1.0
         version: 26.1.0
@@ -264,6 +264,10 @@ importers:
         version: 2.2.12(typescript@5.8.3)
 
   packages/web:
+    dependencies:
+      '@xiaou66/u-element-plus':
+        specifier: workspace:*
+        version: link:../u-element-plus
     devDependencies:
       '@iconify/utils':
         specifier: ^2.3.0
@@ -7941,16 +7945,6 @@ snapshots:
       - '@vue/composition-api'
       - vue
 
-  '@vueuse/core@10.11.1(vue@3.5.30(typescript@5.8.3))':
-    dependencies:
-      '@types/web-bluetooth': 0.0.20
-      '@vueuse/metadata': 10.11.1
-      '@vueuse/shared': 10.11.1(vue@3.5.30(typescript@5.8.3))
-      vue-demi: 0.14.10(vue@3.5.30(typescript@5.8.3))
-    transitivePeerDependencies:
-      - '@vue/composition-api'
-      - vue
-
   '@vueuse/core@12.0.0(typescript@5.8.3)':
     dependencies:
       '@types/web-bluetooth': 0.0.20
@@ -7997,13 +7991,6 @@ snapshots:
   '@vueuse/shared@10.11.1(vue@3.5.17(typescript@5.8.3))':
     dependencies:
       vue-demi: 0.14.10(vue@3.5.17(typescript@5.8.3))
-    transitivePeerDependencies:
-      - '@vue/composition-api'
-      - vue
-
-  '@vueuse/shared@10.11.1(vue@3.5.30(typescript@5.8.3))':
-    dependencies:
-      vue-demi: 0.14.10(vue@3.5.30(typescript@5.8.3))
     transitivePeerDependencies:
       - '@vue/composition-api'
       - vue
@@ -8443,26 +8430,6 @@ snapshots:
       memoize-one: 6.0.0
       normalize-wheel-es: 1.2.0
       vue: 3.5.17(typescript@5.8.3)
-    transitivePeerDependencies:
-      - '@vue/composition-api'
-
-  element-plus@2.13.0(vue@3.5.30(typescript@5.8.3)):
-    dependencies:
-      '@ctrl/tinycolor': 3.6.1
-      '@element-plus/icons-vue': 2.3.2(vue@3.5.30(typescript@5.8.3))
-      '@floating-ui/dom': 1.7.4
-      '@popperjs/core': '@sxzz/popperjs-es@2.11.7'
-      '@types/lodash': 4.17.20
-      '@types/lodash-es': 4.17.12
-      '@vueuse/core': 10.11.1(vue@3.5.30(typescript@5.8.3))
-      async-validator: 4.2.5
-      dayjs: 1.11.19
-      lodash: 4.17.21
-      lodash-es: 4.17.21
-      lodash-unified: 1.0.3(@types/lodash-es@4.17.12)(lodash-es@4.17.21)(lodash@4.17.21)
-      memoize-one: 6.0.0
-      normalize-wheel-es: 1.2.0
-      vue: 3.5.30(typescript@5.8.3)
     transitivePeerDependencies:
       - '@vue/composition-api'
 
@@ -10582,10 +10549,6 @@ snapshots:
   vue-demi@0.14.10(vue@3.5.17(typescript@5.8.3)):
     dependencies:
       vue: 3.5.17(typescript@5.8.3)
-
-  vue-demi@0.14.10(vue@3.5.30(typescript@5.8.3)):
-    dependencies:
-      vue: 3.5.30(typescript@5.8.3)
 
   vue-eslint-parser@10.2.0(eslint@9.31.0(jiti@2.4.2)):
     dependencies:

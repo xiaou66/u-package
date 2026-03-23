@@ -28,21 +28,21 @@ export const enSidebar = sidebar({
       link: "/packages/u-styles/maintenance/",
     },
   ],
-  "/packages/u-element/": [
+  "/packages/u-element-plus/": [
     {
       text: "Overview",
       icon: "book",
-      link: "/packages/u-element/",
+      link: "/packages/u-element-plus/",
     },
     {
       text: "Usage",
       icon: "code",
-      link: "/packages/u-element/usage/",
+      link: "/packages/u-element-plus/usage/",
     },
     {
       text: "Demo",
       icon: "play",
-      link: "/packages/u-element/demo/",
+      link: "/packages/u-element-plus/demo/",
     },
   ],
 });

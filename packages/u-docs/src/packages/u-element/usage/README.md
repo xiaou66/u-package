@@ -1,13 +1,14 @@
-# Usage (Legacy Page)
+﻿# Usage (Legacy Page)
 
-This page is kept for backward links and is no longer part of the active navigation.
+This route is kept for backward links only.
 
-Use the component docs page instead:
+Use the current package docs instead:
 
-- [Select](/zh/packages/u-element/select/)
+- [u-element-plus Usage](/packages/u-element-plus/usage/)
+- [Select](/zh/packages/u-element-plus/select/)
 
 Current import path:
 
 ```ts
-import "@xiaou66/u-element/select";
+import "@xiaou66/u-element-plus/select";
 ```

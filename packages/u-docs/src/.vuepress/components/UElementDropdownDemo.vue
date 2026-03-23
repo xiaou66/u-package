@@ -1,5 +1,5 @@
-<script setup lang="ts">
-import "@xiaou66/u-element/dropdown";
+﻿<script setup lang="ts">
+import "@xiaou66/u-element-plus/dropdown";
 
 type DemoMode = "base" | "small";
 
@@ -89,3 +89,4 @@ const props = withDefaults(
   line-height: 1.4;
 }
 </style>
+
