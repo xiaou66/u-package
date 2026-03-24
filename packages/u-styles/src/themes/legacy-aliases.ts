@@ -21,6 +21,10 @@ export const legacyAliasMap = {
   '--u-color-fill-2': 'var(--u-fill-default)',
   '--u-color-fill-3': 'var(--u-fill-strong)',
   '--u-color-fill-4': 'var(--u-fill-stronger)',
+  '--u-color-neutral-1': 'var(--u-color-fill-1)',
+  '--u-color-neutral-2': 'var(--u-color-fill-2)',
+  '--u-color-neutral-3': 'var(--u-color-fill-3)',
+  '--u-color-neutral-4': 'var(--u-color-fill-4)',
 
   '--u-radius-small': 'var(--u-radius-sm)',
   '--u-radius-default': 'var(--u-radius-md)',
