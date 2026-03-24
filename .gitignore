@@ -34,3 +34,4 @@ playwright-report/
 components.d.ts
 auto-imports.d.ts
 *local.*
+/.release-tarballs/
