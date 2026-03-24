@@ -1,6 +1,6 @@
 {
   "name": "@xiaou66/u-web-ui",
-  "version": "0.160.0",
+  "version": "0.160.4",
   "description": "web-ui",
   "main": "./dist/index.es.js",
   "module": "./dist/index.es.js",
@@ -18,7 +18,7 @@
     "build": "vite build",
     "dev": "vite",
     "prepare": "npm run build",
-    "publish": "npm publish"
+    "release:npm": "pnpm publish --no-git-checks"
   },
   "author": "xiaou",
   "license": "ISC",

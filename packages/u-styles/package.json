@@ -1,6 +1,6 @@
 {
   "name": "@xiaou66/u-styles",
-  "version": "0.0.2",
+  "version": "0.0.6",
   "description": "Shared style tokens (TS-first) and theme assets",
   "main": "./dist/index.es.js",
   "module": "./dist/index.es.js",
@@ -17,7 +17,7 @@
     "dev": "vite",
     "test:unit": "vitest run --config \"./vitest.config.ts\"",
     "prepare": "pnpm run build",
-    "publish": "npm publish"
+    "release:npm": "pnpm publish --no-git-checks"
   },
   "author": "xiaou",
   "license": "ISC",

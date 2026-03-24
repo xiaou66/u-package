@@ -1,6 +1,6 @@
 {
   "name": "@xiaou66/u-element-plus",
-  "version": "0.0.2",
+  "version": "0.0.6",
   "description": "Lightweight Element Plus style extensions",
   "type": "module",
   "main": "./dist/index.es.js",
@@ -17,7 +17,7 @@
     "dev": "vite",
     "test:unit": "vitest run --config \"./vitest.config.ts\"",
     "prepare": "pnpm run build",
-    "publish": "npm publish"
+    "release:npm": "pnpm publish --no-git-checks"
   },
   "peerDependencies": {
     "vue": "^3.5.17",

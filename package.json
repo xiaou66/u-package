@@ -11,6 +11,8 @@
     "preinstall": "npx only-allow pnpm",
     "dev": "vite",
     "build:web": "cd packages/web && pnpm run build",
+    "release:packages": "pnpm dlx tsx ./scripts/publish-packages.ts",
+    "release:packages:dry": "pnpm dlx tsx ./scripts/publish-packages.ts --dry-run",
     "build": "run-p type-check \"build-only {@}\" --",
     "preview": "vite preview",
     "test:unit": "vitest",

@@ -16,7 +16,7 @@
     "build:types": "tsc -p tsconfig.json --declaration --emitDeclarationOnly",
     "dev": "vite",
     "prepare": "npm run build",
-    "publish": "npm publish"
+    "release:npm": "pnpm publish --no-git-checks"
   },
   "author": "xiaou",
   "license": "ISC",
