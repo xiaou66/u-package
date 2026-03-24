@@ -1,6 +1,6 @@
 {
   "name": "@xiaou66/u-styles",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Shared style tokens (TS-first) and theme assets",
   "main": "./dist/index.es.js",
   "module": "./dist/index.es.js",

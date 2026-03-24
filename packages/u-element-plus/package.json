@@ -1,11 +1,14 @@
 {
   "name": "@xiaou66/u-element-plus",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Lightweight Element Plus style extensions",
   "type": "module",
   "main": "./dist/index.es.js",
   "module": "./dist/index.es.js",
   "types": "./dist/index.d.ts",
+  "publishConfig": {
+    "access": "public"
+  },
   "files": [
     "dist/**/*"
   ],
@@ -13,7 +16,8 @@
     "build": "vite build && node ./scripts/postbuild-component-styles.mjs",
     "dev": "vite",
     "test:unit": "vitest run --config \"./vitest.config.ts\"",
-    "prepare": "pnpm run build"
+    "prepare": "pnpm run build",
+    "publish": "npm publish"
   },
   "peerDependencies": {
     "vue": "^3.5.17",
