@@ -1,42 +1,54 @@
+import { normalizeUpstreamName } from '../upstream/normalize-name'
+
 export function serializeBlock(selector: string, lines: string[]) {
   const body = lines.map((line) => `  ${line}`).join('\n')
   return `${selector} {\n${body}\n}\n`
 }
 
-export function toCssVarName(parts: string[]) {
-  return `--u-${parts.join('-')}`
+export function toCssVarName(tokenKey: string) {
+  return `--u-${tokenKey}`
+}
+
+const VENDOR_CSS_VAR_REF_RE = /var\(\s*~?\s*'@\{(?:upstream-cssvars-prefix|upstream-vars-prefix)\}-(?<name>[a-z0-9-]+)'\s*\)/gi
+const CSS_VAR_REF_RE = /var\(\s*--(?<name>u-[a-z0-9-]+|[a-z0-9-]+)\s*\)/gi
+const LESS_VAR_DECLARATION_RE =
+  /^\s*@(?<name>[a-z0-9-]+)\s*:\s*(?<value>[\s\S]*?);\s*(?:(?:\/\/.*)|(?:\/\*[\s\S]*?\*\/))?\s*$/gim
+
+function normalizeLessReferences(value: string) {
+  return value
+    .replace(VENDOR_CSS_VAR_REF_RE, (_, name: string) => `@${name}`)
+    .replace(CSS_VAR_REF_RE, (_, name: string) => {
+      const rawName = name.startsWith('u-') ? name.slice(2) : name
+      return `@${normalizeUpstreamName(rawName)}`
+    })
+}
+
+export function normalizeLessValue(value: string) {
+  return normalizeLessReferences(value).replace(/\s+/g, ' ').trim()
 }
 
 export function serializeVar(name: string, value: string) {
-  return `${name}: ${value};`
+  return `${name}: ${normalizeLessReferences(value)};`
 }
 
-export function isSelfReferentialAlias(variableName: string, value: string) {
-  const normalized = value.trim().replace(/\s+/g, '')
-  return normalized === `var(${variableName})`
+export interface LessDeclaration {
+  name: string
+  value: string
 }
 
-export function flattenLeafEntries(obj: unknown) {
-  const out: Array<{ path: string[]; value: string }> = []
-
-  function walk(node: unknown, path: string[]) {
-    if (!node || typeof node !== 'object') return
-    const record = node as Record<string, unknown>
-
-    for (const key of Object.keys(record).sort()) {
-      const next = record[key]
-      const nextPath = [...path, key]
-
-      if (next && typeof next === 'object') {
-        walk(next, nextPath)
-        continue
-      }
-
-      out.push({ path: nextPath, value: String(next) })
-    }
-  }
-
-  walk(obj, [])
-  return out
+export function extractLessDeclarations(source: string): LessDeclaration[] {
+  return Array.from(source.matchAll(LESS_VAR_DECLARATION_RE)).map((match) => ({
+    name: match.groups?.name ?? '',
+    value: (match.groups?.value ?? '').trim(),
+  }))
 }
 
+export function formatLessPrelude(source: string) {
+  return extractLessDeclarations(source)
+    .map((declaration) => serializeVar(`@${declaration.name}`, declaration.value))
+    .join('\n')
+}
+
+export function formatResolvedDeclaration(name: string, value: string) {
+  return serializeVar(name, value)
+}

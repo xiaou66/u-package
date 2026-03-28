@@ -68,4 +68,5 @@ description: 了解 u-styles 的定位、输出产物、事实来源和文档入
 - 需要查看支持的接入方式时，读 [使用说明](/zh/packages/u-styles/usage/)
 - 需要理解 token 分层和主题模型时，读 [架构设计](/zh/packages/u-styles/architecture/)
 - 需要改 token、主题或兼容别名时，读 [维护更新](/zh/packages/u-styles/maintenance/)
-
+- 需要查看 legacy 变量如何映射到当前产物时，读 [Legacy 变量映射](/zh/packages/u-styles/legacy-theme-variable-mapping/)
+- 需要查看跨项目批量替换规则和校验清单时，读 [正则替换清单](/zh/packages/u-styles/legacy-theme-regex-replace-checklist/)

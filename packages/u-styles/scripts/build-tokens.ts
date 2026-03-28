@@ -3,13 +3,19 @@ import { resolve } from 'node:path'
 
 import { buildThemeCss } from '../src/generators/css-vars'
 import { buildThemeLess } from '../src/generators/less-vars'
+import { verifyOutput } from '../src/pipeline/verify/verify-output'
 
 async function main() {
   const distDir = resolve(process.cwd(), 'dist')
   await mkdir(distDir, { recursive: true })
 
-  await writeFile(resolve(distDir, 'theme.css'), `${buildThemeCss()}\n`, 'utf8')
-  await writeFile(resolve(distDir, 'theme.less'), `${buildThemeLess()}\n`, 'utf8')
+  const themeCss = await buildThemeCss()
+  const themeLess = await buildThemeLess()
+
+  verifyOutput({ themeCss, themeLess })
+
+  await writeFile(resolve(distDir, 'theme.css'), `${themeCss}\n`, 'utf8')
+  await writeFile(resolve(distDir, 'theme.less'), `${themeLess}\n`, 'utf8')
 }
 
 main().catch((err) => {
@@ -17,4 +23,3 @@ main().catch((err) => {
   console.error(err)
   process.exitCode = 1
 })
-

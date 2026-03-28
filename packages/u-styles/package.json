@@ -1,33 +1,10 @@
 {
   "name": "@xiaou66/u-styles",
-  "version": "0.0.7",
-  "description": "Shared style tokens (TS-first) and theme assets",
+  "version": "0.0.14",
+  "description": "",
   "main": "./dist/index.es.js",
   "module": "./dist/index.es.js",
   "types": "./dist/index.d.ts",
-  "publishConfig": {
-    "access": "public"
-  },
-  "files": [
-    "dist/**/*"
-  ],
-  "scripts": {
-    "build": "vite build && pnpm run build:tokens",
-    "build:tokens": "tsx \"./scripts/build-tokens.ts\"",
-    "dev": "vite",
-    "test:unit": "vitest run --config \"./vitest.config.ts\"",
-    "prepare": "pnpm run build",
-    "release:npm": "pnpm publish --no-git-checks"
-  },
-  "author": "xiaou",
-  "license": "ISC",
-  "devDependencies": {
-    "@types/node": "^22.15.32",
-    "typescript": "~5.8.0",
-    "vite": "npm:rolldown-vite@latest",
-    "vite-plugin-dts": "^4.5.4",
-    "tsx": "^4.20.5"
-  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -47,5 +24,32 @@
     "./theme.css": "./dist/theme.css",
     "./theme.less": "./dist/theme.less",
     "./package.json": "./package.json"
-  }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist/**/*"
+  ],
+  "scripts": {
+    "build": "vite build && pnpm run build:tokens",
+    "build:tokens": "tsx \"./scripts/build-tokens.ts\"",
+    "dev": "vite",
+    "generate:source-tokens": "tsx \"./scripts/generate-source-tokens.ts\"",
+    "test:unit": "vitest run --config \"./vitest.config.ts\"",
+    "update-vendor-snapshots": "tsx \"./scripts/update-vendor-snapshots.ts\"",
+    "prepare": "pnpm run build",
+    "release:npm": "pnpm publish --no-git-checks"
+  },
+  "author": "xiaou",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^22.15.32",
+    "typescript": "~5.8.0",
+    "vite": "npm:rolldown-vite@latest",
+    "vite-plugin-dts": "^4.5.4",
+    "tsx": "^4.20.5"
+  },
+  "keywords": [],
+  "type": "commonjs"
 }

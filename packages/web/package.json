@@ -1,6 +1,6 @@
 {
   "name": "@xiaou66/u-web-ui",
-  "version": "0.160.5",
+  "version": "0.160.12",
   "description": "web-ui",
   "main": "./dist/index.es.js",
   "module": "./dist/index.es.js",

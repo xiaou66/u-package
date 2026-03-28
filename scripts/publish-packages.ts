@@ -538,6 +538,8 @@ async function main(): Promise<void> {
 
   const bumpedPackages: Array<{ name: string; prevVersion: string; nextVersion: string; packageJsonPath: string }> = []
 
+  const publishedPackages: Array<{ name: string; version: string }> = []
+
   for (const name of executionOrder) {
     if (!selectedNames.has(name)) continue
 
@@ -607,12 +609,25 @@ async function main(): Promise<void> {
           npm_config_ignore_scripts: 'true',
         },
       })
+
+      if (!args.dryRun) {
+        publishedPackages.push({
+          name,
+          version: pkg.pkgJson.version as string,
+        })
+      }
     } else {
       logStage('PUBLISH', `${name} 跳过发布`) 
     }
   }
 
   logStage('DONE', `流程完成，tarball 输出目录：${TARBALL_DIR}`)
+  if (publishedPackages.length > 0) {
+    logStage('DONE', '已发布包版本如下：')
+    for (const item of publishedPackages) {
+      console.log(`- ${item.name}@${item.version}`)
+    }
+  }
   if (args.dryRun) {
     logStage('DONE', '当前为 dry-run，未实际改文件/发布')
   }

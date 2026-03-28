@@ -27,6 +27,16 @@ export const enSidebar = sidebar({
       icon: "gears",
       link: "/packages/u-styles/maintenance/",
     },
+    {
+      text: "Legacy Mapping",
+      icon: "shuffle",
+      link: "/packages/u-styles/legacy-theme-variable-mapping/",
+    },
+    {
+      text: "Regex Checklist",
+      icon: "list-check",
+      link: "/packages/u-styles/legacy-theme-regex-replace-checklist/",
+    },
   ],
   "/packages/u-element-plus/": [
     {

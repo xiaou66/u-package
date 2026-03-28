@@ -1,34 +1,3 @@
-export const legacyAliasMap = {
-  '--u-text-color': 'var(--u-text-primary)',
-  '--u-text-color-primary': 'var(--u-text-primary)',
-  '--u-text-color-secondary': 'var(--u-text-secondary)',
-  '--u-text-color-placeholder': 'var(--u-text-placeholder)',
-  '--u-text-color-disabled': 'var(--u-text-disabled)',
-  '--u-text-color-tips': 'var(--u-text-tips)',
-  '--u-text-color-hover': 'var(--u-text-hover)',
-  '--u-text-color-brand': 'var(--u-text-brand)',
-  '--u-text-color-link': 'var(--u-text-link)',
-  '--u-text-color-danger': 'var(--u-text-danger)',
+import { legacyAliasTokens } from '../generated/source-tokens'
 
-  '--u-bg-color': 'var(--u-surface-page)',
-  '--u-bg-color-2': 'var(--u-surface-panel)',
-  '--u-bg-color-3': 'var(--u-surface-container)',
-  '--u-bg-color-3-hover': 'var(--u-surface-hover)',
-  '--u-bg-color-3-active': 'var(--u-surface-active)',
-  '--u-color-bg-popup': 'var(--u-surface-popup)',
-
-  '--u-color-fill-1': 'var(--u-fill-weak)',
-  '--u-color-fill-2': 'var(--u-fill-default)',
-  '--u-color-fill-3': 'var(--u-fill-strong)',
-  '--u-color-fill-4': 'var(--u-fill-stronger)',
-  '--u-color-neutral-1': 'var(--u-color-fill-1)',
-  '--u-color-neutral-2': 'var(--u-color-fill-2)',
-  '--u-color-neutral-3': 'var(--u-color-fill-3)',
-  '--u-color-neutral-4': 'var(--u-color-fill-4)',
-
-  '--u-radius-small': 'var(--u-radius-sm)',
-  '--u-radius-default': 'var(--u-radius-md)',
-  '--u-radius-medium': 'var(--u-radius-md)',
-  '--u-radius-large': 'var(--u-radius-lg)',
-  '--u-radius-circle': 'var(--u-radius-full)',
-} as const
+export const legacyAliasMap = legacyAliasTokens

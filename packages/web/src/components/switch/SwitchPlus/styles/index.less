@@ -44,34 +44,34 @@
 @switch-font-size-text: 12px;
 
 // 颜色变量 - 使用主题库颜色
-@switch-color-bg_off: rgb(var(--gray-4));
-@switch-color-bg_on: rgb(var(--blue-5));
-@switch-color-bg_off_disabled: rgb(var(--gray-3));
-@switch-color-bg_on_disabled: rgb(var(--gray-4));
-@switch-color-bg_off_loading: rgb(var(--gray-4));
-@switch-color-bg_on_loading: rgb(var(--blue-6));
+@switch-color-bg_off: rgb(var(--u-gray-4));
+@switch-color-bg_on: rgb(var(--u-skyblue-5));
+@switch-color-bg_off_disabled: rgb(var(--u-gray-3));
+@switch-color-bg_on_disabled: rgb(var(--u-gray-4));
+@switch-color-bg_off_loading: rgb(var(--u-gray-4));
+@switch-color-bg_on_loading: rgb(var(--u-skyblue-6));
 
-@switch-color-dot-bg: var(--u-bg-color-3);
-@switch-color-dot-icon_off: rgb(var(--gray-6));
-@switch-color-dot-icon_on: rgb(var(--blue-5));
-@switch-color-dot-icon_off_disabled: rgb(var(--gray-5));
-@switch-color-dot-icon_on_disabled: rgb(var(--gray-5));
-@switch-color-dot-icon_off_loading: rgb(var(--gray-6));
-@switch-color-dot-icon_on_loading: rgb(var(--blue-5));
+@switch-color-dot-bg: var(--u-color-bg-3);
+@switch-color-dot-icon_off: rgb(var(--u-gray-6));
+@switch-color-dot-icon_on: rgb(var(--u-skyblue-5));
+@switch-color-dot-icon_off_disabled: rgb(var(--u-gray-5));
+@switch-color-dot-icon_on_disabled: rgb(var(--u-gray-5));
+@switch-color-dot-icon_off_loading: rgb(var(--u-gray-6));
+@switch-color-dot-icon_on_loading: rgb(var(--u-skyblue-5));
 
-@switch-color-text_off: rgb(var(--gray-6));
-@switch-color-text_on: var(--u-bg-color-3);
-@switch-color-text_off_disabled: rgb(var(--gray-5));
-@switch-color-text_on_disabled: rgb(var(--gray-5));
-@switch-color-text_off_loading: rgb(var(--gray-6));
-@switch-color-text_on_loading: var(--u-bg-color-3);
+@switch-color-text_off: rgb(var(--u-gray-6));
+@switch-color-text_on: var(--u-color-bg-3);
+@switch-color-text_off_disabled: rgb(var(--u-gray-5));
+@switch-color-text_on_disabled: rgb(var(--u-gray-5));
+@switch-color-text_off_loading: rgb(var(--u-gray-6));
+@switch-color-text_on_loading: var(--u-color-bg-3);
 
-@switch-line-color-dot-shadow: var(--u-shadow-sm);
+@switch-line-color-dot-shadow: var(--u-shadow1-down);
 
 // 过渡动画
 @transition-duration-2: 0.2s;
 @transition-timing-function-standard: ease;
-@radius-small: var(--u-radius-small);
+@radius-small: var(--u-border-radius-small);
 
 // 加载动画关键帧
 @keyframes switch-loading-spin {
@@ -369,7 +369,7 @@
 
   &-type-round&-medium {
     min-width: @switch-round-medium-width;
-    border-radius: var(--u-radius-small);
+    border-radius: var(--u-border-radius-small);
   }
 
   &-type-round&-medium &-handle {

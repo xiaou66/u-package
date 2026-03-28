@@ -1,6 +1,9 @@
+import { upstreamLightTokens } from '../generated/source-tokens'
+
 export const radius = {
-  sm: '4px',
-  md: '8px',
-  lg: '10px',
-  full: '50%',
+  none: upstreamLightTokens['border-radius-none'] ?? '0',
+  sm: upstreamLightTokens['border-radius-small'] ?? '2px',
+  md: upstreamLightTokens['border-radius-medium'] ?? '4px',
+  lg: upstreamLightTokens['border-radius-large'] ?? '8px',
+  full: upstreamLightTokens['border-radius-circle'] ?? '50%',
 } as const

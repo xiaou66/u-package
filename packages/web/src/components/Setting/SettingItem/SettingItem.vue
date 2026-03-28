@@ -11,7 +11,7 @@ const props = withDefaults(defineProps<{
   background?: string;
 }>(), {
   size: 'default',
-  background: 'var(--u-bg-color-3)'
+  background: 'var(--u-color-bg-3)'
 });
 
 const attrs = useAttrs();

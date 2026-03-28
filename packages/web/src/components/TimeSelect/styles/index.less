@@ -3,7 +3,7 @@
   display: inline-block;
   width: 100%;
   &--border {
-    border: 1px solid rgba(var(--gray-4));
+    border: 1px solid rgb(var(--u-gray-4));
     border-radius: 4px;
     &:focus-within {
       border-color: #409eff;
@@ -139,7 +139,7 @@
     margin-top: 4px;
     background: var(--u-color-bg-popup);
     border-radius: 4px;
-    box-shadow: var(--u-shadow-lg);
+    box-shadow: var(--u-shadow2-down);
     max-height: 200px;
     overflow: hidden;
   }
@@ -150,20 +150,20 @@
 
   &__option {
     margin: 4px;
-    border-radius: var(--u-radius-small);
+    border-radius: var(--u-border-radius-small);
     padding: 8px 12px;
     cursor: pointer;
     font-size: 14px;
-    color: var(--u-text-color);
+    color: var(--u-color-text-1);
     &:hover {
       color: #ffffff;
-      background-color: rgba(var(--blue-6));
+      background-color: rgb(var(--u-skyblue-6));
     }
     &--selected {
       color: #ffffff;
-      background-color: rgba(var(--blue-6));
+      background-color: rgb(var(--u-skyblue-6));
       &:hover {
-        background-color: rgba(var(--blue-7));
+        background-color: rgb(var(--u-skyblue-7));
       }
     }
   }

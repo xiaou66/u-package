@@ -1,5 +1,6 @@
-export const shadow = {
-  sm: 'rgba(0, 0, 0, 0.1) 0px 1px 2px 0px',
-  lg: '0 6px 16px 0 rgba(0, 0, 0, 0.08), 0 3px 6px -4px rgba(0, 0, 0, 0.12), 0 9px 28px 8px rgba(0, 0, 0, 0.05)',
-} as const
+import { upstreamLightTokens } from '../generated/source-tokens'
 
+export const shadow = {
+  sm: upstreamLightTokens['shadow1-down'] ?? '0 2px 5px rgba(0, 0, 0, 0.1)',
+  lg: upstreamLightTokens['shadow3-down'] ?? '0 8px 20px rgba(0, 0, 0, 0.1)',
+} as const

@@ -11,6 +11,7 @@ description: 说明如何安全修改 u-styles，并验证生成结果和兼容�
 - 常用校验：`pnpm run build:tokens`、`pnpm run test:unit`、`pnpm run build`
 - 兼容策略：`legacyAliasMap` 只承担迁移，不承担新命名
 - 受影响对象：token、主题映射、生成资产、运行时入口
+- 迁移参考：先看 [Legacy 变量映射](/zh/packages/u-styles/legacy-theme-variable-mapping/)，再看 [正则替换清单](/zh/packages/u-styles/legacy-theme-regex-replace-checklist/)
 
 ## 何时阅读
 
@@ -104,4 +105,5 @@ cd "u-package/packages/u-styles" && pnpm run build
 - 想看接入方式，读 [使用说明](/zh/packages/u-styles/usage/)
 - 想看分层和契约，读 [架构设计](/zh/packages/u-styles/architecture/)
 - 想回到包级总览，读 [u-styles 概览](/zh/packages/u-styles/)
-
+- 想查 legacy 变量映射，读 [Legacy 变量映射](/zh/packages/u-styles/legacy-theme-variable-mapping/)
+- 想查正则替换和校验清单，读 [正则替换清单](/zh/packages/u-styles/legacy-theme-regex-replace-checklist/)

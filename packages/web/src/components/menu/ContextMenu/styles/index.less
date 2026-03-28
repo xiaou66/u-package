@@ -28,10 +28,10 @@
   min-width: 100px;
   padding: 4px 0;
   width: max-content;
-  background: var(--u-bg-color-3);
-  border: 1px solid var(--gray-3);
-  border-radius: var(--u-radius-default);
-  box-shadow: var(--u-shadow-lg);
+  background: var(--u-color-bg-3);
+  border: 1px solid var(--u-color-neutral-3);
+  border-radius: var(--u-border-radius-medium);
+  box-shadow: var(--u-shadow2-down);
   user-select: none;
 
   // 小尺寸菜单
@@ -76,7 +76,7 @@
   margin: 0 4px;
   font-size: 14px;
   line-height: 22px;
-  color: var(--u-text-color);
+  color: var(--u-color-text-1);
   cursor: pointer;
   border-radius: 4px;
   transition: all 0.2s ease;
@@ -100,15 +100,15 @@
   }
 
   &:hover {
-    background-color: var(--u-bg-color-3-hover);
+    background-color: var(--u-color-fill-2);
   }
 
   &:active {
-    background-color: var(--u-bg-color-3-active);
+    background-color: var(--u-color-fill-3);
   }
 
   &-disabled {
-    color: var(--u-text-color-disabled);
+    color: var(--u-color-text-4);
     cursor: not-allowed;
     &:hover {
       background-color: transparent;
@@ -116,9 +116,9 @@
   }
 
   &-danger {
-    color: var(--u-text-color-danger);
+    color: var(--u-color-danger-6);
     &:hover {
-      background-color: rgba(var(--red-5), 0.1);
+      background-color: rgba(var(--u-red-5), 0.1);
     }
   }
 
@@ -150,7 +150,7 @@
   &-arrow {
     margin-left: 8px;
     font-size: 10px;
-    color: rgb(var(--gray-4));
+    color: rgb(var(--u-gray-4));
     transition: color 90ms linear;
 
     // 小尺寸子菜单箭头
@@ -170,13 +170,13 @@
     background-color: rgba(0, 0, 0, 0.04);
     // 当前菜单项的直接箭头
     >.@{contextMenuPrefix}-submenu-arrow {
-      color: rgb(var(--gray-6));
+      color: rgb(var(--u-gray-6));
     }
   }
 
   &-disabled {
     .@{contextMenuPrefix}-submenu-arrow {
-      color: rgb(var(--gray-3));
+      color: rgb(var(--u-gray-3));
     }
   }
 }
@@ -187,7 +187,7 @@
     padding: 4px 6px 4px;
     font-size: 12px;
     line-height: 20px;
-    color: var(--u-text-color-secondary);
+    color: var(--u-color-text-2);
     font-weight: 500;
 
     // 小尺寸分组标题

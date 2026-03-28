@@ -1,2 +1,2 @@
-export { applyTheme } from './runtime/index'
-export type { ApplyThemeOptions, ThemeMode } from './runtime/index'
+export { applyTheme } from './runtime/apply-theme'
+export type { ApplyThemeOptions, ThemeMode } from './runtime/apply-theme'

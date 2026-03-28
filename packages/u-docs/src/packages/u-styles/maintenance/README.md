@@ -11,6 +11,7 @@
 - Read this page before changing tokens, themes, runtime helpers, or generated assets.
 - Read it before removing or adding legacy aliases.
 - Read it when you need the expected validation order for a change.
+- Read the legacy mapping pages when the task involves old theme variables or batch replacement.
 
 ## Source of Truth
 - `src/` is the canonical implementation source.
@@ -28,6 +29,10 @@
 - `u-package/packages/u-styles/src/themes/legacy-aliases.ts`
 - `u-package/packages/u-styles/src/generators/css-vars.ts`
 - `u-package/packages/u-styles/src/generators/less-vars.ts`
+
+## Legacy Migration Guides
+- [Legacy Theme Variable Mapping](/packages/u-styles/legacy-theme-variable-mapping/)
+- [Legacy Theme Regex Replace Checklist](/packages/u-styles/legacy-theme-regex-replace-checklist/)
 
 ## Safe Change Boundaries
 

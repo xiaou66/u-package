@@ -27,6 +27,16 @@ export const zhSidebar = sidebar({
       icon: "gears",
       link: "/zh/packages/u-styles/maintenance/",
     },
+    {
+      text: "Legacy 变量映射",
+      icon: "map",
+      link: "/zh/packages/u-styles/legacy-theme-variable-mapping/",
+    },
+    {
+      text: "正则替换清单",
+      icon: "list-check",
+      link: "/zh/packages/u-styles/legacy-theme-regex-replace-checklist/",
+    },
   ],
   "/zh/packages/u-element-plus/": [
     {
