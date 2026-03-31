@@ -1,4 +1,7 @@
 .u-dropdown-popper {
+  --el-fill-color-light: var(--u-color-fill-1);
+  --el-bg-color-overlay: var(--u-color-bg-3);
+  box-shadow: var(--u-shadow2-center) !important;
   --u-dropdown-item-size: 32px;
   &__small {
     --u-dropdown-item-size: 28px;
@@ -9,7 +12,7 @@
   .el-dropdown-menu {
     padding: 4px;
     .el-dropdown-menu__item {
-      border-radius: var(--u-border-radius-small);
+      border-radius: var(--u-border-radius-medium);
       line-height: var(--u-dropdown-item-size);
       height: var(--u-dropdown-item-size);
       &:hover {
