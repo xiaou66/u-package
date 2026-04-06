@@ -14,7 +14,7 @@ function handleLoadRouter() {
 
 <template>
   <!--  <WebLayout :load-router="handleLoadRouter"></WebLayout>-->
-  <UtoolsLayout :load-router="handleLoadRouter" size="small"></UtoolsLayout>
+  <UtoolsLayout :load-router="handleLoadRouter"></UtoolsLayout>
 </template>
 
 <style lang="less">

@@ -35,14 +35,19 @@
   --el-menu-active-color: var(--u-color-primary-6);
   --el-menu-bg-color: transparent;
   --el-menu-hover-bg-color: var(--u-color-fill-3);
+  &.el-menu--collapse {
+    .el-sub-menu__title, .el-menu-item {
+      justify-content: center;
+    }
+  }
   .el-sub-menu__title, .el-menu-item {
     //padding: 0 var(--el-menu-base-level-padding) 0 calc(var(--el-menu-base-level-padding) - 4px);
     border-radius: 4px;
     padding: 0;
     display: flex;
-    justify-content: center;
+    //justify-content: center;
     align-items: center;
-    margin: 0 4px 2px;
+    margin: 0 5px 2px;
   }
 
 
@@ -60,7 +65,7 @@
   --el-menu-sub-item-height: 32px;
   --el-menu-base-level-padding: 10px;
   .el-sub-menu__title, .el-menu-item {
-    padding: 0 var(--el-menu-base-level-padding) 0 calc(var(--el-menu-base-level-padding) - 2px);
+    //padding: 0 var(--el-menu-base-level-padding) 0 calc(var(--el-menu-base-level-padding) - 2px);
     margin: 0 2px 2px;
   }
 }

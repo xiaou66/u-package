@@ -10,10 +10,14 @@
     border-right: none;
   }
 }
+.u-web-left-menu {
+  --el-menu-hover-bg-color: var(--u-color-fill-3)
+}
 .u-web-utools-left-menu {
   position: relative;
   width: 100%;
   height: 100%;
+  //border-right: 1px solid rgba(var(--u-gray-2), 1);
   .u-web-utools-left-menu-collapse {
     z-index: 888;
     width: 32px;
@@ -32,6 +36,10 @@
       color: var(--u-color-primary-5);
     }
   }
+
+  .el-menu-item:hover, .el-menu-item.is-active {
+    background-color: rgba(var(--u-gray-5), 0.2);
+  }
 }
 
 /* 当左侧菜单折叠时，调整最大宽度 */
@@ -48,11 +56,11 @@
   box-sizing: border-box;
   grid-template-rows: 24px calc(100vh - 24px - 15px) 15px;
   grid-template-columns: 1fr;
-  background: var(--u-color-bg-3);
+  //background: var(--u-color-bg-3);
   width: 100%;
   overflow-x: auto;
   .content {
-    padding: 4px;
+    //padding: 2px;
     box-sizing: border-box;
     width: 100%;
     max-width: 100%;
