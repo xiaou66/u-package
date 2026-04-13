@@ -1,0 +1,16 @@
+.el-date-editor.u-date-editor {
+  &.el-input__wrapper {
+    --el-border-color: transparent;
+    --el-background-color: var(--el-fill-color-light);
+    background-color: var(--el-background-color);
+    border-color: transparent;
+    box-shadow: 0 0 0 1px var(--el-border-color) inset;
+    transition: all 200ms linear;
+  }
+
+  &.is-active,
+  &.is-active:hover {
+    --el-background-color: var(--u-color-bg-1);
+    --el-border-color: var(--el-color-primary);
+  }
+}
