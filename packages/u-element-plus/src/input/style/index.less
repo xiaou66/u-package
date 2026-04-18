@@ -1,7 +1,7 @@
-.el-input, .el-input.is-disabled {
-  &.u-input {
+.el-input,.u-textarea, .el-input.is-disabled {
+  &.u-input, &.el-textarea  {
     --el-input-bg-color: var(--el-fill-color-light);
-    .el-input__wrapper {
+    .el-input__wrapper, .el-textarea__inner  {
       box-shadow: 0 0 0 1px transparent inset;
       transition: background-color 230ms linear;
       // 悬停样式
@@ -12,6 +12,10 @@
       &.is-focus {
         box-shadow: 0 0 0 1px var(--el-input-focus-border-color) inset;
         background: var(--u-color-bg-3);
+      }
+
+      .el-input__count-inner {
+        background: transparent !important;
       }
     }
     // 透明样式

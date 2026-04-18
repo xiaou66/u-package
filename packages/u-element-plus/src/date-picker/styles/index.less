@@ -1,4 +1,4 @@
-.el-date-editor.u-date-editor {
+.el-date-editor.u-date-picker {
   &.el-input__wrapper {
     --el-border-color: transparent;
     --el-background-color: var(--el-fill-color-light);
@@ -6,11 +6,14 @@
     border-color: transparent;
     box-shadow: 0 0 0 1px var(--el-border-color) inset;
     transition: all 200ms linear;
+    &:hover {
+      box-shadow: 0 0 0 1px transparent inset;
+      --el-background-color: var(--u-color-fill-2);
+    }
   }
-
   &.is-active,
   &.is-active:hover {
     --el-background-color: var(--u-color-bg-1);
-    --el-border-color: var(--el-color-primary);
+    box-shadow: 0 0 0 1px var(--el-color-primary) inset;
   }
 }
